@@ -1,0 +1,953 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\Aeleven}{\mathcal A_{11}}
+\newcommand{\Azeroone}{\mathcal A_{01}}
+\newcommand{\vthree}{v_3}
+\newcommand{\vtwo}{v_2}
+\newcommand{\lambdabar}{\overline\lambda}
+\newcommand{\Cbar}{\overline C}
+\newcommand{\file}[1]{\texttt{\path{#1}}}
+\title{A11诱导的考拉兹动力学：\\非平凡周期的结构约束与部分排除}
+\author{Steven Selectist Albert}
+\date{2026-12-06}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文把奇数考拉兹映射中的整段指数一上升及其后的整个非空 A01 桥压缩为一次完整 A11 返回，建立精确仿射闭合、共同分母与赋值恒等式，并证明整数单返回的锐高度界 \(z'\le3z^{\log_2 3}/8+7/8\)，其中 \(z=u+1\)。结合移位高度包络、Laurent 的显式双对数下界和独立审核的 Farey 区间证书，利用两次已完成的局部 \(2^{32}\) 收敛验证排除所有完整返回数 \(p\le26\) 的非平凡正整数周期；采用 Bařina 已发表的 \(2^{71}\) 验证作为外部输入时，排除范围扩大到 \(p\le81\)。这两个结论覆盖全部边界三进赋值及全部正对数间隙。最优的桥偏移与资源联合界把既有 A3 穷举结论扩展至 \(a_*\ge3,\rho\ge39\kappa/40\)。进一步，一位后继记忆补偿严格加强全圈高度约束；精确余项消元结合 Laurent 下界，排除三种指定固定桥模板中所有较长上升集中于至多四分之三圈长区段的字，尤其排除任意位置的至多两个较长上升块。结论允许返回数无界、正间隙任意小，无需任何已验证高度。另给出低赋值各层关于归一化间隙的显式有理放缩与全返回数排除阈值。最后证明饱和赋值跳跃强迫整数下降，并构造避开任意预先固定闭合模数的高位、小间隙正有理周期字。一般字的整数闭合仍未解决。全文区分解析证明、有限计算证据、外部验证以及尚未证明的上游结构假设。
+\end{abstract}
+\noindent\textbf{关键词：}考拉兹周期；诱导动力学；赋值；对数线性形式；Farey 证书；精确计算。
+
+\section{研究范围、主要结论与记号}\label{sec:scope}
+考拉兹猜想断言：正整数在奇数时施行 \(3n+1\)、偶数时除以 \(2\)，最终到达 \(1\)。本文讨论其非平凡正整数周期的必要条件和部分排除，不宣称证明全部收敛。普通奇数步、完整诱导返回、快捷映射的局部极小值是不同的计数对象，不能混同。
+
+本文以固定上游提交
+\begin{center}\small\texttt{8171a4c8460ecf70727de6875ec72a224e09d029}\end{center}
+中的 A11 组织方式为起点，给出自包含的周期证明，纳入已审核的第四续篇证据及独立保存的第五续篇结果 \cite{Upstream,ResearchArchive,ExtensionFive}。上游 A31 算术结论依赖的两个结构前提尚未被证明，本文不把它们作为无条件定理使用；具体边界见第\ref{sec:limits}节。
+
+\begin{theorem}[有限完整返回数的排除]\label{thm:mainfinite}
+采用已完成的全体正整数 \(n<2^{32}\) 局部收敛验证，非平凡正整数考拉兹周期不可能有 \(1\le p\le26\) 次完整 A11 返回。若采用 Bařina 已发表的全体 \(n<2^{71}\) 验证作为外部计算输入，则排除 \(1\le p\le81\)。两结论均不要求最低边界三进赋值的正下界，也不对正对数间隙人为设置下限。
+\end{theorem}
+
+这些结论把实际完成的计算明确列为证明输入。局部高度有两次已完成运行及其保存记录的交叉审核；分析证书另行审核。外部 \(2^{71}\) 验证未在此重新运行 \cite{Barina2025}。定理的分析部分见第\ref{sec:height}--\ref{sec:finite}节，实际计算范围见第\ref{sec:evidence}节。
+
+其他主要结果包括锐单返回界、后继补偿、最优桥联合界、三种固定桥模板中一异常及集中多异常字族的无界整数排除，以及固定模数有理构造。既有 A3 计算还能排除
+\begin{equation}\label{eq:maina3}
+ a_*\ge3,\qquad\rho\ge\frac{39\kappa}{40},\qquad
+ \kappa=\frac{449}{40224374652500000000000000}.
+\end{equation}
+这来自新上界对旧已完成有限域的严格包含，而非重新执行巨大的 A3 穷举。
+
+经典周期长度研究包括 Eliahou、Simons--de Weger 以及 Hercher 的工作 \cite{Eliahou1993,SimonsWeger2005,Hercher2023,HercherCorrigendum2026}。Hercher 的 \(m\le91\) 结论须连同勘误阅读，其参数数的是快捷动力学的局部极小值。若第 \(i\) 次完整返回含 \(r_i\) 个桥步，则
+\begin{equation}\label{eq:counts}
+ m_{\rm lit}=\sum_i r_i\ge p.
+\end{equation}
+每个 A01 奇数之后的快捷偶数下降段在末端给出一个局部极小值，但只有部分极小值开启奇数映射中非空的指数一上升段。因此 \(m_{\rm lit}\le91\) 的排除不能改写为 \(p\le91\) 的排除，本文也不以两参数相同为前提宣称改进该文献结果。
+
+无下标的 \(\log\) 均为自然对数。全文主要记号如下。
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+记号&含义\\\midrule
+\(\ell_i\ge1\)&整段指数一上升的长度\\
+\(r_i\ge1\), \((k_{i1},\ldots,k_{ir_i})\)&桥长及其精确指数，均有 \(k_{ij}\ge2\)\\
+\(s_i=\sum_jk_{ij}\), \(t_i=s_i-r_i\)&桥指数和与资源\\
+\(Q_i=\ell_i+r_i\), \(D_i=\ell_i+s_i\)&普通奇数步数与总二进指数\\
+\(p,Q,D\)&完整返回数、\(\sum_iQ_i\)、\(\sum_iD_i\)\\
+\(z_i=u_i+1\), \(y_i=z_i/4\), \(Z=\min_i z_i\)&边界坐标与最低高度\\
+\(a_i=\vthree(z_i)\), \(a_*=\min_i a_i\)&边界三进赋值\\
+\(\Delta=2^D-3^Q\)&整数闭合差\\
+\(\delta=D\log2-Q\log3\), \(\rho=\delta/(D-Q)\)&对数间隙与单位资源间隙\\
+\(\lambda=\log_2 3\)&高度界的固定指数\\\bottomrule
+\end{tabular}
+\caption{完整返回数 \(p\) 与桥步总数 \(\sum r_i\) 保持区分。}
+\end{table}
+
+\section{完整返回与精确周期代数}\label{sec:algebra}
+对正奇数定义
+\[
+ S(n)=\frac{3n+1}{2^{\vtwo(3n+1)}},\quad
+ \Aeleven=\{n\ge3:n\equiv3\pmod4\},\quad
+ \Azeroone=\{n\ge1:n\equiv1\pmod4\}.
+\]
+A11 点的指数为 \(1\)，A01 点的指数至少为 \(2\)。每个 A01 整数 \(n>1\) 都有 \(S(n)\le(3n+1)/4<n\)。
+
+\begin{definition}[完整 A11 返回]
+从 \(u\in\Aeleven\) 出发，先执行全部连续指数一步，再沿后续 A01 桥走到下一个 A11 点，所得点记为 \(F(u)\)。若先到 \(1\)，则 \(F(u)\) 未定义。初始上升段内部的 A11 点不另计一次返回。
+\end{definition}
+
+桥若未到 \(1\)，就不能无限延续，因为其正整数状态严格下降。写
+\begin{equation}\label{eq:zparam}
+ z=u+1=2^{\ell+1}q,\qquad q>0\text{ 为奇数}.
+\end{equation}
+则 \(\ell=\vtwo(u+1)-1\) 正是初始上升长度。上升终点的移位坐标为 \(2\cdot3^\ell q\)，二进赋值恰为 \(1\)，所以未移位状态恰为 A01。
+
+非空桥 \((k_1,\ldots,k_r)\) 的整数分子由初值 \(H=s=0\) 递推：
+\begin{equation}\label{eq:Hrec}
+ H\longleftarrow3H+(2^{k-1}-1)2^s,\qquad s\longleftarrow s+k.
+\end{equation}
+第一式使用更新前的 \(s\)。令 \(t=s-r\)、\(Q=\ell+r\)、\(D=\ell+s\)。
+
+\begin{lemma}[仿射恒等式]\label{lem:affine}
+每个已定义完整返回满足
+\begin{equation}\label{eq:affine}
+ z'=\frac{3^Q}{2^D}z+B,\qquad B=\frac{H}{2^{s-1}},\qquad0<B<2.
+\end{equation}
+其中 \(H\) 为奇数。置 \(J=2^{\ell-1}H\)，等价地有
+\begin{equation}\label{eq:yrec}
+ 2^Dy'=3^Qy+J.
+\end{equation}
+\end{lemma}
+\begin{proof}
+指数 \(k\) 的一步作用于 \(z\) 为
+\(f_k(z)=3z/2^k+1-2^{1-k}\)。指数一步没有偏移；每次附加桥步使偏移变为 \(B'=1-2^{1-k}+3B/2^k\)，恰给出式\eqref{eq:Hrec}。若 \(0\le B<2\)，则 \(0<B'<1+2^{2-k}\le2\)。第一步的 \(H\) 为奇数；以后新增项含 \(2^s\)，且 \(s\ge2\)，所以奇性保持。将式\eqref{eq:affine}除以 \(4\) 即得式\eqref{eq:yrec}。
+\end{proof}
+
+非平凡整数周期必有 A11 点，否则所有奇数步严格下降。全周期最小奇数既不能是 A01，也不能是上升段内部点，因此必为完整返回边界。故 \(Z\) 就是全周期最小奇数加 \(1\)。
+
+\begin{lemma}[间隙恒等式]\label{lem:gaps}
+完整返回周期满足
+\begin{align}
+ &\Delta>0,\quad\delta>0,\quad D-Q=\sum_i t_i\ge p,\quad Q\ge2p,\label{eq:gappos}\\
+ &\delta=\sum_i-\log\left(1-\frac{B_i}{z_{i+1}}\right)<p\log2,
+ \qquad\delta<\frac{2p}{Z-2},\qquad D<3Q.\label{eq:gapbounds}
+\end{align}
+\end{lemma}
+\begin{proof}
+将式\eqref{eq:affine}除以 \(z_{i+1}\) 后沿圈相乘，得到
+\(3^Q/2^D=\prod_i(1-B_i/z_{i+1})<1\)。取负对数得到恒等式。由 \(z_i\ge4\)、\(B_i<2\) 及 \(-\log(1-x)<x/(1-x)\) 得两项上界。计数显然给 \(t_i\ge1,Q_i\ge2\)，且 \(D=\lambda Q+\delta/\log2<\lambda Q+p<3Q\)。
+\end{proof}
+
+\subsection{所有旋转共有一个约分分母}
+置 \(A_i=3^{Q_i}\)、\(b_i=2^{D_i}\)。复合式\eqref{eq:yrec}给出
+\begin{equation}\label{eq:closure}
+ \Delta y_0=W_0,\qquad
+ W_0=\sum_{i=0}^{p-1}J_i\left(\prod_{j<i}b_j\right)\left(\prod_{j>i}A_j\right).
+\end{equation}
+记 \(W_i\) 为旋转后的相应分子。因 \(\Delta\) 与 \(6\) 互素，所有 \(A_i,b_i\) 在模 \(\Delta\) 下均可逆，而且
+\begin{equation}\label{eq:rotation}
+ b_iW_{i+1}=A_iW_i+J_i\Delta.
+\end{equation}
+
+\begin{proposition}[闭合与最低赋值]\label{prop:closure}
+任取抽象循环字，其各块满足 \(\ell_i\ge1\)、桥非空且每个指数至少为 \(2\)，并有 \(\Delta>0\)。它存在唯一正有理闭合轨道；所有边界的 \(y_i\) 及 \(u_i=4y_i-1\) 具有共同约分分母
+\begin{equation}\label{eq:denominator}
+ d=\frac\Delta{\gcd(\Delta,W_i)},\qquad\gcd(d,6)=1.
+\end{equation}
+各普通二进指数均精确，边界满足
+\begin{equation}\label{eq:minval}
+ \min_i\vthree(z_i)=\min_i\vthree(H_i),\qquad
+ \vtwo(z_i)=\ell_i+1.
+\end{equation}
+该字为正整数考拉兹周期当且仅当 \(\Delta\mid W_0\)。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:closure}给唯一不动点，式\eqref{eq:rotation}给各旋转分子的相同最大公因子。将完整字展开为普通指数 \(e_0,\ldots,e_{Q-1}\)，任一旋转的普通起点为
+\begin{equation}\label{eq:ordinaryclosure}
+ n_0=\frac C\Delta,\qquad
+ C=\sum_{j=0}^{Q-1}3^{Q-1-j}2^{e_0+\cdots+e_{j-1}}.
+\end{equation}
+首项为奇数、其余项为偶数，所以 \(C\) 为正奇数。所有旋转状态都是正的奇分子、奇分母有理数。恒等式 \(3n_j+1=2^{e_j}n_{j+1}\) 因而给出精确赋值 \(\vtwo(3n_j+1)=e_j\)。在奇分母环内以分母逆元定义模 \(4\) 剩余类，则指数一恰为 A11，指数至少二恰为 A01，规定的分块确为完整返回。轨道不可能到 \(1\)，因为 \(1\) 此后只有指数二步。
+
+令 \(a=\min_i\vthree(J_i)=\min_i\vthree(H_i)\)。各旋转 \(W_i\) 均被 \(3^a\) 整除，而 \(\Delta\) 不被 \(3\) 整除，故所有 \(\vthree(y_i)\ge a\)。在 \(\vthree(J_i)=a\) 的边上，式\eqref{eq:yrec}右侧两项赋值分别至少为 \(a+Q_i\) 和恰为 \(a\)，输出赋值恰为 \(a\)。对于二进赋值，旋转 \(W_i\) 的首项赋值为 \(\ell_i-1\)，其余项都额外含 \(b_i\)，其指数 \(D_i\ge\ell_i+2\)；故 \(\vtwo(y_i)=\ell_i-1\)。最后共同分母为一等价于所有普通状态为整数，正性与精确指数已证。
+\end{proof}
+
+该命题把全局问题集中在 \(\Delta\mid W\)。局部二进合法性及最低三进赋值关系本身不排除所有正间隙字。有理周期闭合公式已有丰富研究，例如 Halbeisen--Hungerbühler \cite{HalbeisenHungerbuhler1997}；此处使用它来明确尚缺的整数条件。
+
+\section{整数锐高度与全圈移位估计}\label{sec:height}
+\begin{theorem}[完整返回的锐高度界]\label{thm:sharpheight}
+每个正整数完整 A11 返回满足
+\begin{equation}\label{eq:sharpheight}
+ z'\le\frac38z^\lambda+\frac78.
+\end{equation}
+当 \(q=1,\ell\equiv4\pmod8\)、桥为 \((2,2)\) 时取等号，且这样的例子有无穷多个。因此即使允许固定有限加法常数，主项系数也不能降低；主项系数固定为 \(3/8\) 时，加法常数 \(7/8\) 也不能降低。
+\end{theorem}
+\begin{proof}
+由式\eqref{eq:zparam}，桥起点的移位坐标为 \(w=2\cdot3^\ell q\)。当 \(w\ge2,k\ge2\)，有
+\(f_k(w)=1+(3w-2)/2^k\le f_2(w)=3w/4+1/2\)。实际整数桥严格下降，因此后续桥步不会增加此前上界。
+
+若 \(q\ge3\)，第一桥步给
+\[
+ z'\le\tfrac12q^{1-\lambda}z^\lambda+\tfrac12
+ <\tfrac38z^\lambda+\tfrac78,
+\]
+这里 \(\lambda>3/2\) 意味着 \(q^{\lambda-1}\ge\sqrt3>4/3\)。若 \(q=1\)、\(\ell\) 为奇数，则第一桥指数
+\(k_1=1+\vtwo(3^{\ell+1}-1)=3+\vtwo(\ell+1)\ge4\)，故 \(z'\le f_4(w)=z^\lambda/8+7/8\)。若 \(q=1\)、\(\ell\) 为偶数，第一桥指数为二，输出移位坐标 \((3^{\ell+1}+1)/2\equiv2\pmod4\)，仍是 A01，至少还需一步。因此
+\[
+ z'\le f_2^2(w)=\frac{3^{\ell+2}+7}{8}
+ =\frac38z^\lambda+\frac78.
+\]
+当 \(\ell\equiv4\pmod8\)，第二指数恰为二，且 \(3^{\ell+2}+7\equiv0\pmod{32}\)，输出恰为 A11，桥在此终止并取等号。沿该同余类令 \(\ell\to\infty\) 即得主系数锐性，任一等号例即得加法常数锐性。
+\end{proof}
+
+例如
+\[
+31\to47\to71\to107\to161\to121\to91
+\]
+是一整次返回：\(\ell=4\)，桥 \((2,2)\)，移位高度 \(32\to92\)。
+
+\begin{lemma}[粗指数高度]\label{lem:coarse}
+记 \(C_p(\lambda)=\sum_{j=0}^{p-1}\lambda^j\)，则整数周期满足
+\begin{equation}\label{eq:coarse}
+ \log Z>\frac{\log(4/3)}{C_p(\lambda)}Q.
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 \(x_i=\log_2z_i\)。桥从上升终点严格下降，故
+\(x_{i+1}<x_i+(\lambda-1)\ell_i\le\lambda x_i-(\lambda-1)<\lambda x_i\)。从最小边界编号，有 \(\sum_i x_i\le C_p(\lambda)\log_2Z\)。置 \(E=\sum_{i,j}(k_{ij}-2)\ge0\)，计数给
+\begin{equation}\label{eq:ellidentity}
+ \sum_i\ell_i=2Q-D+E=(2-\lambda)Q-\delta/\log2+E.
+\end{equation}
+其右侧大于 \((2-\lambda)Q-p\)，而 \(\sum_i\ell_i\le\sum_i x_i-p\)，所以 \((2-\lambda)Q<C_p(\lambda)\log_2Z\)。乘以 \(\log2\) 即得结论。
+\end{proof}
+
+\begin{proposition}[统一移位包络]\label{prop:shifted}
+若所有边界 \(z_i\ge N\ge2^{30}\)，且 \(p\le P\)，令
+\begin{gather}
+ b=\frac{12}{5},\quad
+ \lambdabar=\frac{125573666586150569315490533899}{2^{96}}>\lambda,
+ \quad\Cbar_P=\sum_{j=0}^{P-1}\lambdabar^j,\label{eq:constants}\\
+ H_{P,N}(Q)=b+
+ \frac{(2-\lambdabar)Q-(b-1)P-2P/((N-2)l_2)}{\Cbar_P},\label{eq:HPN}
+\end{gather}
+其中 \(0<l_2<\log2\) 为认证有理下界，则
+\begin{equation}\label{eq:shifted}
+ \log_2Z>H_{P,N}(Q).
+\end{equation}
+该包络随 \(Q\) 严格递增。
+\end{proposition}
+\begin{proof}
+取式\eqref{eq:sharpheight}的二进对数得
+\(x_{i+1}\le\lambda x_i+\lambda-3+\epsilon_N\)，其中
+\(\epsilon_N=\log_2(1+7/(3N^\lambda))<7/(2N)<1/1000\)。有理比较
+\(3-\lambdabar-1/1000>(\lambdabar-1)b\)
+给 \(x_{i+1}-b\le\lambda(x_i-b)\)，并有 \(x_i-b>0\)。从最小点迭代并求和得
+\(\sum_i x_i\le C_p(\lambda)(\log_2Z-b)+bp\)。结合式\eqref{eq:ellidentity}与 \(\ell_i\le x_i-1\)，其左侧形成
+\(C_p(\lambda)(\log_2Z-b)+(b-1)p\)。因两个相关量均为正，可把它整体放大为
+\(\Cbar_P(\log_2Z-b)+(b-1)P\)。舍去 \(E\)，用 \(\delta<2P/(N-2)\)，再沿保守方向替换 \(\lambda,\log2\)，即得结论。这里不要求最终分子为正；符号检查发生在移项之前。最后 \(2-\lambdabar>0\)。
+\end{proof}
+
+\subsection{一位记忆的后继补偿}\label{sec:memory}
+锐界的等号边不能相邻；第五续篇把后继损失量化，从而加强全圈约束 \cite{ExtensionFive}。下文 \(q_i\) 是式\eqref{eq:zparam}的奇数部分，并定义 \(h_i=q_i/3^{a_i}\)。于是 \(z_i=2^{\ell_i+1}3^{a_i}h_i\)，且 \(h_i\) 为正奇整数、\(3\nmid h_i\)。
+
+\begin{lemma}[特殊边及其后继]\label{lem:successor}
+令
+\[
+ F_0(z)=\frac9{32}z^\lambda+\frac{37}{32},\qquad
+ \sigma_i=1\ \Longleftrightarrow\ q_i=1,\ \ell_i\equiv4\pmod8.
+\]
+特殊边 \(\sigma_i=1\) 的桥恰为 \((2,2)\)，并有 \(z_{i+1}\le(4/3)F_0(z_i)\)；其余整数返回均有 \(z_{i+1}\le F_0(z_i)\)。特殊边之后 \(a_{i+1}=0,h_{i+1}=q_{i+1}\ge23\)，故 \(\sigma_i\sigma_{i+1}=0\)。若下一返回存在，则
+\begin{equation}\label{eq:halfsuccessor}
+ z_{i+2}\le\tfrac12F_0(z_{i+1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\(q\ge3\) 时第一桥步主项系数 \(q^{1-\lambda}/2<9/32\)：由 \(3^7>2^{11}\)、\(3^{18}>2^{28}\) 得 \(\lambda>11/7\)、\(3^{4/7}>16/9\)，无需浮点判断。\(q=1\)、\(\ell\) 奇数时系数至多 \(1/8\)。若 \(\ell\) 为偶数，则第二桥指数为 \(1+\vtwo(\ell+2)\)。当 \(\ell\equiv2\pmod4\)，两步给 \(3z^\lambda/16+15/16\)；当 \(\ell\equiv0\pmod8\)，前两指数虽为 \(2,2\)，输出仍是 A01，第三步给 \(F_0(z)\)。余下的 \(\ell\equiv4\pmod8\) 正是特殊边。这些分支覆盖所有输入。
+
+特殊边满足 \(8z'=3^{\ell+2}+7=2^Th'\)，其中 \(\ell=4+8j\)、\(h'\) 为正奇数，且右侧不被三整除。若 \(h'=1\)，模三知 \(T\) 为偶数，故
+\[
+ (2^{T/2}-3^{(\ell+2)/2})(2^{T/2}+3^{(\ell+2)/2})=7.
+\]
+两因子只能为 \(1,7\)，推出 \(\ell=0\)，矛盾。又 \(3^{\ell+2}+7\equiv1\pmod{15}\)，所以 \(h'\bmod15\in\{1,2,4,8\}\)。小于二十三的正奇非三倍数仅余 \(1,17,19\)；模七时 \(h'\) 必为非零平方，而 \(17,19\) 的余数为 \(3,5\)，均被排除。故 \(h'\ge23\)，在 \(32\to92=4\cdot23\) 取等。后继因奇部不为一而非特殊，其第一桥步系数至多 \(23^{1-\lambda}/2<9/64\)：用 \(\lambda>3/2\)、\(\sqrt{23}>32/9\) 即可；加法项 \(1/2<37/64\)。
+\end{proof}
+
+\begin{theorem}[记忆补偿的全圈高度]\label{thm:memory}
+设整数周期各边界 \(z_i\ge N\ge8\)，置
+\[
+ d_0=2-\lambda,\quad e_i=\sigma_{i-1},\quad X_i=\log_2z_i-d_0e_i,
+\]
+\[
+ \epsilon_N=\log_2\left(1+\frac{37}{9N^\lambda}\right),\qquad
+ b_N=\frac{5-2\lambda-\epsilon_N}{\lambda-1}.
+\]
+则沿圈有
+\begin{equation}\label{eq:memoryrec}
+ X_{i+1}-b_N\le\lambda(X_i-b_N)-(\lambda-1)^2e_i.
+\end{equation}
+从 \(z_0=Z\) 编号，并置
+\[
+ n_S=\sum_i e_i,\quad A_*=\sum_i a_i,\quad R_*=\sum_i\log_2h_i,
+ \quad G=\sum_{j=0}^{p-2}C_{p-1-j}(\lambda)e_j,
+\]
+有完整聚合约束
+\begin{align}\label{eq:memorysum}
+ C_p(\lambda)(\log_2Z-b_N)+(b_N-1)p
+ \ge{}&(2-\lambda)Q-\frac\delta{\log2}+E+\lambda A_*\notag\\
+ &+R_*-d_0n_S+(\lambda-1)^2G.
+\end{align}
+\(-\delta/\log2\) 后的项总和非负。特别地，当 \(N\ge1024\) 时，式\eqref{eq:HPN}可以改用更强的 \(b=391/125\)。
+\end{theorem}
+\begin{proof}
+引理\ref{lem:successor}把三类边统一写为
+\[
+ x_{i+1}\le\lambda x_i+2\lambda-5+\epsilon_N+d_0\sigma_i-e_i.
+\]
+减去 \(d_0e_{i+1}=d_0\sigma_i\) 后，\(e_i\) 的系数为 \(\lambda d_0-1=-(\lambda-1)^2\)，即得式\eqref{eq:memoryrec}。特殊边严格增长，因为比值超过 \((9/16)(3/2)^\ell>1\)；最小边界不能紧随特殊边，故 \(e_0=0,X_0=\log_2Z\)。迭代并求和得
+\[
+ \sum_iX_i\le C_p(\lambda)(\log_2Z-b_N)+b_Np-(\lambda-1)^2G.
+\]
+而整数分解及式\eqref{eq:ellidentity}给
+\[
+ \sum_iX_i=(2-\lambda)Q-\delta/\log2+E+p+\lambda A_*+R_*-d_0n_S.
+\]
+比较即得式\eqref{eq:memorysum}。特殊后继的奇部至少二十三，故 \(R_*\ge n_S\log_2 23\ge d_0n_S\)，后一比较在 \(n_S>0\) 时严格。
+
+符号条件 \(1<b_N<\log_2N\) 对 \(N\ge8\) 成立。前者等价于 \(9/32+37/(32N^\lambda)<2/3\)，在 \(N=8\) 左侧为 \(35/108\)；后者等价于 \(F_0(N)>N\)，由 \(F_0(8)=35/4>8\)、\(F_0'(t)\ge243\lambda/256>1\) 得证。故可以像命题\ref{prop:shifted}那样先对整个正的移位表达式用 \(p\le P\) 放大。任意 \(1<b\le b_N\) 均可代替 \(b_N\)。在 \(N=1024\)，精确整数比较
+\begin{equation}\label{eq:391check}
+ 2^{1016}531441^{125}>3^{641}531478^{125}
+\end{equation}
+证明 \(b_N>391/125\)，单调性覆盖更大 \(N\)。舍去非负项，再用间隙上界和认证对数端点，就得到改进包络。
+\end{proof}
+
+这不是逐边单调下降势。例如 \(31\to91\to103\) 的校正整数高度 \((3/4)^{e_i}z_i\) 为 \(32\to69\to104\)。新移位把 \(P=27\) 的失败见证提升到约 \(13.53603698353<33\)，把 \(P=82\) 的失败见证提升到约 \(47.81718738913<73\)，故仍不改变正式的 \(26,81\) 阈值。配套精确检查覆盖 \(10^6\) 以下全部 \(250000\) 个 A11 起点、其中 \(249484\) 个已定义返回及 \(64\) 个指定等号族例；无限参数结论由上述证明承担。
+
+\section{Laurent 下界与完整 Farey 区间覆盖}\label{sec:finite}
+\subsection{有效双对数下界及无限尾}
+Laurent 的推论二及表一 \cite{Laurent2008}取
+\[
+ \alpha_1=3,\quad\alpha_2=2,\quad b_1=Q,\quad b_2=D,
+ \quad d=1,\quad\log A_1=\log3,\quad\log A_2=1.
+\]
+这些代数数乘法独立。因 \(D<3Q\)，归一化系数 \(b'=Q+D/\log3<4Q\)。表参数十给常数 \(25.2\)，并有 \(25.2\log3<28\)，因此
+\begin{equation}\label{eq:laurent}
+ \log\delta>-28\max\{\log(4Q)+19/50,10\}^2.
+\end{equation}
+原定理无需 \(D,Q\) 互素；本文也不先约分这些计数，更不假设间隙有固定正下界。
+
+对固定 \(P\) 取
+\[
+ c_P=\frac{287/1000}{\Cbar_P},\qquad
+ J_0=\frac7{10}\operatorname{bitlength}(4P).
+\]
+因 \(287/1000<\log(4/3)\)，式\eqref{eq:coarse}给 \(\log Z>c_PQ\)。当 \(c_PQ>2\) 时 \(Z-2>Z/2\)，从而 \(\delta<4Pe^{-c_PQ}\)。结合式\eqref{eq:laurent}，必要条件为
+\begin{equation}\label{eq:tailnecessary}
+ c_PQ<\log(4P)+28\max\{\log(4Q)+19/50,10\}^2.
+\end{equation}
+选二的幂 \(q_0=2^k\)，令 \(h=\max\{(7/10)(k+2)+19/50,10\}\)。证书精确核验
+\begin{equation}\label{eq:tailcheck}
+ c_Pq_0>J_0+28h^2,\qquad c_Pq_0>56h,\qquad c_Pq_0>2.
+\end{equation}
+这里 \(\log2<7/10\)，所以第一式严格排除端点；右侧对数分支导数是 \(56(\log(4Q)+19/50)/Q\)，并在 \(Q\ge q_0\) 递减，常数分支导数为零。第二式保证端点之后再无交叉。因此不是抽样，而是完整排除 \(Q\ge q_0\) 的无穷尾。
+
+\subsection{未约分计数也适用的 Farey 间隙}
+\begin{lemma}[相邻分数给出的正误差界]\label{lem:farey}
+若
+\[
+ \frac ab<\lambda<\frac cd,\quad bc-ad=1,\quad
+ b,d\le R,\quad b+d>R,
+\]
+则所有整数 \(1\le Q\le R,D-Q\lambda>0\) 均满足
+\begin{equation}\label{eq:fareygap}
+ D-Q\lambda\ge c-d\lambda.
+\end{equation}
+\end{lemma}
+\begin{proof}
+置 \(U=cQ-dD,V=bD-aQ\)，行列式一给
+\((D,Q)=U(a,b)+V(c,d)\)。若 \(D/Q\ge c/d\)，则 \(U\le0,V\ge1\)，故
+\(D-Q\lambda=U(a-b\lambda)+V(c-d\lambda)\ge c-d\lambda\)。若 \(\lambda<D/Q<c/d\)，则 \(U,V\) 均为正整数，推出 \(Q=Ub+Vd\ge b+d>R\)，矛盾。无需 \(D,Q\) 互素。
+\end{proof}
+
+每条证书记录给一个连续整数区间 \([L,R]\) 及对该 \(R\) 成立的相邻分数，导出严格有理下界 \(\gamma<c\log2-d\log3\le\delta\)。由式\eqref{eq:gapbounds}，任何可能周期必须有
+\begin{equation}\label{eq:heightthreshold}
+ Z<2+\frac{2P}{\gamma}.
+\end{equation}
+若已验证高度 \(N\) 不低于右侧，直接排除；否则取整数位数 \(m\) 使 \(2^m>2+2P/\gamma\)，再核验 \(H_{P,N}(L)\ge m\)。因为包络随 \(Q\) 递增，该一次检查覆盖整个区间。连续区间无缺口地覆盖 \(1\le Q<q_0\)，再与无限尾拼合。
+
+所有对数符号均由有理端点认证。一个可复现做法对 \(t=2,3\) 用
+\[
+ \log t=2\sum_{j=0}^{M-1}\frac{x^{2j+1}}{2j+1}+\mathcal R_M,
+ \quad x=\frac{t-1}{t+1},\quad
+ 0<\mathcal R_M<\frac{2x^{2M+1}}{(2M+1)(1-x^2)}.
+\]
+独立审核器使用二百六十项、三百八十四位二进有理数向外舍入，并不导入生成器的对数或 Farey 邻项例程。浮点近似只用于显示。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrl@{}}\toprule
+验证高度&\(P\)&区间数&高度通过&锐界通过&结论\\\midrule
+\(2^{32}\)&26&43&38&5&全部通过\\
+\(2^{32}\)&27&43&37&5&一个见证失败\\
+\(2^{71}\)&81&98&93&5&全部通过\\
+\(2^{71}\)&82&99&93&5&一个见证失败\\\bottomrule
+\end{tabular}
+\caption{四个记录集共二百八十三个区间。失败行尚各有一个锐高度失败见证，不在“通过”栏内。}\label{tab:certificates}
+\end{table}
+
+局部 \(P=26\) 的尾界为 \(q_0=34359738368\)；外部 \(P=81\) 为 \(q_0=9444732965739290427392\)。原移位 \(b=12/5\) 下，\(P=27\) 在
+\[
+ (D,Q)=(17087915,10781274)
+\]
+失败：所需三十三位，而包络约 \(12.80808270415\)。\(P=82\) 在
+\[
+ (D,Q)=(7354673373747273033,4640282259296926456)
+\]
+失败：所需七十三位，而包络约 \(47.08918738913\)。与之相对，\(P=81\) 对应有效见证超过 \(73.23068619948\)，足以严格超过七十三位。失败仅表示这套证书未能推进到下一 \(P\)，不是存在周期的证据。
+
+定理\ref{thm:mainfinite}现在由完整区间覆盖、无限尾、已验证最低高度及表\ref{tab:certificates}得出。独立审核器另对覆盖、行列式、间隙、移位、尾上界和高度六类损坏记录进行拒绝测试。第\ref{sec:memory}节的新移位仍不能修复两个失败端点，因此正式全字类阈值保持不变。
+
+\section{最优桥偏移与资源联合界}\label{sec:joint}
+对满足 \(3^a\mid H\) 的桥，有
+\begin{equation}\label{eq:Ca}
+ B<C_a,\qquad (C_0,C_1,C_2,C_3)=\left(2,\frac32,\frac98,\frac{135}{128}\right).
+\end{equation}
+先证明这些界覆盖任意桥长。递推保持 \(3\nmid H+2^s\)，空前缀亦然：末指数奇数时 \(H\equiv0\pmod3\)，末指数偶数时 \(H\) 与 \(2^s\) 模三同为非零余数。若 \(3\mid H\)，末指数必奇且至少三，故从 \(B'=1+(3B-2)/2^k\)、\(B<2\) 得 \(B'<3/2\)。若 \(9\mid H\)，末指数三会给 \(H'=3(H+2^s)\)，赋值恰为一，所以末指数至少五，得 \(B<9/8\)。
+
+若 \(27\mid H\)，末指数至少七时 \(B<33/32<135/128\)。末指数五时，倒数第二指数必偶；后缀 \((2,5)\) 的分子为 \(9(H_0+7\cdot2^{s_0})\)，由不变量可知赋值恰为二。因此倒数第二指数至少四，它给 \(B<5/4\)，再附加五得 \(B<15/16+(3/32)(5/4)=135/128\)。不存在前缀的短字也可直接代入排除。
+
+\begin{theorem}[锐联合桥包络]\label{thm:joint}
+对每个非空桥、\(3^a\mid H\)、\(a\in\{0,1,2,3\}\) 及实数 \(z\ge4\)，有
+\begin{equation}\label{eq:joint}
+ \frac{-\log(1-B/z)}t\le\frac{-\log(1-b_a/z)}{t_a},
+\end{equation}
+其中常数与取等字见表\ref{tab:joint}，特别有 \(B/t\le b_a/t_a\)。最优性指满足整除条件的抽象桥字，并不声称取等桥可以反复构成整数周期。
+\end{theorem}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccrr@{}}\toprule
+\(a\)&\(C_a\)&\(b_a\)&\(t_a\)&取等桥&\(T_a\)&小字数/合格数\\\midrule
+0&2&\(1/2\)&1&\((2)\)&7&63/63\\
+1&\(3/2\)&\(3/4\)&2&\((3)\)&6&31/10\\
+2&\(9/8\)&\(63/64\)&5&\((2,5)\)&6&31/1\\
+3&\(135/128\)&\(1053/1024\)&8&\((2,4,5)\)&9&255/2\\\bottomrule
+\end{tabular}
+\caption{解析尾从资源 \(T_a\) 起；此前所有正合成分拆均已精确检查。}\label{tab:joint}
+\end{table}
+\begin{proof}
+令 \(x=1/z\in[0,1/4]\)。式\eqref{eq:joint}两侧在零处均为零，其导数分别为
+\(B/[t(1-Bx)]\)、\(b_a/[t_a(1-b_ax)]\)。分母为正，交叉相乘后的差关于 \(x\) 为仿射式，只需检查零和四分之一两个端点，再积分。
+
+取
+\begin{equation}\label{eq:jointtail}
+ T_a=\left\lceil\frac{t_aC_a(4-b_a)}{b_a(4-C_a)}\right\rceil.
+\end{equation}
+当 \(t\ge T_a\)，以 \(C_a/T_a\) 放宽导数，有
+\[
+ \frac B{t(1-Bx)}<\frac{C_a}{T_a(1-C_ax)}
+ \le\frac{b_a}{t_a(1-b_ax)},
+\]
+后一项比较由同样两个有理端点证明，故覆盖无限尾。对于 \(1\le t<T_a\)，全部桥恰为 \(t\) 的正合成分拆 \((k_1-1,\ldots,k_r-1)\)，各 \(t\) 有 \(2^{t-1}\) 个，总数 \(2^{T_a-1}-1\)。按式\eqref{eq:Hrec}计算，筛出 \(3^a\mid H\)，再检验两端点有理不等式。表\ref{tab:joint}列出全部计数。\(a=2\) 的唯一合格小字为 \((2,5)\)；\(a=3\) 仅有 \((2,4,5)\) 与 \((3,7)\)，分别为 \((H,s)=(1053,11),(513,10)\)。附录\ref{app:enumeration}给出完整有限枚举规则。代入表中取等桥即证等号与最优性。
+\end{proof}
+
+\begin{corollary}[赋值层的周期高度]\label{cor:jointheight}
+若 \(a_*\ge a\in\{0,1,2,3\}\)，则
+\begin{equation}\label{eq:jointheight}
+ Z\le\frac{b_a}{1-e^{-t_a\rho}}<b_a+\frac{b_a}{t_a\rho}.
+\end{equation}
+若再有 \(Z\ge N\ge4\)，则
+\begin{equation}\label{eq:rhofilter}
+ \rho\le\frac{-\log(1-b_a/N)}{t_a}<\frac{b_a}{t_a(N-b_a)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+命题\ref{prop:closure}使每个 \(H_i\) 被 \(3^a\) 整除。将式\eqref{eq:joint}乘 \(t_i\) 后沿圈求和，利用 \(z_{i+1}\ge Z\)，得
+\(\delta\le(D-Q)[-\log(1-b_a/Z)]/t_a\)。解出 \(Z\)，并用 \(e^x>1+x\) 得严格有理上界；最后一式用 \(-\log(1-x)<x/(1-x)\)。
+\end{proof}
+
+\subsection{低赋值的显式归一化间隙排除与放缩}
+取 \(a\in\{0,1,2\}\)，给定已验证高度 \(Z\ge N\ge4\)，记
+\[
+ R_a(N)=\frac{-\log(1-b_a/N)}{t_a},\qquad
+ U_a(N)=\frac{b_a(2N-b_a)}{2t_aN(N-b_a)},\qquad
+ V_a(N)=\frac{b_a}{t_a(N-b_a)}.
+\]
+每个 \(a_*\ge a\) 的周期均须满足
+\begin{equation}\label{eq:rhoexplicit}
+ \rho\le R_a(N)<U_a(N)<V_a(N).
+\end{equation}
+因此 \(\rho\ge U_a(N)\) 或较简便的 \(\rho\ge V_a(N)\) 均排除任意返回数，且包含这两个有理阈值的等号。所用逐步放缩为：当 \(0<x<1\)，
+\begin{equation}\label{eq:logrelax}
+ x+\frac{x^2}{2}<-\log(1-x)
+ <x+\frac{x^2}{2(1-x)}<\frac{x}{1-x}.
+\end{equation}
+证明只需展开 \(-\log(1-x)=\sum_{k\ge1}x^k/k\)：将 \(k\ge2\) 的系数 \(1/k\) 均放大到 \(1/2\)，其中 \(k=3\) 给严格性。取 \(x=b_a/N\)，得到完全显式的有理函数：
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}ccc@{}}\toprule
+赋值层 & 较锐充分阈值 \(U_a(N)\) & 简便阈值 \(V_a(N)\)\\\midrule
+\(a_*\ge0\)&\(\dfrac{4N-1}{4N(2N-1)}\)&\(\dfrac{1}{2N-1}\)\\
+\(a_*\ge1\)&\(\dfrac{3(8N-3)}{16N(4N-3)}\)&\(\dfrac{3}{8N-6}\)\\
+\(a_*\ge2\)&\(\dfrac{63(128N-63)}{640N(64N-63)}\)&\(\dfrac{63}{320N-315}\)\\\bottomrule
+\end{tabular}
+\end{center}
+三行尤其分别适用于 \(a_*=0,1,2\)。代入本地高度 \(N=2^{32}\)，简便阈值依次为
+\[
+ \frac1{8589934591},\quad\frac3{34359738362},\quad
+ \frac{63}{1374389534405};
+\]
+采用外部已发表 \(2^{71}\) 验证时，依次为
+\[
+ \frac1{4722366482869645213695},\quad
+ \frac3{18889465931478580854778},\quad
+ \frac{63}{755578637259143234191045}.
+\]
+较锐阈值为以上数值再乘 \(1-b_a/(2N)\)。这些是排除的充分阈值，不是周期存在的充要判据。原对数滤器的首个比较为非严格，故仅凭它可直接排除的是 \(\rho>R_a(N)\)。
+
+对于任意小正间隙，定义上包络 \(H_a(\rho)=b_a/(1-e^{-t_a\rho})\)，则
+\[
+ Z\le H_a(\rho)<b_a+\frac{b_a}{t_a\rho},\qquad
+ \lim_{\rho\downarrow0}\rho H_a(\rho)
+ =\lim_{N\to\infty}NR_a(N)=\frac{b_a}{t_a}
+ \in\left\{\frac12,\frac38,\frac{63}{320}\right\}.
+\]
+极限描述上界的尺度，并不声称存在达到此尺度的整数周期。固定验证高度下，这一方法仍留下靠近 \(\rho=0\) 的正区间。
+
+\subsection{有限候选域及继承的 A3 排除}
+非平凡周期的最小边界随后必严格增长；否则等号即为不动点，而定理\ref{thm:mainfinite}已排除该情形。第\ref{sec:jumps}节将证明整数增长强迫乘子 \(3^{\ell+r}/2^{\ell+s}>1\)。对 \(3^a\mid H\)，必要上升长度为
+\begin{equation}\label{eq:gvalues}
+ \ell\ge g(a),\qquad(g(0),g(1),g(2),g(3))=(1,3,7,11).
+\end{equation}
+这不依赖巨大 A3 运算：若 \(\ell\le g-1\)，由 \(r\le t\) 有
+\[
+ \frac{3^{\ell+r}}{2^{\ell+s}}\le(3/2)^{g-1}(3/4)^t.
+\]
+对 \((a,g)=(1,3),(2,7),(3,11)\)，右侧在 \(t\ge3,9,15\) 分别不大于一。较小资源仅需检查 \(3,255,16383\) 个合成分拆，其中合格者为 \(1,12,128\)，均在 \(\ell=g-1\) 不增长；使用整数幂比较即可。这给出含解析尾的完整证明。
+
+当 \(\rho\ge\kappa\)，置
+\[
+ U_a=\left\lceil b_a+\frac{b_a}{t_a\kappa}\right\rceil-1.
+\]
+最低边界具有形式 \(Z=2^{\ell+1}3^ah\)，\(\ell\ge g(a)\)，此处 \(h\) 为正奇数但允许被三整除。唯一的二进分解给候选总数
+\begin{equation}\label{eq:candidatecount}
+ \left\lfloor\frac{U_a}{2^{g(a)+1}3^a}\right\rfloor.
+\end{equation}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}crr@{}}\toprule
+层&整数高度上限 \(U_a\)&候选最小点数\\\midrule
+\(a_*\ge0\)&44,793,290,258,908,685,968,820&11,198,322,564,727,171,492,205\\
+\(a_*\ge1\)&33,594,967,694,181,514,476,615&699,895,160,295,448,218,262\\
+\(a_*\ge2\)&17,637,358,039,445,295,100,223&7,655,103,315,731,464,887\\
+\(a_*\ge3\)&11,515,462,559,236,046,466,106&104,125,638,013,925,478\\\bottomrule
+\end{tabular}
+\caption{在 \(\rho\ge\kappa\) 下的联合界候选域。前三层未穷举；各层嵌套，计数不能相加。}\label{tab:domains}
+\end{table}
+
+既有 A3 已完成整个较旧域
+\begin{equation}\label{eq:oldA3}
+ a_*\ge3,\qquad Z<C_3+\frac{C_3}{8\kappa}
+\end{equation}
+的候选排除。其计算证书检查候选最小点后续的下降或赋值损失，枚举本身不依赖实际周期间隙值。证据范围见第\ref{sec:evidence}节。
+
+\begin{corollary}[已完成 A3 域的严格扩展]\label{cor:A3}
+采用既有 A3 有限域证书，式\eqref{eq:maina3}区域不存在非平凡正整数周期。
+\end{corollary}
+\begin{proof}
+因为 \(b_3/C_3=39/40\)，式\eqref{eq:jointheight}给
+\[
+ Z<b_3+\frac{b_3}{8(39\kappa/40)}
+ =C_3+\frac{C_3}{8\kappa}-\frac{27}{1024},
+\]
+严格落在旧已完成域内部。新间隙阈值恰为
+\(17511/1608974986100000000000000000\)。
+\end{proof}
+
+\section{赋值跳跃与整数性的作用}\label{sec:jumps}
+将整数边界唯一写为 \(z=2^{\ell+1}3^ah\)，其中 \(h>0\) 为奇数、\(3\nmid h\)。记 \(a'=\vthree(z')\)、\(v=\vthree(H)\)。消去二进分母得
+\begin{equation}\label{eq:jumpform}
+ 2^{s-1}z'=3^{a+Q}h+H.
+\end{equation}
+
+\begin{proposition}[饱和跳跃强迫下降]\label{prop:saturation}
+有
+\[
+ a'\ge a+Q\ \Longleftrightarrow\ v\ge a+Q.
+\]
+若上述条件不成立，则 \(a'=v<a+Q\)。在成立的饱和情形，每个整数返回均满足
+\begin{equation}\label{eq:saturation}
+ z'\le2h-2<z.
+\end{equation}
+若该返回位于最低高度为 \(Z\) 的周期，则饱和输入必有
+\begin{equation}\label{eq:saturationcycle}
+ z\ge2^\ell3^a(Z+2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+式\eqref{eq:jumpform}中的两个三进赋值在不相等时取较小者；相等时可以进一步抵消，但两项都被 \(3^{a+Q}\) 整除。故得到双向条件及非饱和公式。饱和时 \(3^{a+Q}\le H<2^s\)，从而
+\[
+ z'=\frac{3^{a+Q}h+H}{2^{s-1}}<2h+2.
+\]
+\(h\) 奇，\(2h+2\) 与 \(z'\) 均为四的倍数，严格不等式给 \(z'\le2h-2\)。若 \(z'\ge Z\)，则 \(h\ge(Z+2)/2\)，代回 \(z\) 即得式\eqref{eq:saturationcycle}。
+\end{proof}
+
+\begin{proposition}[整数增长的精确判据]\label{prop:growth}
+整数完整返回严格增长当且仅当其乘子 \(3^Q/2^D>1\)。增长时
+\begin{equation}\label{eq:growthval}
+ a'=\vthree(H)<Q.
+\end{equation}
+\end{proposition}
+\begin{proof}
+乘子大于一、偏移为正显然推出增长。反之若乘子不大于一而 \(z'>z\)，则式\eqref{eq:affine}给 \(0<z'-z<2\)，但左侧是四的正倍数，矛盾。增长蕴含 \(2^{\ell+s}<3^{\ell+r}=3^Q\)，从而 \(H<2^s<3^Q\)，故 \(\vthree(H)<Q\le a+Q\)。用非饱和公式即得结论。
+\end{proof}
+
+整数格点在这两项结论中不可省略。有理例
+\[
+ \frac1{1483}\longmapsto\frac{743}{1483}\longmapsto\frac{29}{1483}
+\]
+的精确指数为 \(1,7\)，形成完整返回，其乘子为 \(9/256<1\)，却从首项增长；边界赋值为 \(a=0,a'=3\)，而 \(Q=2,\vthree(H)=2\)。这同时显示有理情形的增长不再强迫上述乘子及输出赋值条件。
+
+\section{三种固定桥模板中的异常上升}\label{sec:defect}
+本节排除三个结构明确的字族，不对返回数或正间隙作截断，也不使用任何考拉兹验证高度。已审核的第五续篇以 Laurent 下界处理无限尾，以精确端点计算处理有限前段 \cite{ExtensionFive}。
+
+\begin{lemma}[重复块的余项消元]\label{lem:defect}
+设完整返回块 \(X(y)=(Ay+J)/b\)、\(Y(y)=(Cy+K)/e\)，考虑 \(X^rY\)，\(r\ge1\)。置
+\[
+ h=b-A,\quad S_r=\frac{b^r-A^r}{b-A},\quad
+ \Delta=eb^r-CA^r,\quad W=CJS_r+Kb^r,\quad R=J(C-e)+hK.
+\]
+若 \(\Delta>0\)，则
+\begin{equation}\label{eq:defectidentity}
+ hW=J\Delta+b^rR.
+\end{equation}
+整数闭合必有 \(\Delta\mid R\)。进一步，共同约分分母 \(d=\Delta/\gcd(\Delta,W)\) 满足
+\begin{equation}\label{eq:defectden}
+ \frac d{\gcd(d,h)}=\frac\Delta{\gcd(\Delta,R)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+重复块给 \(b^ry_r=A^ry_0+JS_r\)，末块给 \(\Delta y_0=W\)。乘以 \(h\) 并展开即得式\eqref{eq:defectidentity}。\(b\) 为二的幂，故 \(\gcd(b,\Delta)=1\)，从 \(\Delta\mid W\) 推出 \(\Delta\mid R\)。又 \(\gcd(\Delta,hW)=\gcd(\Delta,R)\)。写 \(\Delta=gd,W=gw,\gcd(d,w)=1\)，左侧为 \(g\gcd(d,h)\)，即得分母公式。
+\end{proof}
+
+真正返回块有 \(b\ne A\)。若 \(R=0\)，整除条件自动成立，不能用大小关系宣称矛盾；此时共同正不动点若存在，只能为 \(J/h\)，其整数性要另检 \(h\mid J\)。若 \(\Delta\le0\)，因 \(W>0\) 而不能正闭合。后面三个族均有 \(R>0\)。
+
+\begin{theorem}[三族的完整无界排除]\label{thm:defect}
+从表\ref{tab:defect}任取一行，令 \(X=(\ell;w)\)、\(Y_t=(\ell+t;w)\)。对所有整数 \(p\ge2,t\ge1\)，只要
+\begin{equation}\label{eq:defectgap}
+ \Delta=2^tb^p-3^tA^p>0,
+\end{equation}
+循环字 \(X^{p-1}Y_t\) 及任意整体旋转都不能是正整数完整返回周期。其正有理实现具有精确指数且为本原字，所有边界三进赋值均为表中的 \(a\)。每个族含有 \(p\to\infty,\delta\to0^+,\rho\to0^+\)、最小有理高度趋于无穷的子列。
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccrrrrrr@{}}\toprule
+\(a\)&\(\ell\)&\(w\)&\(H\)&\(q\)&\(d_0\)&\(A\)&\(b\)&\(J\)\\\midrule
+0&1&\((2,2)\)&7&3&5&27&32&7\\
+1&2&\((3)\)&3&3&5&27&32&6\\
+2&6&\((2,5)\)&63&8&13&6561&8192&2016\\\bottomrule
+\end{tabular}
+\caption{单块参数 \(q=\ell+r,d_0=\ell+s\)；全字参数为 \(Q=qp+t,D=d_0p+t\)。}\label{tab:defect}
+\end{table}
+\begin{proof}
+异常块有 \(C=3^tA,e=2^tb,K=2^tJ\)，故引理\ref{lem:defect}的余项化为
+\[
+ R=JA(3^t-2^t)>0.
+\]
+若整数闭合，则 \(\Delta\le R\)，从而
+\[
+ e^\delta-1\le JA^{1-p}(1-(2/3)^t)<JA^{1-p},\qquad
+ \delta<JA^{1-p}.
+\]
+表中均有 \(A<b<3A/2\)，所以 \(\delta=p\log(b/A)-t\log(3/2)>0\) 蕴含 \(1\le t<p,Q<9p\)。表中又有 \(d_0<3q\)，直接给 \(D=d_0p+t<3(qp+t)=3Q\)，无需整数周期间隙引理。因此可独立使用式\eqref{eq:laurent}。由 \(J\le2016<2^{11},A\ge27,\log2<7/10,\log3>1\)，整数闭合必须满足
+\begin{equation}\label{eq:defecttail}
+ 3p-\frac{107}{10}<28\max\{\log(36p)+19/50,10\}^2.
+\end{equation}
+在 \(p_0=2048\)，有 \(36p_0<2^{17}\)，最大值小于 \(h_0=307/25\)。精确计算
+\[
+ 3p_0-107/10-28h_0^2=2388681/1250>0,\qquad
+ 56h_0/p_0=2149/6400<3.
+\]
+对数分支的导数 \(56(\log(36p)+19/50)/p\) 在此范围递减，常数分支导数为零，故式\eqref{eq:defecttail}对所有实数 \(p\ge2048\) 均不成立。
+
+剩下 \(2\le p\le2047\)。定义 \(t_{\max}\) 为使式\eqref{eq:defectgap}成立的最大非负整数，以下两个整数比较精确认证它：
+\[
+ b^p2^{t_{\max}}>A^p3^{t_{\max}},\qquad
+ b^p2^{t_{\max}+1}<A^p3^{t_{\max}+1}.
+\]
+等号因唯一分解不可能。令 \(x=(3/2)^t\)，有
+\[
+ \frac\Delta R=\frac{b^p-A^px}{JA(x-1)},\qquad
+ \frac{d}{dx}\frac\Delta R=\frac{A^p-b^p}{JA(x-1)^2}<0.
+\]
+故只须在最大允许端点检验 \(\Delta>R\)，较小正 \(t\) 自动被覆盖。三个族实际检查 \(2045,2045,2046\) 个非空端点，共 \(6136\) 个；由单调性覆盖的参数对分别为 \(877300,877300,1146724\)。除第三族 \((p,t)=(2,1)\) 外，大小测试全部成立。唯一例外为
+\[
+ \Delta=5077565,\quad R=13226976,\quad R\bmod\Delta=3071846\ne0.
+\]
+该 \(p\) 的最大允许 \(t\) 恰为一，直接整除测试已完整覆盖它。有限复现算法仅需遍历三行及 \(p=2,\ldots,2047\)，用上述整数比较确定端点并检查所述测试。独立审核器从普通步重建 \(J\)，以二分法寻找端点，不导入生成器的递推游标。这就排除全部有限参数和无限尾。
+
+命题\ref{prop:closure}给精确正有理实现。所有桥 \(\vthree(H)=a\)，因此输入边界赋值至少为 \(a\)，由式\eqref{eq:yrec}两项赋值不等，输出恰为 \(a\)。唯一异常上升长度与其余块不同，普通指数字若真重复，其完整分块也真重复，导致异常块不止一个，矛盾，故本原性成立。
+
+最后，\(\eta=\log(b/A)/\log(3/2)\in(0,1)\) 因二、三乘法独立而无理。取递增 \(p_j\) 使 \(\{p_j\eta\}\to0^+\)，置 \(t_j=\lfloor p_j\eta\rfloor\ge1\)，则
+\(\delta_j=\log(3/2)\{p_j\eta\}\to0^+\)、\(D-Q=(d_0-q)p_j\to\infty\)。令 \(\alpha=A/b<1,\beta=J/b\)，异常块前的边界为最小边界，且
+\[
+ y_{\min}=\frac{\beta(1-\alpha^p)}{(1-\alpha)(1-e^{-\delta})}.
+\]
+该值超过基础块不动点 \(\beta/(1-\alpha)\)，所以基础块逐次下降、异常块增长；在所取子列中分母趋零、分子趋正数，故最小有理高度趋于无穷。
+\end{proof}
+
+定理严格限制于指定桥、指定基础上升和恰好一个较长上升块。多异常块、混合桥、其他基础上升长度均不在覆盖内。小间隙有理子列的异常上升长度也增长，所以不能从实高度趋于无穷推断其满足全部整数格点必要条件。这些限制保留了一般低赋值整数周期问题。
+
+\subsection{集中在循环区段内的多个异常上升}\label{sec:multidefect}
+仍取表\ref{tab:defect}的三种固定模板。本节用 \(n_i\ge0\) 表示新增上升长度，与其他章节的桥资源 \(t_i\) 区分。第 \(i\) 块参数为
+\[
+ (A_i,b_i,J_i)=(A3^{n_i},b2^{n_i},J2^{n_i}),\quad
+ T=\sum_i n_i,\quad\Delta=b^p2^T-A^p3^T.
+\]
+长度 \(s\) 的循环区段是包含所有正 \(n_i\) 的连续 \(s\) 个块位置，区段内部允许零异常；余下 \(p-s\) 个位置构成连续基础块段。
+
+\begin{theorem}[集中多异常上升的完整排除]\label{thm:multidefect}
+对表\ref{tab:defect}的每个模板，若 \(p\ge2\) 且所有正异常包含于长度
+\(s\le\lfloor3p/4\rfloor\) 的循环区段，则该字不能实现正整数完整返回周期。等价条件是至少存在连续 \(\lceil p/4\rceil\) 个基础块。全零异常字另行排除。区段内异常数及每个异常的大小均无上界，也不对正 \(\delta\) 或 \(\rho\) 设置截断。
+\end{theorem}
+\begin{proof}
+只须考虑 \(T>0,\Delta>0\)。置 \(h=b-A,v_i=hy_i-J\)，直接代入得
+\[
+ b2^{n_i}v_{i+1}=A3^{n_i}v_i+JA(3^{n_i}-2^{n_i}).
+\]
+将字旋转为 \(p-s\) 个基础块后接异常区段，并将区段编号为 \(i=0,\ldots,s-1\)。令 \(P_i=\sum_{k<i}n_k\)，复合递推给
+\begin{align}
+ \Delta v_0&=b^{p-s}JA F,\label{eq:spanclosure}\\
+ F&=\sum_{i=0}^{s-1}(3^{n_i}-2^{n_i})b^i A^{s-1-i}
+ 2^{P_i}3^{T-P_i-n_i}>0.\label{eq:spanF}
+\end{align}
+因 \(\gcd(\Delta,6)=1\)，可消去 \(JA b^{p-s}\) 的全部二、三因子。记
+\(j=J/(2^{v_2(J)}3^{v_3(J)})\)，三行依次为 \(7,1,7\)，故整数闭合必有 \(\Delta\mid jF\)。更精确地，\(hW=J\Delta+b^{p-s}JA F\) 给
+\[
+ \frac d{\gcd(d,h)}=\frac\Delta{\gcd(\Delta,jF)},\qquad
+ d=\frac\Delta{\gcd(\Delta,W)}.
+\]
+关键放缩保留总异常量。取 \(x=2/3\)，望远镜求和得
+\[
+ \frac F{3^T}
+ =\sum_{i=0}^{s-1}b^iA^{s-1-i}x^{P_i}(1-x^{n_i})
+ \le b^{s-1}\sum_{i=0}^{s-1}x^{P_i}(1-x^{n_i})
+ =b^{s-1}(1-x^T).
+\]
+于是 \(0<jF\le j b^{s-1}(3^T-2^T)\)，整数闭合强迫
+\begin{equation}\label{eq:spandelta}
+ \delta<e^\delta-1=\frac\Delta{A^p3^T}
+ \le jA^{-p}b^{s-1}(1-(2/3)^T)<jA^{-p}b^{s-1}.
+\end{equation}
+这只是必要上界，并未假设正实闭合边界就是整数。
+
+先处理 \(p\ge8192\) 的无限尾。如前，\(T<p\)、\(Q=qp+T<9p\)、\(D=d_0p+T<3Q\)，因此 Laurent 下界适用。由正级数
+\(\log u=2\sum_{k\ge0}((u-1)/(u+1))^{2k+1}/(2k+1)\)，取 \(\log3\) 级数的前两项，并以几何余项放缩 \(\log2\)，得严格界 \(\log3>13/12,\log2<7/10\)。三行分别满足
+\[
+ \log A-\tfrac34\log b>
+ \frac58,\ \frac58,\ \frac{221}{120},\qquad j/b<1.
+\]
+式\eqref{eq:spandelta}与 \(s\le3p/4\) 给 \(\log\delta<-5p/8\)，结合 Laurent 必须有
+\begin{equation}\label{eq:spantail}
+ \frac{5p}{8}<28\max\{\log(36p)+19/50,10\}^2.
+\end{equation}
+在 \(p_0=8192=2^{13}\)，用 \(\log36<4\) 将最大值严格放大为 \(h_0=337/25\)，且
+\[
+ \frac{5p_0}{8}-28h_0^2=\frac{20068}{625}>0,\qquad
+ \frac{56h_0}{p_0}=\frac{2359}{25600}<\frac58.
+\]
+对数分支的导数此后递减，常数分支导数为零，故式\eqref{eq:spantail}在所有实数 \(p\ge p_0\) 均失败。\(\log36<4\) 可由 \(e^2>1+2+2+4/3>6\) 直接得到。
+
+有限部分取 \(2\le p\le8191\)、\(s_0=\lfloor3p/4\rfloor\)。令 \(T_{\max}\) 为使 \(b^p2^T>A^p3^T\) 成立的最大非负整数，使用 \(T_{\max}\) 与下一整数处的两次精确幂比较认证它。若为零，则没有正异常。否则置 \(x=(3/2)^T>1\)，
+\[
+ \frac\Delta{j b^{s_0-1}(3^T-2^T)}
+ =\frac{b^p-A^px}{j b^{s_0-1}(x-1)}=:G_p(x),\qquad
+ G_p'(x)=\frac{A^p-b^p}{j b^{s_0-1}(x-1)^2}<0.
+\]
+故在 \(T_{\max}\) 检查比值大于一，即同时覆盖所有较小正 \(T\) 及 \(s\le s_0\)。三行实际独立复现的非空端点共
+\[
+ 8189+8189+8190=24568,
+\]
+借单调性覆盖 \(14054252+14054252+18366606=46475110\) 组 \((p,T)\)，没有例外。三行最小比值依次为
+\[
+ \frac{6487}{224},\quad\frac{6487}{32},\quad
+ \frac{267443361963083}{469762048},
+\]
+分别位于 \((p,T,s_0)=(3,1,2),(3,1,2),(4,2,3)\)。复现只需三组整数模板、上述有限循环和两个端点认证，不必枚举所有异常位置。两套独立实现的每个 \((p,T_{\max},s_0,\Delta,\text{上界})\) 记录完全一致，源码与报告在配套仓库 \file{research/extension6/}。有限精确计算与解析尾合起来完成全范围排除。若 \(T=0\)，所有边界均为 \(J/(b-A)\)，三行皆非整数，故也被排除。
+\end{proof}
+
+\begin{corollary}[至多两个异常上升]\label{cor:twodefect}
+对上述三种模板，所有至多含两个正异常的字均被排除，返回数及正间隙不限。
+\end{corollary}
+\begin{proof}
+若 \(p=1\)，正间隙强迫 \(T<p\)，故 \(T=0\)。当 \(p\ge2\)，零或一个异常已被排除。两个正异常有 \(T\ge2\)，从而 \(p\ge3\)。两段间隔中的零异常总长为 \(p-2\)，较长者至少为 \(\lceil(p-2)/2\rceil\ge\lceil p/4\rceil\)（对每个整数 \(p\ge3\) 成立），应用定理\ref{thm:multidefect}即得。
+\end{proof}
+
+循环区段条件约束异常的位置，不能只按异常数替代。缺少上述基础块段的分散异常字、其他基础上升长度与混合桥仍未解决，故不能据此宣称排除全部 \(a_*=0,1,2\) 周期。
+
+\subsection{所有线性同余仍对应同一闭合障碍}
+对一般周期字，定义循环矩阵 \((My)_i=b_iy_{i+1}-A_iy_i\)。其 Smith 正规形为
+\(\operatorname{diag}(1,\ldots,1,|\Delta|)\)。当 \(p\ge2\)，每个 \(k<p\) 阶子式中均有一个纯三幂子式（取前 \(k\) 行及同序列）和一个纯二幂子式（列右移一位），故行列式因子最大公因子为一；整矩阵行列式绝对值为 \(|\Delta|\)。\(p=1\) 显然。
+
+更明确地，把右端向量映至 \(W\bmod\Delta\) 的线性映射是满射，因为首系数为可逆的三幂；它在 \(M\mathbb Z^p\) 上为零，且两者指数同为 \(|\Delta|\)。于是对任意模数 \(m\)，包括含二、三因子的模数，有
+\begin{equation}\label{eq:allmoduli}
+ \exists y\in(\mathbb Z/m\mathbb Z)^p:\ My\equiv J\pmod m
+ \quad\Longleftrightarrow\quad\gcd(m,\Delta)\mid W.
+\end{equation}
+可解时解向量数恰为 \(\gcd(m,\Delta)\)。仅把闭合方程改写为矩阵或旋转，不会自动产生第二个独立线性障碍；但利用字结构化简同一个障碍，仍可取得引理\ref{lem:defect}那样的效果。
+
+素数幂不能忽略。本原单块 \(\ell=2,w=(2,4,3)\) 有
+\[
+ H=285,\quad W=J=570,\quad\Delta=1805=5\cdot19^2,\quad d=19.
+\]
+\(\operatorname{rad}(\Delta)=95\mid570\)，所以每个素数模数都可解，但模 \(19^2=361\) 不可解；其普通有理起点是 \(5/19\)。一般在 \(d>1\) 时，最小检测模数为
+\[
+ \min_{\substack{q\text{ 为素数}\\v_q(\Delta)>v_q(W)}}q^{v_q(W)+1}.
+\]
+重复一个字会同时把 \(\Delta,W\) 乘以 \((b^r-A^r)/(b-A)\)，约分分母不变。仅因重复出现的新素因子同时被分子吸收。这些事实限定了较弱筛法的能力，并不否定对本原字使用依赖实际 \(\Delta\) 的自适应高精度筛法。
+
+\section{有限前缀与固定闭合模数的限制}\label{sec:rational}
+\subsection{任意长的增长整数前缀}
+\begin{proposition}[有限前缀障碍]\label{prop:prefix}
+对每个 \(a\ge0\) 及有限 \(n\ge1\)，存在无穷多个正整数起点，其前 \(n\) 次完整返回均存在并严格增长，全部 \(n+1\) 个边界赋值恰为 \(a\)。
+\end{proposition}
+\begin{proof}
+取
+\[
+ k=\begin{cases}2,&a=0,\\2\cdot3^{a-1}+1,&a\ge1,\end{cases}\quad
+ \ell=2k,\quad A=3^{\ell+1},\quad b_0=2^{\ell+k},\quad
+ J=2^{\ell-1}(2^{k-1}-1).
+\]
+基本提升赋值公式给 \(\vthree(2^{k-1}-1)=a\)，且 \(A/b_0=3(9/8)^k>1\)。负有理不动点 \(y_*=-J/(A-b_0)\) 满足 \(\vtwo(y_*)=\ell-1,\vthree(y_*)=a\)，这里只用它指定同余类。令 \(M=n(\ell+k)+\ell\)，由中国剩余定理可选任意大的正整数 \(y_0\)，满足
+\[
+ y_0\equiv J(b_0-A)^{-1}\pmod{2^M},\qquad
+ y_0\equiv3^a\pmod{3^{a+1}}.
+\]
+仿射迭代为 \(y_i=y_*+(A/b_0)^i(y_0-y_*)\)。对 \(0\le i\le n\)，有
+\[
+ \vtwo(y_i-y_*)\ge M-i(\ell+k)\ge\ell>\vtwo(y_*).
+\]
+这些迭代从整数开始，可能分母只有二幂；非负二进赋值迫使分母消去，故都是整数，且 \(\vtwo(y_i)=\ell-1\)。因此 \(u_i=4y_i-1\) 的上升长度精确为 \(\ell\)；单步桥的输出为奇数且已回 A11，故桥指数精确为 \(k\)。由 \(b_0y_{i+1}=Ay_i+J\) 归纳得 \(\vthree(y_i)=a\)，由 \(A>b_0,J>0\) 得严格增长。
+\end{proof}
+
+起点同余模数依赖 \(n\)。本命题不构造无限增长整数轨道，也不构造整数周期；它排除了与高度无关的统一有限步下降或赋值损失保证。例中 \(a=0\)，还可附加 \(u_i\equiv1\pmod3\)，得到
+\[
+44707999\to169750687\to644522143\to2447170015,
+\]
+每次完整返回的普通指数均为 \((1,1,1,1,2)\)。
+
+\subsection{避开固定模数的无限有理构造}
+以下以桥标签表示其输出边界赋值。若先指定边界模式，只需相应循环移位桥标签。
+\begin{theorem}[固定模数障碍]\label{thm:rational}
+任取 \(N>1,\gcd(N,6)=1\)，及非空有限标签模式 \(\mathcal P\in\{0,1,2\}^{q}\)。存在实现该模式重复的精确正有理完整返回循环字，使
+\begin{equation}\label{eq:rationalgoals}
+ \Delta\equiv-1\pmod N,\quad p\to\infty,\quad Z>p\to\infty,
+ \quad\delta\to0^+,\quad\rho\to0^+.
+\end{equation}
+所有普通二进指数及边界三进赋值均精确。删去有限项后，所有边界还满足整数边界的数值必要条件 \(z_i\ge2^{\ell_i+1}3^{a_i}\)。本定理不声称每个构造成员都非整数。
+\end{theorem}
+\begin{proof}
+用以下三个桥：
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}\toprule
+标签&桥&\(r\)&\(s\)&\(H\)&\(B\)\\\midrule
+0&\((2,2)\)&2&4&7&\(7/8\)\\
+1&\((3)\)&1&3&3&\(3/4\)\\
+2&\((2,5)\)&2&7&63&\(63/64\)\\\bottomrule
+\end{tabular}
+\end{center}
+令 \(c=\log(3/2),\beta=\log2/c\)。唯一分解表明 \(\beta\) 无理，并有 \(5/3<\beta<7/4\)。标签临界上升量
+\(\theta_a=(s_a-r_a)\beta-r_a\)
+分别在 \((1,2),(2,3),(6,7)\)。沿重复模式定义
+\[
+ T_j=\sum_{i=1}^j\theta_{a_i},\quad L_j=\lfloor T_j\rfloor,
+ \quad\ell_j=L_j-L_{j-1},\quad L_0=0.
+\]
+各 \(\ell_j\in\{1,2,3,6,7\}\) 为正整数。设块乘子为 \(\alpha_j\)，则
+\begin{equation}\label{eq:balancedprefix}
+ P_j=\prod_{i=1}^j\alpha_i=e^{c(L_j-T_j)}=e^{-c\{T_j\}},
+ \qquad2/3<P_j<1\quad(j\ge1).
+\end{equation}
+因 \(T_j\) 中 \(\beta\) 的系数为正整数，\(T_j\) 无理，故总乘子小于一。命题\ref{prop:closure}给唯一精确正有理周期。桥均有 \(\vthree(H_j)=a_j<Q_j\)，全部输入边界三进赋值非负，故式\eqref{eq:yrec}的乘积项赋值大于 \(a_j\)，输出赋值恰为标签。
+
+为施加模数，令
+\[
+ M=\operatorname{lcm}(\operatorname{ord}_N2,\operatorname{ord}_N3)\ge2.
+\]
+一份模式的临界和为无理数 \(R=G_0\beta-r_0\)，其中 \(G_0=\sum(s_a-r_a)>0,r_0=\sum r_a\)。由无理旋转的稠密性，选严格递增的 \(n_j\) 使
+\[
+ \frac1M<\{n_jR\}<\frac1M+\frac1{2Mj}.
+\]
+把模式重复 \(Mn_j\) 次，则 \(p=qMn_j\)，并令 \(\eta_j=M\{n_jR\}-1\to0^+\)。从
+\[
+ L_p=\lfloor Mn_jR\rfloor\equiv1\pmod M
+\]
+得到 \(Q\equiv D\equiv1\pmod M\)，于是 \(\Delta\equiv2-3=-1\pmod N\)。又 \(\delta=c\eta_j\to0^+\)、\(D-Q=Mn_jG_0\to\infty\)，故 \(\rho\to0^+\)。
+
+还需控制每个旋转的真实高度。不跨起点的片段乘积 \(P_v/P_u>2/3\)，跨起点的乘积 \(P_pP_v/P_u>4/9\)，空乘积为一。任意边界处的整圈复合偏移都是 \(p\) 项之和，每项大于 \((3/4)(4/9)=1/3\)。由于 \(0<1-P_p<1/3\)，闭合高度 \(z_i>(p/3)/(1/3)=p\)。最后 \(\ell_i\le7,a_i\le2\)，所以 \(2^{\ell_i+1}3^{a_i}\le2304\)；当 \(p\ge2304\) 时所称数值高度必要条件全部成立。
+\end{proof}
+
+这里 \(p\) 是书写字长，并非每个成员的本原返回周期。最低高度无界已保证有无穷多个不同有理轨道。事实上本原周期也无界：有限块字母表在有界字长下只有有限本原字、有限正间隙；这些正间隙的正整数倍不可能趋于零。
+
+因约分分母整除 \(\Delta\)，定理使它与任意预选有限素数集互素（二、三本来就不整除 \(\Delta\)）。因此不能以“必有某个预选素数整除闭合差”为统一矛盾来源。定理不说明一个字同时避开全部模数，不否定从实际 \(\Delta\) 自适应选择素数，不排除结合大小及其他信息的所有有限状态方法，也不证明每个成员分母大于一。未解决的条件仍精确地是 \(\Delta\mid W\)。
+
+\section{计算证据及可复现边界}\label{sec:evidence}
+各证书的接受判断均使用整数或精确有理数。冻结的第四续篇研究档案保存源码绑定、完成记录与审核报告 \cite{ResearchArchive}；本节第四续篇路径相对解压根 \file{a11-cycle-study-20261205}。第五续篇单独保存在发表仓库 \file{research/extension5} 及增补档案中 \cite{ExtensionFive}。仓库提供哈希验证解压器，论文伴随说明给出可直接执行的命令。
+
+\subsection{已完成的局部高度 \(2^{32}\)}
+两次完整运行各覆盖 \(2^{30}=1073741824\) 个 \(2^{32}\) 以下 A11 起点，各逐点处理 \(73364736\) 个剩余起点、执行 \(1859755320\) 个普通奇数步。七项计数、总覆盖量、分区 SHA-256、有序记录 SHA-256 以及四个源码或依赖绑定一致。\file{extension4/height32_completion_audit.json} 是对两次既有完成记录的比较，不是第三次大型运行。独立小域交叉测试只取 \((\mathrm{bits},\mathrm{depth})=(12,8),(12,12),(16,8),(16,12)\)。
+
+符号部分依赖以下完整不变量。对快捷映射
+\[
+ T(n)=\begin{cases}(3n+1)/2,&n\text{ 奇},\\n/2,&n\text{ 偶},\end{cases}
+\]
+设 \(n=r+2^kt,0\le r<2^k,t\ge0\)，记 \(c_j\) 为 \(r\) 前 \(j\) 步中的奇数步数。归纳同时证明奇偶行程相同及
+\begin{equation}\label{eq:residue}
+ T^j(r+2^kt)-T^j(r)=3^{c_j}2^{k-j}t\qquad(0\le j\le k).
+\end{equation}
+因为 \(j<k\) 时差为偶数，下一步对差施行除二或乘三除二，恰维持该式。到 \(j=k\)，置 \(A=3^{c_k},B=T^k(r)\)，有限参数区间 \(0\le t\le h\) 的下降差为仿射式
+\[
+ (A-2^k)t+(B-r).
+\]
+两端点均严格负即证明所有内部点下降。独立驱动器重放余类基点及远端点，检查仿射值与奇步计数；内部点覆盖来自不变量，而非未经证明的端点抽样。
+
+根类 \(4t+3\) 覆盖全部 A11 起点，二叉分割给互斥穷尽子类，质量守恒并有节点数等于两倍叶数减一。残余逐点叶运行到低于起点；若出现重复状态则拒绝，没有轨道步数上限。筛深只决定何时开始逐点检查。偶数点及大于一的 A01 点立即下降，强归纳遂把 A11 下降验证扩展为全部 \(n<2^{32}\) 收敛。
+
+保存运行审核不验证生成器附带的旧分析界，也不替代新的锐 Laurent 记录。后者由 \file{extension4/sharp_laurent_records32_results.json} 与 \file{extension4/sharp_laurent_records32_audit.json} 单独承担。独立对数实现使用前述二百六十项级数及三百八十四位向外舍入，不导入记录生成器；完整覆盖由第\ref{sec:finite}节数学论证保证。
+
+\subsection{继承的 A3 有限域}
+旧域含 \(106795526168128695\) 个候选最小点。首返回分类排除 \(106672933742537475\) 个，留下 \(846410\) 个算术柱，共 \(122592425591220\) 个整数。完成的后续计算含 \(13324\) 个持久分片、\(208225798\) 个仿射状态及 \(298401203\) 个整叶代数证书。第二、三、四次返回计算分别排除
+\[
+ 122591491707061,\qquad933872890,\qquad11269
+\]
+个剩余候选。下降可能在桥内部出现，因此“第几次返回计算”不保证该次返回已经走完。
+
+保存证书审核重建 \(27\) 个后缀状态及全部 \(1053\) 条 Bellman 不等式，核对初始柱、分片连续性、计数和源码输入绑定，并重放 \(1296333\) 个不同初始端点。它不独立重新遍历全部 \(208225798\) 个状态或 \(298401203\) 个叶证书。该区别是计算可信范围的重要组成；第\ref{sec:joint}节的新 A3 结论仅用已覆盖旧域的包含关系。
+
+\subsection{第五续篇与局部一致性检查}
+后继补偿检查覆盖 \(10^6\) 以下的 \(250000\) 个 A11 起点，\(249484\) 个返回有定义，\(516\) 个先到一；另有 \(64\) 个指定族检查。三族闭合证书独立重建 \(6136\) 个端点及唯一余数例外，并对十八个有理字重放 \(33887\) 个普通奇数步；五类损坏证书被正确拒绝。这些有限检查支持实现一致性，定理的无穷参数范围由解析尾和单调性证明。
+
+第四续篇另有有限有理和整数例检查：独立检查中的 \(1025\) 个整数起点产生 \(996\) 个返回、\(337\) 个增长与三个饱和例，七个有理例重放 \(3989\) 个普通奇数步。它们验证公式和行程，不作为无限定理的替代证明。
+
+\subsection{第六续篇的归一化间隙与集中区段检查}
+第六续篇独立交付于 \file{research/extension6/}。精确有理核验器记录对数阈值的严格夹逼、三行显式有理阈值及 \(2^{32},2^{71}\) 的有向数值区间，未重跑收敛高度验证。集中区段的作者实现与独立实现逐项一致，共 \(24568\) 个端点、\(46475110\) 组单调性覆盖参数。另从普通步重建 \(p\le10\) 的 \(7425\) 个正间隙异常向量、\(69693\) 次旋转和 \(21485\) 个区段恒等式；十六个有理字完整重放 \(1365\) 个普通奇数步。无限范围依赖第\ref{sec:multidefect}节的代数证明及解析尾，不能由这些小例子取代。复现命令保留新输出与源码哈希绑定。
+
+\section{尚未解决的条件及形式化范围}\label{sec:limits}
+主要未解域包括返回数超过正式阈值的任意桥字，\(a_*\le2\) 的一般字，以及 \(a_*\ge3\) 而 \(0<\rho<39\kappa/40\) 的区域。三族定理覆盖其中无限多个指定字，却不消除这些一般情形。联合界给前三层有限候选域并不意味着它们已经穷举；固定模数构造也不意味着整数反例存在。
+
+固定上游提交中的条件算术闭合，涉及尚未确立的 A31 动力学结构。典型数值比较以 \(a_*\ge31\Rightarrow L_{\min}\ge23\) 及另一个周期高度估计为前提；这些前提不是数值计算本身能证明的。\(a_*\le30\) 也不推出独立的 A01Cap30 条件。本文不给这些未证命题无条件地位，不用它们替代 \(\Delta\mid W\)。
+
+配套独立模块 \file{lean4/A11Cycle.lean} 已用 Lean 4.19.0 标准库实际编译，通过直接 Lean 调用得到退出码零；源码绑定记录 \file{verification/lean_build.json} 及生成的内核对象一并保存。其形式化范围是有限仿射复合、周期间隙正性、闭合整除、选定桥与模板算术，以及一异常余项恒等式和带显式 B\'ezout 假设的整除推论，不含 \texttt{sorry}、\texttt{admit} 或新增公理。该本地调用与 CI 配置中的 \texttt{lake build} 区分。联合解析包络、Laurent 定理、集中区段排除、全部行程合法性及大型计算输入并未因此形式化。上游 Lean 与 CI 记录另提供带结构假设的条件算术证明，不能将任何一个记录称为考拉兹猜想的形式化证明。
+
+\appendix
+\section{有限桥枚举的完整规则}\label{app:enumeration}
+资源为 \(t\) 的桥等价于 \(t\) 的正整数有序合成分拆。可按第一部件 \(j=1,\ldots,t\) 递归生成：若 \(j=t\)，输出单部件 \((j)\)；否则把 \(j\) 接到每个 \(t-j\) 的分拆前。对每个部件加一得到桥指数。此递归无重复且穷尽，因为每个分拆有唯一第一部件，基例 \(t=1\) 显然。逐个按式\eqref{eq:Hrec}计算 \(H,s\)，以整数余数筛选 \(3^a\mid H\)。联合界的小域检查在 \(x=0,1/4\) 比较交叉乘积；增长长度检查比较 \(3^{\ell+r}\) 与 \(2^{\ell+s}\)。因此有限枚举完全由几行整数递推定义，没有隐藏的桥长截断。
+
+\section{证据入口与复现约定}\label{app:manifest}
+第四续篇原始档案在发表仓库中按字节保存为
+\file{artifacts/A11_extension4_bundle_v2.zip}，SHA-256 为
+\begin{center}\footnotesize\texttt{bc4afcf7d4bdb35ac6db8f57f421c149b963c529526b5c4a178169283ddec8ec}。\end{center}
+其包含 \(16057\) 个成员，压缩字节数 \(72476451\)、未压缩字节数 \(509570300\)。\file{tools/unpack_evidence.py} 验证哈希、路径、重复成员、符号链接及成员数和大小，默认解压至 \file{.work/evidence/a11-cycle-study-20261205}，已有目标则拒绝覆盖。包记录 \file{artifacts/EXTENSION4_PACKAGE_RECORD_v2.json} 及验证报告 \file{artifacts/EXTENSION4_PACKAGE_VALIDATION_v2.json} 保存清洁解压、九项复现及重哈希记录；它们不把大型运行重新计作复现。
+
+\begin{longtable}{@{}p{.21\textwidth}p{.74\textwidth}@{}}
+\toprule 结论或任务&证据入口及范围\\\midrule\endhead
+局部高度&\file{extension4/residue_descent32_results.json}、\file{extension4/residue_descent32_independent.json}、\file{extension4/height32_completion_audit.json}；两份完成记录及其比较。\\[4pt]
+\(26/81\) 排除&\file{extension4/sharp_laurent_records32_results.json}、\file{extension4/sharp_laurent_records32_audit.json}；连续区间和解析尾。\\[4pt]
+桥联合界&\file{extension4/joint_bridge_bound.py}；精确有限小域加无限尾，不穷举表中巨大候选最小点域。\\[4pt]
+A3 继承&第四续篇的完成记录与独立审核入口，参见其 \file{EXTENSION4_README.md}；保存证书、计数、端点重放，不另跑完整树。\\[4pt]
+第五续篇&发表仓库 \file{research/extension5} 及 \file{artifacts/A11_extension5_addendum.zip}；后继补偿、三族闭合、独立端点审核及其源码绑定。\\[4pt]
+来源文献&\file{extension4/literature_new_bounds.md} 及 \file{literature_sources/}；以 Laurent 原文为分析输入。\\\bottomrule
+\end{longtable}
+快速复现只审核保存证书并运行指定小域检查，不重跑完整局部 \(2^{32}\) 枚举、完整 A3 枚举或外部 \(2^{71}\) 验证。所有新输出应使用尚不存在的路径，并开启 Python 断言（不用 \texttt{-O}）。历史较弱证书保留为来源记录，不改标签冒充新的阈值。
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

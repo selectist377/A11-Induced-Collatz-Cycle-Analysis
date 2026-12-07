@@ -1,0 +1,44 @@
+{
+  "schema": "a11-pdf-build-v1",
+  "status": "PASS",
+  "compiler_version": "Tectonic 0.17.0 (XeTeX engine), cached resources",
+  "actual_build_date": "2026-12-07",
+  "builds": [
+    {
+      "language": "en",
+      "returncode": 0,
+      "source_hashes": {
+        "paper/main_en.tex": "08e0066ce758d618d976c912769d689edb54fd08a25d4d5384d1f9b5442cd127",
+        "paper/references.bib": "c93637b9987c7909b4e4d952f8ebbeb6053325eda24465301b5148e49c2faa03"
+      },
+      "pdf": "paper/main_en.pdf",
+      "pdf_sha256": "ca02ebd225ee3c1f8974f229d413748add33ec66874666e01c09b2f9e4b03027",
+      "pages": 26,
+      "elapsed_seconds": 55.32,
+      "evidence_hashes": {
+        "verification/pdf_en_build.json": "e5a0fd83765e3418bd7facc700d29ce6188e2c353002a5f4a9bff7244b9a2905",
+        "verification/pdf_en_build.log": "be575f27d9bbc7d735f37b5f3a2718e8d984329c6b41c247651448ae3c1500a5",
+        "verification/pdf_en_inspection.json": "089ead33a6c067d4d5832cd975dc4b0b20fa5f15263fad1ee15be6306c9fca72",
+        "verification/pdf_en_text.txt": "e61b565bbe22459f4c5643255c8f323a747fa30516de09c08b8b1c4f9db0d1b1"
+      }
+    },
+    {
+      "language": "zh",
+      "returncode": 0,
+      "source_hashes": {
+        "paper/main_zh.tex": "c18f029d33a4aaed031259766e85b502928a0285e950d80d9e66667969649122",
+        "paper/references.bib": "c93637b9987c7909b4e4d952f8ebbeb6053325eda24465301b5148e49c2faa03"
+      },
+      "pdf": "paper/main_zh.pdf",
+      "pdf_sha256": "12e850d07fc46807a78c2b207b19cb6c4280fcc4f16f19ca32ff47b2c7dd7bf3",
+      "pages": 23,
+      "elapsed_seconds": 100.15,
+      "evidence_hashes": {
+        "verification/pdf_zh_build.json": "eb2bc7f590e8a32df1325fca027ed57498f174ed9f8894ea6d9e5f236b5553dc",
+        "verification/pdf_zh_build.log": "ec189b14b854cf9b6dd2b25100151385fca7e487ef8efcae88118dcd3cbb2a4e",
+        "verification/pdf_zh_inspection.json": "055d595546d48c193170c8d98516fa28104aa899b80ed5d3b302fc5d2477c776",
+        "verification/pdf_zh_text.txt": "bfa77204774af2cb7dbae621949baa43fec799ff9b08264d4eccb1dd45aef51c"
+      }
+    }
+  ]
+}

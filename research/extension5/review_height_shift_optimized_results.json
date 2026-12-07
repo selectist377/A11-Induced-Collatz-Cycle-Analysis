@@ -1,0 +1,240 @@
+{
+  "status": "PASS",
+  "new_shift": "391/125",
+  "certificates": {
+    "local_certificate": {
+      "P": 26,
+      "N": 4294967296,
+      "all_sharp_rows_pass": true,
+      "gain_approx": 0.7279302182733722,
+      "rows": [
+        {
+          "pair": [
+            102225496,
+            64497107
+          ],
+          "required_bits": 33,
+          "new_lower_approx": 101.81584344721959,
+          "passes": true
+        },
+        {
+          "pair": [
+            187363077,
+            118212940
+          ],
+          "required_bits": 34,
+          "new_lower_approx": 184.00729235289717,
+          "passes": true
+        },
+        {
+          "pair": [
+            272500658,
+            171928773
+          ],
+          "required_bits": 35,
+          "new_lower_approx": 266.1987412585747,
+          "passes": true
+        },
+        {
+          "pair": [
+            630138897,
+            397573379
+          ],
+          "required_bits": 39,
+          "new_lower_approx": 611.4611354001819,
+          "passes": true
+        },
+        {
+          "pair": [
+            10439860591,
+            6586818670
+          ],
+          "required_bits": 43,
+          "new_lower_approx": 10081.723620204839,
+          "passes": true
+        }
+      ]
+    },
+    "first_local_method_failure": {
+      "P": 27,
+      "N": 4294967296,
+      "all_sharp_rows_pass": false,
+      "gain_approx": 0.7279542793784713,
+      "rows": [
+        {
+          "pair": [
+            17087915,
+            10781274
+          ],
+          "required_bits": 33,
+          "new_lower_approx": 13.536036983534558,
+          "passes": false
+        },
+        {
+          "pair": [
+            102225496,
+            64497107
+          ],
+          "required_bits": 33,
+          "new_lower_approx": 65.39294696580191,
+          "passes": true
+        },
+        {
+          "pair": [
+            187363077,
+            118212940
+          ],
+          "required_bits": 34,
+          "new_lower_approx": 117.24985694806928,
+          "passes": true
+        },
+        {
+          "pair": [
+            272500658,
+            171928773
+          ],
+          "required_bits": 35,
+          "new_lower_approx": 169.10676693033665,
+          "passes": true
+        },
+        {
+          "pair": [
+            630138897,
+            397573379
+          ],
+          "required_bits": 39,
+          "new_lower_approx": 386.9425774878344,
+          "passes": true
+        },
+        {
+          "pair": [
+            10439860591,
+            6586818670
+          ],
+          "required_bits": 43,
+          "new_lower_approx": 6361.999055036254,
+          "passes": true
+        }
+      ]
+    },
+    "external_certificate": {
+      "P": 81,
+      "N": 2361183241434822606848,
+      "all_sharp_rows_pass": true,
+      "gain_approx": 0.7279999999999979,
+      "rows": [
+        {
+          "pair": [
+            7354673373747273033,
+            4640282259296926456
+          ],
+          "required_bits": 73,
+          "new_lower_approx": 73.95868619948277,
+          "passes": true
+        },
+        {
+          "pair": [
+            43497921996957973433,
+            27444133206411171953
+          ],
+          "required_bits": 74,
+          "new_lower_approx": 422.04363455336943,
+          "passes": true
+        },
+        {
+          "pair": [
+            123139092617126647266,
+            77692117359936589403
+          ],
+          "required_bits": 76,
+          "new_lower_approx": 1189.0442174606255,
+          "passes": true
+        },
+        {
+          "pair": [
+            325919355854421968365,
+            205632218873398596256
+          ],
+          "required_bits": 81,
+          "new_lower_approx": 3141.961017828507,
+          "passes": true
+        },
+        {
+          "pair": [
+            12587715785705330118969,
+            7941964418702608664581
+          ],
+          "required_bits": 82,
+          "new_lower_approx": 121231.69947785114,
+          "passes": true
+        }
+      ]
+    },
+    "first_external_method_failure": {
+      "P": 82,
+      "N": 2361183241434822606848,
+      "all_sharp_rows_pass": false,
+      "gain_approx": 0.7279999999999986,
+      "rows": [
+        {
+          "pair": [
+            7354673373747273033,
+            4640282259296926456
+          ],
+          "required_bits": 73,
+          "new_lower_approx": 47.81718738913689,
+          "passes": false
+        },
+        {
+          "pair": [
+            43497921996957973433,
+            27444133206411171953
+          ],
+          "required_bits": 74,
+          "new_lower_approx": 267.4343380759881,
+          "passes": true
+        },
+        {
+          "pair": [
+            123139092617126647266,
+            77692117359936589403
+          ],
+          "required_bits": 76,
+          "new_lower_approx": 751.3578268388274,
+          "passes": true
+        },
+        {
+          "pair": [
+            325919355854421968365,
+            205632218873398596256
+          ],
+          "required_bits": 81,
+          "new_lower_approx": 1983.511142440494,
+          "passes": true
+        },
+        {
+          "pair": [
+            12587715785705330118969,
+            7941964418702608664581
+          ],
+          "required_bits": 82,
+          "new_lower_approx": 76489.84072834044,
+          "passes": true
+        },
+        {
+          "pair": [
+            24849512215556238269573,
+            15678296618531818732906
+          ],
+          "required_bits": 82,
+          "new_lower_approx": 150996.1703142404,
+          "passes": true
+        }
+      ]
+    }
+  },
+  "scope": "Exact replacement-shift comparison; unchanged general p<=26/81 exclusions",
+  "floats_are_display_only": true,
+  "certificate_sha256": "479ca82956ca4832da5d5394475e17041e19c337a9719c784d31ce41085c8b9f",
+  "source_sha256": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b"
+}

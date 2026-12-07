@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "optimized_guards": [
+    {
+      "source": "adaptive_one_defect.py",
+      "sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+      "python_3_9_syntax": "PASS",
+      "optimized_exit_code": 1,
+      "reason": "assertions disabled; refused before output"
+    },
+    {
+      "source": "adaptive_independent_check.py",
+      "sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+      "python_3_9_syntax": "PASS",
+      "optimized_exit_code": 1,
+      "reason": "assertions disabled; refused before output"
+    }
+  ],
+  "old_certificate_source_mismatch_rejected": true,
+  "source_mismatch_exit_code": 1
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "a11-publication-validation-v1",
+  "status": "FAIL",
+  "final_mode": false,
+  "publication_ready": false,
+  "created_utc": "2026-12-06T16:47:19.198533+00:00",
+  "python": "3.14.6 (main, Jul  5 2026, 10:35:55) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+  "repository_root": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis",
+  "excluded_directories": [
+    ".git",
+    ".lake",
+    ".venv",
+    ".work",
+    "__pycache__",
+    "node_modules",
+    "venv"
+  ],
+  "checks": {
+    "python_ast39": {
+      "status": "PASS",
+      "files_checked": 9,
+      "feature_version": [
+        3,
+        9
+      ],
+      "runtime_or_api_compatibility_verified": false
+    },
+    "markdown_links": {
+      "status": "FAIL",
+      "files_checked": 12,
+      "external_links_not_fetched": 6,
+      "local_paths_checked": 95,
+      "line_anchors_checked": 6
+    },
+    "latex_references": {
+      "status": "PASS",
+      "documents": [
+        {
+          "document": "paper/main_en.tex",
+          "tex_files": 1,
+          "labels": 89,
+          "reference_uses": 91,
+          "bibliography_keys": 10,
+          "citation_uses": 13
+        },
+        {
+          "document": "paper/main_zh.tex",
+          "tex_files": 1,
+          "labels": 84,
+          "reference_uses": 57,
+          "bibliography_keys": 10,
+          "citation_uses": 14
+        }
+      ],
+      "tex_compilation_performed": false,
+      "parser_scope": "Literal commands after comment/verbatim removal; no TeX macro expansion"
+    },
+    "lean_placeholders": {
+      "status": "PASS",
+      "files_checked": 2,
+      "forbidden_tokens": [
+        "admit",
+        "admitGoal",
+        "axiom",
+        "axioms",
+        "constant",
+        "constants",
+        "mkSorry",
+        "mkSyntheticSorry",
+        "sorry",
+        "sorryAx"
+      ],
+      "nested_comments_and_strings_ignored": true,
+      "compilation_performed": false
+    },
+    "archive_integrity": {
+      "status": "PASS",
+      "archives": [
+        {
+          "archive": "artifacts/A11_extension4_bundle_v2.zip",
+          "status": "PASS",
+          "sha256": "bc4afcf7d4bdb35ac6db8f57f421c149b963c529526b5c4a178169283ddec8ec",
+          "members": 16057,
+          "payload_members_rehashed": 16056,
+          "payload_bytes_rehashed": 506791646,
+          "manifest_sha256": "43c1aece5917fde8403dcc5bddae0a1127df47d9c26bda17560189ea3f181d05"
+        },
+        {
+          "archive": "artifacts/A11_extension5_addendum.zip",
+          "status": "PASS",
+          "sha256": "f178a38fa8dc1f4f0d643b3236378808b7955e22789dcca88af2fe45c734a92d",
+          "members": 20,
+          "payload_members_rehashed": 19,
+          "payload_bytes_rehashed": 3133312,
+          "manifest_sha256": "44867b0e3d75214a761e29ee7336ba689cf2767680c9fad3fd90109da095f1ce"
+        }
+      ],
+      "mathematical_validity_checked": false
+    },
+    "final_artifacts": {
+      "status": "NOT_REQUESTED",
+      "reason": "PDF presence and actual Lean build-record checks require --final"
+    },
+    "input_stability": {
+      "status": "PASS",
+      "files_checked": 30,
+      "changed": []
+    }
+  },
+  "issues": [
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension4/sharp_laurent_proof.md",
+      "path": "verification/manuscript_review.md",
+      "line": 88
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension4/sharp_laurent_records32_audit.json",
+      "path": "verification/manuscript_review.md",
+      "line": 88
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension5/descent_potential.md",
+      "path": "verification/manuscript_review.md",
+      "line": 89
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension5/review_height_shift_results.json",
+      "path": "verification/manuscript_review.md",
+      "line": 89
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension5/adaptive_proof_note.md",
+      "path": "verification/manuscript_review.md",
+      "line": 90
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "message": "Nonportable absolute path: /data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/a11-cycle-study-20261205/extension5/adaptive_audit_v2.json",
+      "path": "verification/manuscript_review.md",
+      "line": 90
+    }
+  ],
+  "error_count": 6,
+  "input_sha256": {
+    "LICENSE.md": "18126e19479a5ef5382fc085080f42399deb91ed30d6eb0c9032292fe44e4ff8",
+    "README.md": "da8c21085d21f3c05983822be9418d8ac48a4279feb9dec2c277896293234fcc",
+    "artifacts/A11_extension4_bundle_v2.zip": "bc4afcf7d4bdb35ac6db8f57f421c149b963c529526b5c4a178169283ddec8ec",
+    "artifacts/A11_extension5_addendum.zip": "f178a38fa8dc1f4f0d643b3236378808b7955e22789dcca88af2fe45c734a92d",
+    "artifacts/EXTENSION4_PACKAGE_RECORD_v2.json": "01e08ad576ab6bcae7290cb7a02fcc231a948e911f9e7d90028f4f1716234236",
+    "artifacts/EXTENSION5_PACKAGE_RECORD.json": "befae670be7e619d0e54a75ed9556450ac36629b28bef4a562936d65c3274a3a",
+    "artifacts/README.md": "f61c0303d4203f1be897ff4f67203336dffe936f93dd3094c506803298be14d7",
+    "docs/PROVENANCE.md": "5f989698ea83ff705135f44211f64b6ad904be936ad13d3e14d9d25332d8f360",
+    "docs/VERIFICATION_SCOPE.md": "3cdaa6fd32bc22410dcbc22c11009c4de3b32eef52d7b109570cff7c11f8abaf",
+    "lean4/A11Cycle.lean": "4daf96362cab68f7f593811f5973b2c99424d5527daf9eb5a1aa31d52794186d",
+    "lean4/lakefile.lean": "fccac3c17265fa4e33b8c4532560811feda72912419c17f9383d9236ba907c5d",
+    "paper/README.md": "ab0445cf23ca092240737412c69f9242bf3242a4af75b6d006899e1395ad9852",
+    "paper/main_en.tex": "9cd8086806be00fa05aa2c040d435db45f3e4c32a9c2660a25fc72585f7b1794",
+    "paper/main_zh.tex": "20e884716cf3a3959aa7b2e313bc758b6a153148962fe9b1cf46dccd9f333c2b",
+    "paper/references.bib": "c93637b9987c7909b4e4d952f8ebbeb6053325eda24465301b5148e49c2faa03",
+    "research/extension5/README.md": "185b6f7225c939cb25bbea00d39ccca7f78af9ed320640e1d255f69e203a8f13",
+    "research/extension5/adaptive_independent_check.py": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+    "research/extension5/adaptive_one_defect.py": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+    "research/extension5/adaptive_proof_note.md": "22477851228bdfed353933c5e42ab60e98d724dd77427a8ca8cf5565c44d1b43",
+    "research/extension5/adaptive_review_descent.md": "9d2ffe64618c7957d632b49ec0ddb6bdd69522b3a1cd0fd454da3ad2016e4622",
+    "research/extension5/adaptive_review_descent_check.py": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e",
+    "research/extension5/descent_checks.py": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+    "research/extension5/descent_potential.md": "5c070d34f2fcefebcabe9b597f39904f099bc9eca6bff274c83957422f41499e",
+    "research/extension5/descent_review_adaptive.md": "eeeb160605d53e45a7729d1c4387f54e36ad808fd821c8ca0348aed145f385de",
+    "research/extension5/descent_review_adaptive.py": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5",
+    "research/extension5/review_height_shift.py": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b",
+    "tools/reproduce_extension5.py": "bb9a1b4da258babb017d0918dab08f5c92e9d7b13389097482ffbb3a50ed8ec3",
+    "tools/unpack_evidence.py": "92d143eaca09afb48094fbbc9960b5ad4c408ca709810cc74cb21b6c48d43b94",
+    "tools/validate_publication.py": "c51654b3478254db0530848c51049b14d2ef179c7bc1a19a7c2bd25908e412ad",
+    "verification/manuscript_review.md": "7af094fb5ec1d06b9f72398b440330e18abe37a35864d7ae87201e49c1595aa9"
+  },
+  "validator_sha256": "c51654b3478254db0530848c51049b14d2ef179c7bc1a19a7c2bd25908e412ad",
+  "limitations": [
+    "AST parsing is not Python 3.9 execution or API compatibility.",
+    "Literal Markdown/TeX parsing does not implement every renderer or macro.",
+    "No network links fetched; archive hashing does not prove mathematics.",
+    "Lean lexical screening is not compilation; --final checks a supplied execution record.",
+    "PDF header/EOF presence checks do not certify rendering or manuscript correctness."
+  ]
+}

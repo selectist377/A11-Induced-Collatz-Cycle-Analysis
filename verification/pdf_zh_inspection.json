@@ -1,0 +1,218 @@
+{
+  "source_pdf": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+  "pdf_sha256": "12e850d07fc46807a78c2b207b19cb6c4280fcc4f16f19ca32ff47b2c7dd7bf3",
+  "reader": "Poppler 26.11.0",
+  "text_command": [
+    "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+    "pdftotext",
+    "-layout",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+    "-"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "text_path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-poppler.txt",
+  "text_sha256": "bfa77204774af2cb7dbae621949baa43fec799ff9b08264d4eccb1dd45aef51c",
+  "pages": 23,
+  "characters": 50674,
+  "chinese_characters": 10334,
+  "page_summaries": [
+    {
+      "page": 1,
+      "head": "A11 诱导的考拉兹动力学： 非平凡周期的结构约束与部分排除 Steven Selectist Albert 2026-12-06 摘要 本文把奇数考拉兹映射中的整段指数一上升及其后的整个非空 A01 桥压缩为一次完 整 A11 返回，建立精确仿射闭合、共同分母与赋值恒等式，并证明整数单返回的锐高度界 z ′ ≤ 3z log2 3 /8 + 7/8，其中 "
+    },
+    {
+      "page": 2,
+      "head": "2 完整返回与精确周期代数 2 这些结论把实际完成的计算明确列为证明输入。局部高度有两次已完成运行及其保存记录 的交叉审核；分析证书另行审核。外部 271 验证未在此重新运行 [4]。定理的分析部分见第3–4节， 实际计算范围见第9节。 其他主要结果包括锐单返回界、后继补偿、最优桥联合界、三种固定桥模板中一异常及集 中多异常字族的无界整数排除，以及固定模数有"
+    },
+    {
+      "page": 3,
+      "head": "2 完整返回与精确周期代数 3 桥若未到 1，就不能无限延续，因为其正整数状态严格下降。写 z = u + 1 = 2ℓ+1 q, q > 0 为奇数. (3) 则 ℓ = v2 (u + 1) − 1 正是初始上升长度。上升终点的移位坐标为 2 · 3ℓ q，二进赋值恰为 1，所 以未移位状态恰为 A01。 非空桥 (k1 , . . . , kr ) 的"
+    },
+    {
+      "page": 4,
+      "head": "3 整数锐高度与全圈移位估计 4 命题 2.4 (闭合与最低赋值). 任取抽象循环字，其各块满足 ℓi ≥ 1、桥非空且每个指数至少为 2，并有 ∆ > 0。它存在唯一正有理闭合轨道；所有边界的 yi 及 ui = 4yi − 1 具有共同约分分 母 ∆ d= , gcd(d, 6) = 1. (11) gcd(∆, Wi ) 各普通二进指数均精确，边界满足"
+    },
+    {
+      "page": 5,
+      "head": "3 整数锐高度与全圈移位估计 5 √ 这里 λ > 3/2 意味着 q λ−1 ≥ 3 > 4/3。若 q = 1、ℓ 为奇数，则第一桥指数 k1 = 1+v2 (3ℓ+1 −1) = 3 + v2 (ℓ + 1) ≥ 4，故 z ′ ≤ f4 (w) = z λ /8 + 7/8。若 q = 1、ℓ 为偶数，第一桥指数为二，输出移 位坐标 (3ℓ+1 + "
+    },
+    {
+      "page": 6,
+      "head": "3 整数锐高度与全圈移位估计 6 3.1 一位记忆的后继补偿 锐界的等号边不能相邻；第五续篇把后继损失量化，从而加强全圈约束 [2]。下文 qi 是 式(3)的奇数部分，并定义 hi = qi /3ai 。于是 zi = 2ℓi +1 3ai hi ，且 hi 为正奇整数、3 ∤ hi 。 引理 3.4 (特殊边及其后继). 令 9 λ 37 F0 (z) "
+    },
+    {
+      "page": 7,
+      "head": "4 LAURENT 下界与完整 FAREY 区间覆盖 7 证明. 引理3.4把三类边统一写为 xi+1 ≤ λxi + 2λ − 5 + ϵN + d0 σi − ei . 减去 d0 ei+1 = d0 σi 后，ei 的系数为 λd0 − 1 = −(λ − 1)2 ，即得式(21)。特殊边严格增长，因为 比值超过 (9/16)(3/2)ℓ > 1；最小"
+    },
+    {
+      "page": 8,
+      "head": "4 LAURENT 下界与完整 FAREY 区间覆盖 8 对固定 P 取 287/1000 7 cP = , J0 = bitlength(4P ). CP 10 因 287/1000 < log(4/3)，式(15)给 log Z > cP Q。当 cP Q > 2 时 Z−2 > Z/2，从而 δ < 4P e−cP Q 。 结合式(24)，必要条件为 "
+    },
+    {
+      "page": 9,
+      "head": "5 最优桥偏移与资源联合界 9 验证高度 P 区间数 高度通过 锐界通过 结论 232 26 43 38 5 全部通过 32 2 27 43 37 5 一个见证失败 71 2 81 98 93 5 全部通过 71 2 82 99 93 5 一个见证失败 表 2: 四个记录集共二百八十三个区间。失败行尚各有一个锐高度失败见证，不在“通过”栏内。 局部 P = "
+    },
+    {
+      "page": 10,
+      "head": "5 最优桥偏移与资源联合界 10 a Ca ba ta 取等桥 Ta 小字数/合格数 0 2 1/2 1 (2) 7 63/63 1 3/2 3/4 2 (3) 6 31/10 2 9/8 63/64 5 (2, 5) 6 31/1 3 135/128 1053/1024 8 (2, 4, 5) 9 255/2 表 3: 解析尾从资源 Ta 起；此前所有正合"
+    },
+    {
+      "page": 11,
+      "head": "5 最优桥偏移与资源联合界 11 因此 ρ ≥ Ua (N ) 或较简便的 ρ ≥ Va (N ) 均排除任意返回数，且包含这两个有理阈值的等号。所 用逐步放缩为：当 0 < x < 1， x2 x2 x < − log(1 − x) < x + x+ < . (35) 2 2(1 − x) 1−x ∑ 证明只需展开 − log(1 − x) = k≥1 x"
+    },
+    {
+      "page": 12,
+      "head": "6 赋值跳跃与整数性的作用 12 当 ρ ≥ κ，置 ⌈ ⌉ ba U a = ba + − 1. ta κ 最低边界具有形式 Z = 2ℓ+1 3a h，ℓ ≥ g(a)，此处 h 为正奇数但允许被三整除。唯一的二进分 解给候选总数 ⌊ ⌋ Ua . (37) 2g(a)+1 3a 层 整数高度上限 Ua 候选最小点数 a∗ ≥ 0 44,793,290,"
+    },
+    {
+      "page": 13,
+      "head": "7 三种固定桥模板中的异常上升 13 证明. 式(39)中的两个三进赋值在不相等时取较小者；相等时可以进一步抵消，但两项都被 3a+Q 整除。故得到双向条件及非饱和公式。饱和时 3a+Q ≤ H < 2s ，从而 3a+Q h + H z′ = < 2h + 2. 2s−1 h 奇，2h + 2 与 z ′ 均为四的倍数，严格不等式给 z ′ ≤ 2h − "
+    },
+    {
+      "page": 14,
+      "head": "7 三种固定桥模板中的异常上升 14 定理 7.2 (三族的完整无界排除). 从表5任取一行，令 X = (ℓ; w)、Yt = (ℓ + t; w)。对所有整数 p ≥ 2, t ≥ 1，只要 ∆ = 2t bp − 3t Ap > 0, (45) 循环字 X p−1 Yt 及任意整体旋转都不能是正整数完整返回周期。其正有理实现具有精确指数且 为本原字，所"
+    },
+    {
+      "page": 15,
+      "head": "7 三种固定桥模板中的异常上升 15 故只须在最大允许端点检验 ∆ > R，较小正 t 自动被覆盖。三个族实际检查 2045, 2045, 2046 个非空端点，共 6136 个；由单调性覆盖的参数对分别为 877300, 877300, 1146724。除第三族 (p, t) = (2, 1) 外，大小测试全部成立。唯一例外为 ∆ = 5077565, R"
+    },
+    {
+      "page": 16,
+      "head": "7 三种固定桥模板中的异常上升 16 ∑ 将字旋转为 p − s 个基础块后接异常区段，并将区段编号为 i = 0, . . . , s − 1。令 Pi = k<i nk ， 复合递推给 ∆v0 = bp−s JAF, (47) ∑ s−1 F = (3ni − 2ni )bi As−1−i 2Pi 3T −Pi −ni > 0. (48) i=0 因 g"
+    },
+    {
+      "page": 17,
+      "head": "7 三种固定桥模板中的异常上升 17 借单调性覆盖 14054252 + 14054252 + 18366606 = 46475110 组 (p, T )，没有例外。三行最小比 值依次为 6487 6487 267443361963083 , , , 224 32 469762048 分别位于 (p, T, s0 ) = (3, 1, 2), (3, 1, "
+    },
+    {
+      "page": 18,
+      "head": "8 有限前缀与固定闭合模数的限制 18 8 有限前缀与固定闭合模数的限制 8.1 任意长的增长整数前缀 命题 8.1 (有限前缀障碍). 对每个 a ≥ 0 及有限 n ≥ 1，存在无穷多个正整数起点，其前 n 次 完整返回均存在并严格增长，全部 n + 1 个边界赋值恰为 a。 证明. 取  2, a = 0, k= ℓ = 2k, A = 3ℓ+1 "
+    },
+    {
+      "page": 19,
+      "head": "8 有限前缀与固定闭合模数的限制 19 标签 桥 r s H B 0 (2, 2) 2 4 7 7/8 1 (3) 1 3 3 3/4 2 (2, 5) 2 7 63 63/64 令 c = log(3/2), β = log 2/c。唯一分解表明 β 无理，并有 5/3 < β < 7/4。标签临界上升量 θa = (sa − ra )β − ra 分别在"
+    },
+    {
+      "page": 20,
+      "head": "9 计算证据及可复现边界 20 9 计算证据及可复现边界 各证书的接受判断均使用整数或精确有理数。冻结的第四续篇研究档案保存源码绑定、完 成记录与审核报告 [1]；本节第四续篇路径相对解压根 a11-cycle-study-20261205。第五续篇 单独保存在发表仓库 research/extension5 及增补档案中 [2]。仓库提供哈希验证解压器，论"
+    },
+    {
+      "page": 21,
+      "head": "10 尚未解决的条件及形式化范围 21 208225798 个仿射状态及 298401203 个整叶代数证书。第二、三、四次返回计算分别排除 122591491707061, 933872890, 11269 个剩余候选。下降可能在桥内部出现，因此“第几次返回计算”不保证该次返回已经走完。 保存证书审核重建 27 个后缀状态及全部 1053 条 Bellma"
+    },
+    {
+      "page": 22,
+      "head": "A 有限桥枚举的完整规则 22 法性及大型计算输入并未因此形式化。上游 Lean 与 CI 记录另提供带结构假设的条件算术证 明，不能将任何一个记录称为考拉兹猜想的形式化证明。 A 有限桥枚举的完整规则 资源为 t 的桥等价于 t 的正整数有序合成分拆。可按第一部件 j = 1, . . . , t 递归生成：若 j = t，输出单部件 (j)；否则把 j "
+    },
+    {
+      "page": 23,
+      "head": "参考文献 23 快速复现只审核保存证书并运行指定小域检查，不重跑完整局部 232 枚举、完整 A3 枚举 或外部 271 验证。所有新输出应使用尚不存在的路径，并开启 Python 断言（不用 -O）。历史 较弱证书保留为来源记录，不改标签冒充新的阈值。 参考文献 [1] A11 cycle research: immutable extension-fou"
+    }
+  ],
+  "previews": [
+    {
+      "page": 1,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page1.png",
+      "sha256": "25517f205aebae29312f37a8815670d1b8d88a2a54801418e4603127f5965341",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page1"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 6,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page6.png",
+      "sha256": "189deda7dab2fff7f5ee417435f3356d59325137f49f0c60c2094fc5afa84cff",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "6",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page6"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 8,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page8.png",
+      "sha256": "e41dabc11c7e827713824b419ef221a51010efdb309895edd725c3c99a9d3292",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "8",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page8"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 12,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page12.png",
+      "sha256": "d9c4061007024e74414d92d8660b79c4beb1e02dc701efc64216133e5998609a",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "12",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-page12"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "pdfinfo": {
+    "command": [
+      "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+      "pdfinfo",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf"
+    ],
+    "returncode": 0,
+    "stdout": "Creator:         LaTeX with hyperref\nProducer:        xdvipdfmx (0.1)\nCreationDate:    Mon Dec  7 12:04:59 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           23\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       637303 bytes\nOptimized:       no\nPDF version:     1.5\n",
+    "stderr": ""
+  },
+  "pdffonts": {
+    "command": [
+      "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+      "pdffonts",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf"
+    ],
+    "returncode": 0,
+    "stdout": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nIHAIZV+LMRoman17-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      4  0\nBZIVMZ+FandolSong-Regular-Identity-H CID Type 0C       Identity-H       yes yes no       6  0\nIXFAWU+LMRoman12-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      8  0\nTQTHRL+FandolSong-Bold-Identity-H    CID Type 0C       Identity-H       yes yes no      10  0\nYEUUOC+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     12  0\nFZDNHS+CMMI10                        Type 1C           Builtin          yes yes yes     14  0\nDZGKAF+CMSY7                         Type 1C           Builtin          yes yes yes     15  0\nGJMHKB+CMSY10                        Type 1C           Builtin          yes yes no      16  0\nNITCSQ+CMR10                         Type 1C           Builtin          yes yes yes     17  0\nAKHCZK+LMRoman7-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     18  0\nUBBQTN+CMR5                          Type 1C           Builtin          yes yes yes     20  0\nLPOGEQ+CMR7                          Type 1C           Builtin          yes yes yes     21  0\nVDVGTR+LMRoman12-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     22  0\nCAFSZL+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     24  0\nDDIEWW+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     31  0\nFKPJSN+FandolKai-Regular-Identity-H  CID Type 0C       Identity-H       yes yes no      33  0\nGQYLQL+CMR8                          Type 1C           Builtin          yes yes yes     35  0\nPVTTLK+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes     36  0\nJAGKKY+LMRomanSlant10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     41  0\nWXMALW+CMSY8                         Type 1C           Builtin          yes yes yes     47  0\nXKCNTN+CMMI8                         Type 1C           Builtin          yes yes yes     52  0\nNOMARO+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     53  0\nAIBCOH+CMEX10                        Type 1C           Builtin          yes yes yes     55  0\nALHFJP+CMMI7                         Type 1C           Builtin          yes yes yes     56  0\nFBXEDP+CMMI5                         Type 1C           Builtin          yes yes yes     57  0\nZXNXFB+CMR6                          Type 1C           Builtin          yes yes yes     58  0\nBKINPV+CMMI6                         Type 1C           Builtin          yes yes yes     66  0\nKNCMHP+CMSY6                         Type 1C           Builtin          yes yes yes     73  0\nBSJFPS+MSBM10                        Type 1C           Builtin          yes yes yes     87  0\nKPXLOM+LMRoman6-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    147  0\nYLAXVV+CMR12                         Type 1C           Builtin          yes yes yes    179  0\nUTACNV+LMMono9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    190  0\n",
+    "stderr": ""
+  }
+}

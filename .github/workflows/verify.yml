@@ -1,0 +1,48 @@
+name: Verify research artifacts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the algebraic formalization
+        working-directory: lean4
+        run: |
+          lean --version
+          lake build
+
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and unpack immutable evidence
+        run: python3 tools/unpack_evidence.py
+      - name: Audit the saved all-gap finite-return certificates
+        working-directory: .work/evidence/a11-cycle-study-20261205
+        run: |
+          python3 extension4/audit_sharp_laurent.py --input extension4/sharp_laurent_records32_results.json --height-input extension4/residue_descent32_results.json --output ci_sharp_audit.json
+          python3 extension4/audit_adjacency_modulus_small.py --input extension4/low_a_adjacency_modulus_results_v2.json --output ci_adjacency_audit.json
+      - name: Reproduce all six fifth-extension checks
+        run: python3 -B tools/reproduce_extension5.py --report .work/ci_extension5.json
+      - name: Reproduce the sixth-extension exact certificates
+        run: python3 -B tools/reproduce_extension6.py --report .work/ci_extension6.json
+      - name: Check publication sources and recorded build artifacts
+        run: python3 -B tools/validate_publication.py --final --output .work/ci_publication_validation.json

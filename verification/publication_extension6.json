@@ -1,0 +1,205 @@
+{
+  "schema": "a11-extension6-reproduction-v1",
+  "status": "PASS",
+  "python_version": "3.14.6",
+  "runner_source_sha256": "59c4ef380aea939dd7a93baa176c9166fda5db5f5b81b8b7ee8dcef27c798e1d",
+  "repository": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis",
+  "destination": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction",
+  "inputs": {
+    "research/extension6/multi_defect_check.py": "ec28991fec13c0fa0c5b502af89b284b180fc8f13387aa1e73c0f01bb2364082",
+    "research/extension6/multi_defect_check.json": "96b5046610e0ceb96488488f5af3ca590cc8076f3e67083a5b1b10153953f95a",
+    "research/extension6/multi_defect_note_original.txt": "00b4805efc04fdeeab44bc7af0e7ab19e69b4b830c3bfe74bb6efa96f985eb04",
+    "research/extension6/multi_defect_independent_check.py": "6257e9e144f0b500b37411982fd2860c68d2e4fcd14c81c7f7e49b418fd6c278",
+    "research/extension6/multi_defect_independent_audit.json": "092a86708c63529d4f738a739a29de116acc55d4f54ba6deefc4c2824f299162",
+    "research/extension6/rho_scaling_check.py": "2366c02fd41ce9ba7cc3ac58ab1f663e38a390bfd124284a46948c2f8d22cabe",
+    "research/extension6/rho_scaling_check.json": "e809c17be937e17d19710de6e978a1a0431c3e752b52ab0b11e4d624ac18cf1e",
+    "research/extension6/rho_scaling_note.md": "d3e609be97ba140aaf60399c5a99de03bee17096c1aee272df2ceab76cdc0f51",
+    "research/extension5/adaptive_proof_note.md": "22477851228bdfed353933c5e42ab60e98d724dd77427a8ca8cf5565c44d1b43"
+  },
+  "copies": [
+    {
+      "source": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension6/multi_defect_check.py",
+      "copy": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_check.py",
+      "sha256": "ec28991fec13c0fa0c5b502af89b284b180fc8f13387aa1e73c0f01bb2364082",
+      "byte_identical": true
+    },
+    {
+      "source": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension6/multi_defect_independent_check.py",
+      "copy": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_independent_check.py",
+      "sha256": "6257e9e144f0b500b37411982fd2860c68d2e4fcd14c81c7f7e49b418fd6c278",
+      "byte_identical": true
+    },
+    {
+      "source": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension6/multi_defect_note_original.txt",
+      "copy": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_note.md",
+      "sha256": "00b4805efc04fdeeab44bc7af0e7ab19e69b4b830c3bfe74bb6efa96f985eb04",
+      "byte_identical": true
+    },
+    {
+      "source": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension5/adaptive_proof_note.md",
+      "copy": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/A11-Induced-Collatz-Cycle-Analysis/research/extension5/adaptive_proof_note.md",
+      "sha256": "22477851228bdfed353933c5e42ab60e98d724dd77427a8ca8cf5565c44d1b43",
+      "byte_identical": true
+    }
+  ],
+  "runs": [
+    {
+      "label": "author",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_check.py",
+        "--output",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_fresh.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6",
+      "returncode": 0,
+      "elapsed_seconds": 136.89620513299815,
+      "log": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/author.log",
+      "log_sha256": "5dc4d9fdae32637f39042ae16351e144439a773e74021e501e33f781310d74cc"
+    },
+    {
+      "label": "independent",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_independent_check.py",
+        "--output",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_independent_fresh.json",
+        "--author-json",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_fresh.json",
+        "--author-source",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_check.py",
+        "--author-note",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_note.md"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6",
+      "returncode": 0,
+      "elapsed_seconds": 4.375519573997735,
+      "log": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/independent.log",
+      "log_sha256": "64d21ad0449753db84bbd6b789ff36b546c922946d58cbb5ae2315f75eeaae3d"
+    },
+    {
+      "label": "rho-normal",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension6/rho_scaling_check.py",
+        "--check"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis",
+      "returncode": 0,
+      "elapsed_seconds": 0.2227797310006281,
+      "log": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/rho-normal.log",
+      "log_sha256": "391de39f79c9c9f424ee4d234bd28e01867249ea17f902e505c2f94ebbf9a272"
+    },
+    {
+      "label": "rho-optimized",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "-O",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/research/extension6/rho_scaling_check.py",
+        "--check"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis",
+      "returncode": 0,
+      "elapsed_seconds": 0.3016987689989037,
+      "log": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/rho-optimized.log",
+      "log_sha256": "391de39f79c9c9f424ee4d234bd28e01867249ea17f902e505c2f94ebbf9a272"
+    }
+  ],
+  "normalization": {
+    "author": [
+      "top-level elapsed_seconds"
+    ],
+    "independent": [
+      "top-level elapsed_seconds and python_version",
+      "frozen-input and snapshot paths after separate content-hash verification",
+      "author JSON raw hash after checking its actual file binding and full stable object"
+    ],
+    "rho": "No normalization; --check compares regenerated JSON bytes exactly."
+  },
+  "limitations": [
+    "Does not formalize the analytic infinite-tail proofs",
+    "Does not rerun historical verified-height computations",
+    "Does not establish unrestricted integer closure"
+  ],
+  "author_comparison": {
+    "status": "PASS",
+    "complete_stable_objects_equal": true,
+    "saved_stable_object_sha256": "d545820e85b08cafa8db23d853d2a2618d721ba8f67d338d2bf7ea0d11b68219",
+    "generated_stable_object_sha256": "d545820e85b08cafa8db23d853d2a2618d721ba8f67d338d2bf7ea0d11b68219"
+  },
+  "independent_comparison": {
+    "status": "PASS",
+    "complete_stable_objects_equal": true,
+    "saved_stable_object_sha256": "ffa30bad4cd46123deb17745ebae60258d665a9fafab7849cce498146ee77772",
+    "generated_stable_object_sha256": "ffa30bad4cd46123deb17745ebae60258d665a9fafab7849cce498146ee77772"
+  },
+  "endpoint_comparisons": [
+    {
+      "a": 0,
+      "endpoint_count": 8189,
+      "covered_positive_p_T_pairs": 14054252,
+      "author_format_endpoint_sha256": "67afcd3042d337e7f4db5a5827c4d80a217d4f014001fa08d3a33ada57866650",
+      "independent_endpoint_stream_sha256": "e5b63b27d6bc76358b39888cfed56ab9fb4f38b9cbd73e3f6f92021ed024f071",
+      "T_max_sequence_sha256": "1eb7c9fef08c50726aead232ceea5889dd2de828bd3c3df40464d297bda24810",
+      "minimum_delta_over_upper": {
+        "value": "6487/224",
+        "p": 3,
+        "T": 1,
+        "s": 2
+      }
+    },
+    {
+      "a": 1,
+      "endpoint_count": 8189,
+      "covered_positive_p_T_pairs": 14054252,
+      "author_format_endpoint_sha256": "4c554e1119a799c66250b03a6727408a70d91e8ef8641c550c31c874bfcd6c0a",
+      "independent_endpoint_stream_sha256": "34122f76977466615c41a8d364931a892b55b7e58b31452c1f6c0575223339b2",
+      "T_max_sequence_sha256": "1eb7c9fef08c50726aead232ceea5889dd2de828bd3c3df40464d297bda24810",
+      "minimum_delta_over_upper": {
+        "value": "6487/32",
+        "p": 3,
+        "T": 1,
+        "s": 2
+      }
+    },
+    {
+      "a": 2,
+      "endpoint_count": 8190,
+      "covered_positive_p_T_pairs": 18366606,
+      "author_format_endpoint_sha256": "1be6e10fa124452668d7d119ebf7de7b74b70c5e3027d823734654d3678f022f",
+      "independent_endpoint_stream_sha256": "9ae19a7f9e6dfe283915d2d131c8b41260c0d43f2313bdfaa9ba4208782f635a",
+      "T_max_sequence_sha256": "a812d8d0605f75dbb86db429b8439d876051f35efadf07b474e58ed4da5eb2b6",
+      "minimum_delta_over_upper": {
+        "value": "267443361963083/469762048",
+        "p": 4,
+        "T": 2,
+        "s": 3
+      }
+    }
+  ],
+  "outputs": {
+    "author": {
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_fresh.json",
+      "sha256": "46ce86c9781954e4bfd1b0bfb1a3576258ea57ed1fb390c843eb5f7bf98d1de0"
+    },
+    "independent": {
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension6-final-reproduction/a11-cycle-study-20261205/extension6/multi_defect_independent_fresh.json",
+      "sha256": "3448ccff1e941e055688a28536b9b4b8643d0437da957240d5919582a12c39da"
+    }
+  },
+  "rho_comparison": {
+    "status": "PASS",
+    "normal_and_optimized_exact_bytes_match": true,
+    "saved_json_sha256": "e809c17be937e17d19710de6e978a1a0431c3e752b52ab0b11e4d624ac18cf1e",
+    "saved_object_sha256": "389dbdcbdb4ddf033fd5ccd4852706c3da5d4c23b3cf791f677e7186867a0975",
+    "payload_sha256_without_this_field": "77a0908c176008953d08b19fde9491ba330bb74dc67b8d1d642e979ccd578678"
+  },
+  "finite_endpoint_count": 24568,
+  "positive_p_T_pairs_covered": 46475110,
+  "ordinary_replay_steps": 1365,
+  "publication_inputs_unchanged": true
+}

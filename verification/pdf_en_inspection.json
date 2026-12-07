@@ -1,0 +1,230 @@
+{
+  "source_pdf": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+  "pdf_sha256": "ca02ebd225ee3c1f8974f229d413748add33ec66874666e01c09b2f9e4b03027",
+  "reader": "Poppler 26.11.0",
+  "text_command": [
+    "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+    "pdftotext",
+    "-layout",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+    "-"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "text_path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-poppler.txt",
+  "text_sha256": "e61b565bbe22459f4c5643255c8f323a747fa30516de09c08b8b1c4f9db0d1b1",
+  "pages": 26,
+  "characters": 88210,
+  "chinese_characters": 0,
+  "page_summaries": [
+    {
+      "page": 1,
+      "head": "A11-Induced Collatz Dynamics: Structural Constraints and Partial Exclusion of Nontrivial Cycles Steven Selectist Albert 2026-12-06 Abstract We study the odd Collatz map by compress"
+    },
+    {
+      "page": 2,
+      "head": "theorem: its two structural inputs remain assumptions in the supplied proof-status record. Section 10 states the precise separation. Theorem 1.1 (Finite complete-return exclusion)."
+    },
+    {
+      "page": 3,
+      "head": "Symbol Meaning ℓi ≥ 1 length of the entire exponent-one run ri ≥ 1, ∑ (ki1 , . . . , kiri ) bridge length and exact exponents, all kij ≥ 2 si = j kij , ti = si − ri bridge exponent"
+    },
+    {
+      "page": 4,
+      "head": "Lemma 2.3 (Gap identities). For a complete-return cycle, ∑ ∆ > 0, δ > 0, D−Q= ti ≥ p, (7) i ∑ ( ) Bi 2p δ= − log 1 − < p log 2, δ< . (8) i zi+1 Z −2 Moreover, Q ≥ 2p and D < 3Q. ∏ "
+    },
+    {
+      "page": 5,
+      "head": "Let a = mini v3 (Ji ) = mini v3 (Hi ). Every term of every rotated Wi is divisible by 3a , while 3 ∤ ∆; hence v3 (yi ) ≥ a. At an edge with v3 (Ji ) = a, the two terms on the right"
+    },
+    {
+      "page": 6,
+      "head": "For example, the ordinary odd orbit 31 7−→ 47 7−→ 71 7−→ 107 7−→ 161 7−→ 121 7−→ 91 has ℓ = 4, bridge (2, 2), and z : 32 7→ 92. The entire four-step initial run and the two-step br"
+    },
+    {
+      "page": 7,
+      "head": "3.1 Successor compensation with one memory bit The equality cases in Theorem 3.1 cannot occur on consecutive edges. The reviewed extension- ﬁve argument makes their successor loss "
+    },
+    {
+      "page": 8,
+      "head": "Proof. Lemma 3.4 combines the three possible types of edge into xi+1 ≤ λxi + 2λ − 5 + ϵN + d0 σi − ei . Subtract d0 ei+1 = d0 σi . The remaining coeﬃcient of ei is λd0 − 1 = −(λ − "
+    },
+    {
+      "page": 9,
+      "head": "Put 287/1000 cP = . (25) CP The certiﬁed comparisons log(4/3) > 287/1000, λ < λ, and Lemma 3.2 imply Z > ecP Q . If cP Q ≥ log 4, (8) yields δ < 4P e−cP Q . Consequently every surv"
+    },
+    {
+      "page": 10,
+      "head": "4.3 The completed certiﬁcates The ﬁnal saved inputs and independently checked outputs give Table 2. The four certiﬁcates, including the next tested values, contain 283 intervals in"
+    },
+    {
+      "page": 11,
+      "head": "with the constants and attaining words in Table 3. In particular B/t ≤ ba /ta . Optimality is over abstract bridge words satisfying the stated divisibility, not a claim that an att"
+    },
+    {
+      "page": 12,
+      "head": "5.1 Explicit normalized-gap exclusions and their relaxations For a ∈ {0, 1, 2} and a veriﬁed lower height Z ≥ N ≥ 4, put − log(1 − ba /N ) ba (2N − ba ) ba Ra (N ) = , Ua (N ) = , "
+    },
+    {
+      "page": 13,
+      "head": "Integer growth requires 3ℓ+r > 2ℓ+s , as proved in Section 6. For bridges divisible by 3a , the necessary run lengths for a = 0, 1, 2, 3 are ℓ ≥ g(a), (g(0), g(1), g(2), g(3)) = (1"
+    },
+    {
+      "page": 14,
+      "head": "6 Valuation jumps and the role of integrality Write an integer boundary uniquely as z = 2ℓ+1 3a h, h > 0 odd, 3 ∤ h. For its return, put a0 = v3 (z 0 ) and v = v3 (H). Clearing bin"
+    },
+    {
+      "page": 15,
+      "head": "Lemma 7.1 (Elimination of a repeated block). Let X(y) = (Ay + J)/b, Y (y) = (Cy + K)/e be complete-return aﬃne blocks, and consider X r Y , r ≥ 1. Put br − Ar h = b − A, Sr = , ∆ ="
+    },
+    {
+      "page": 16,
+      "head": "directly for t ≥ 1. Thus (24) applies independently of any convergence veriﬁcation or integer- cycle gap lemma. Using J ≤ 2016 < 211 , A ≥ 27, log 2 < 7/10, log 3 > 1, a necessary "
+    },
+    {
+      "page": 17,
+      "head": "7.1 Several exceptional ascents conﬁned to a cyclic span The same three templates admit a stronger exclusion with more than one exceptional block. Here ni ≥ 0 denotes the added asc"
+    },
+    {
+      "page": 18,
+      "head": "Using s ≤ 3p/4 in (52) gives log δ < −5p/8. Together with Laurent this requires 5p < 28 max{log(36p) + 19/50, 10}2 . (53) 8 At p0 = 8192 = 213 , use log 36 < 4 to bound the maximum"
+    },
+    {
+      "page": 19,
+      "head": "7.2 All linear congruences reduce to the same closure obstruction There is a useful general description of adaptive modular tests. For the cyclic matrix (M y)i = bi yi+1 − Ai yi , "
+    },
+    {
+      "page": 20,
+      "head": "The starting congruence depends on n. This proposition constructs neither an inﬁnite growing integer orbit nor a positive integer cycle. It rules out a uniform, height-independent "
+    },
+    {
+      "page": 21,
+      "head": "Here M ≥ 2. If the pattern length is q, write the critical sum for one copy as R = G0 β − r0 , ∑ ∑ where G0 = (sa − ra ) > 0, r0 = ra . This is irrational. By density of irrational"
+    },
+    {
+      "page": 22,
+      "head": "ﬁx n = r + 2k t, 0 ≤ r < 2k , t ≥ 0. If cj is the number of odd steps among the ﬁrst j shortcut steps of r, induction gives T j (r + 2k t) − T j (r) = 3cj 2k−j t (0 ≤ j ≤ k). (57) "
+    },
+    {
+      "page": 23,
+      "head": "A return computation may encounter descent within its bridge; the count does not assert that every numbered return was completed. The full saved-certiﬁcate audit reconstructs 27 su"
+    },
+    {
+      "page": 24,
+      "head": "primes can coexist. Integer growth constraints add real information, but they do not yet yield a contradiction around every possible cycle. Two distinctions in the upstream record "
+    },
+    {
+      "page": 25,
+      "head": "B Evidence manifest and dependency summary Claim Exact archived entry points and scope 32 Local 2 height extension4/residue_descent32_results.json; extension4/ residue_descent32_in"
+    },
+    {
+      "page": 26,
+      "head": "[3] Steven Selectist Albert. A11-Induced-Collatz-Dynamics: source and proof-status records. https://github.com/selectist377/A11-Induced-Collatz-Dynamics/tree/ 8171a4c8460ecf70727de"
+    }
+  ],
+  "previews": [
+    {
+      "page": 1,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page1.png",
+      "sha256": "9c4fedb5ed4dfa540a53674a7bdce0fcb21e638d5c261e47f6bf2f7cd77ca8c6",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page1"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 6,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page6.png",
+      "sha256": "51334f3562db5640dd8459920a9848f4d97afbf378abbc27103c132e0689ef60",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "6",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page6"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 8,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page8.png",
+      "sha256": "7d5da8820a00a90283c96ceb927597f9613049c11d355b29ff9f8945452d8e29",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "8",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page8"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "page": 12,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page12.png",
+      "sha256": "dbeffcf9c38ef0b225f1f9a9c0c70609fb5c60b97c15f2082fa280b8e85ee772",
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+        "pdftoppm",
+        "-f",
+        "12",
+        "-singlefile",
+        "-scale-to",
+        "1600",
+        "-png",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-page12"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "pdfinfo": {
+    "command": [
+      "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+      "pdfinfo",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf"
+    ],
+    "returncode": 0,
+    "stdout": "Creator:         LaTeX with hyperref\nProducer:        xdvipdfmx (0.1)\nCreationDate:    Mon Dec  7 12:04:03 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           26\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       208434 bytes\nOptimized:       no\nPDF version:     1.5\n",
+    "stderr": ""
+  },
+  "pdffonts": {
+    "command": [
+      "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run-poppler.py",
+      "pdffonts",
+      "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf"
+    ],
+    "returncode": 0,
+    "stdout": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nIHAIZV+LMRoman17-Regular             Type 1C           Custom           yes yes yes      4  0\nBZIVMZ+LMRoman12-Regular             Type 1C           Custom           yes yes yes      5  0\nIXFAWU+LMRoman10-Bold                Type 1C           Custom           yes yes yes      6  0\nTQTHRL+LMRoman10-Regular             Type 1C           Custom           yes yes yes      7  0\nYEUUOC+LMMathItalic10-Regular        Type 1C           Custom           yes yes yes      8  0\nAKHCZK+LMMathSymbols7-Regular        Type 1C           Custom           yes yes no       9  0\nVDVGTR+LMMathSymbols10-Regular       Type 1C           Custom           yes yes no      10  0\nCAFSZL+LMRoman10-Regular             Type 1C           Custom           yes yes yes     11  0\nDDIEWW+LMRoman7-Regular              Type 1C           Custom           yes yes yes     12  0\nFKPJSN+LMRoman5-Regular              Type 1C           Custom           yes yes yes     13  0\nPVTTLK+LMRoman12-Bold                Type 1C           Custom           yes yes yes     14  0\nJAGKKY+LMMono10-Regular              Type 1C           Custom           yes yes yes     15  0\nNOMARO+LMRoman10-Italic              Type 1C           Custom           yes yes yes     24  0\nKPXLOM+LMRoman8-Regular              Type 1C           Custom           yes yes yes     25  0\nUTACNV+LMMathSymbols8-Regular        Type 1C           Custom           yes yes no      36  0\nFZDNHS+LMMathItalic8-Regular         Type 1C           Custom           yes yes yes     41  0\nDZGKAF+LMMathExtension10-Regular     Type 1C           Custom           yes yes yes     42  0\nGJMHKB+LMRoman6-Regular              Type 1C           Custom           yes yes yes     44  0\nNITCSQ+LMMathItalic7-Regular         Type 1C           Custom           yes yes yes     48  0\nUBBQTN+LMMathItalic5-Regular         Type 1C           Custom           yes yes yes     49  0\nLPOGEQ+LMMathItalic6-Regular         Type 1C           Custom           yes yes yes     57  0\nGQYLQL+LMMathSymbols6-Regular        Type 1C           Custom           yes yes no      61  0\nWXMALW+MSBM10                        Type 1C           Builtin          yes yes yes     65  0\nXKCNTN+LMRoman8-Regular              Type 1C           Custom           yes yes yes    175  0\nAIBCOH+LMRoman12-Regular             Type 1C           Custom           yes yes yes    186  0\nALHFJP+LMMono9-Regular               Type 1C           Custom           yes yes yes    213  0\nFBXEDP+LMRoman9-Regular              Type 1C           Custom           yes yes yes    214  0\n",
+    "stderr": ""
+  }
+}

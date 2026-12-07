@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "method": "Poppler page rendering; visual reading recorded separately",
+  "pages": [
+    {
+      "language": "en",
+      "page": 12,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-proof-page12.png",
+      "sha256": "dbeffcf9c38ef0b225f1f9a9c0c70609fb5c60b97c15f2082fa280b8e85ee772",
+      "returncode": 0
+    },
+    {
+      "language": "en",
+      "page": 13,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-proof-page13.png",
+      "sha256": "3a43eae90728e6aa0f1416e0e63389372b2de3c67eec4b4f6f02224b8599dedc",
+      "returncode": 0
+    },
+    {
+      "language": "en",
+      "page": 17,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-proof-page17.png",
+      "sha256": "3629b0672824fbc8d2c401874f0e843daf75279e156c6fb8d5a3568944539c6a",
+      "returncode": 0
+    },
+    {
+      "language": "en",
+      "page": 18,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-proof-page18.png",
+      "sha256": "b52aed6a7da87101310332e576f9056ea0ed1433d235d78f6ba8cf0ae60d9c84",
+      "returncode": 0
+    },
+    {
+      "language": "en",
+      "page": 26,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en-proof-page26.png",
+      "sha256": "46c33529a224beb8ba944785ecfbeeb457c138ed42da6154335e0feb944e1a38",
+      "returncode": 0
+    },
+    {
+      "language": "zh",
+      "page": 10,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-proof-page10.png",
+      "sha256": "08e631903b801ee3b815359e8f9c55e215106fffd30077f8840b11372628090a",
+      "returncode": 0
+    },
+    {
+      "language": "zh",
+      "page": 11,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-proof-page11.png",
+      "sha256": "8dd2755592cdc70acc80e30c446b6e1c8fbf546c1a5779d47d7bfc71b1623996",
+      "returncode": 0
+    },
+    {
+      "language": "zh",
+      "page": 15,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-proof-page15.png",
+      "sha256": "6edf29fd97bc99012c2e3aa3bc30ffb4598921c41aeec9fb6bd1405543ae13f2",
+      "returncode": 0
+    },
+    {
+      "language": "zh",
+      "page": 16,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-proof-page16.png",
+      "sha256": "84af796440390b1dea8fbf6da743b3096d32070a99d290148d7951281d1bf488",
+      "returncode": 0
+    },
+    {
+      "language": "zh",
+      "page": 23,
+      "path": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh-proof-page23.png",
+      "sha256": "c1618e8110df86899a6e6d3497a844f99d35d385c03a9f3ba70e0270cc1b6ce1",
+      "returncode": 0
+    }
+  ]
+}

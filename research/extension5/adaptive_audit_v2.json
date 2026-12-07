@@ -1,0 +1,259 @@
+{
+  "status": "PASS",
+  "schema": "a11-one-exception-audit-v1",
+  "finite_families": [
+    {
+      "a": 0,
+      "endpoint_count": 2045,
+      "pairs_covered": 877300,
+      "exceptions": []
+    },
+    {
+      "a": 1,
+      "endpoint_count": 2045,
+      "pairs_covered": 877300,
+      "exceptions": []
+    },
+    {
+      "a": 2,
+      "endpoint_count": 2046,
+      "pairs_covered": 1146724,
+      "exceptions": [
+        {
+          "p": 2,
+          "t": 1,
+          "Delta": 5077565,
+          "R": 13226976,
+          "R_mod_Delta": 3071846
+        }
+      ]
+    }
+  ],
+  "tail": {
+    "log2_lt_7_over_10": true,
+    "log3_gt_1": true,
+    "endpoint_margin_lower": [
+      2388681,
+      1250
+    ],
+    "derivative_upper": [
+      2149,
+      6400
+    ]
+  },
+  "ordinary_replays": [
+    {
+      "a": 0,
+      "p": 3,
+      "t": 1,
+      "D": 16,
+      "Q": 10,
+      "denominator_bits": 13,
+      "ordinary_steps_checked": 10
+    },
+    {
+      "a": 0,
+      "p": 4,
+      "t": 1,
+      "D": 21,
+      "Q": 13,
+      "denominator_bits": 19,
+      "ordinary_steps_checked": 13
+    },
+    {
+      "a": 0,
+      "p": 5,
+      "t": 2,
+      "D": 27,
+      "Q": 17,
+      "denominator_bits": 20,
+      "ordinary_steps_checked": 17
+    },
+    {
+      "a": 0,
+      "p": 17,
+      "t": 7,
+      "D": 92,
+      "Q": 58,
+      "denominator_bits": 85,
+      "ordinary_steps_checked": 58
+    },
+    {
+      "a": 0,
+      "p": 127,
+      "t": 53,
+      "D": 688,
+      "Q": 434,
+      "denominator_bits": 682,
+      "ordinary_steps_checked": 434
+    },
+    {
+      "a": 0,
+      "p": 2047,
+      "t": 857,
+      "D": 11092,
+      "Q": 6998,
+      "denominator_bits": 11088,
+      "ordinary_steps_checked": 6998
+    },
+    {
+      "a": 1,
+      "p": 3,
+      "t": 1,
+      "D": 16,
+      "Q": 10,
+      "denominator_bits": 13,
+      "ordinary_steps_checked": 10
+    },
+    {
+      "a": 1,
+      "p": 4,
+      "t": 1,
+      "D": 21,
+      "Q": 13,
+      "denominator_bits": 19,
+      "ordinary_steps_checked": 13
+    },
+    {
+      "a": 1,
+      "p": 5,
+      "t": 2,
+      "D": 27,
+      "Q": 17,
+      "denominator_bits": 20,
+      "ordinary_steps_checked": 17
+    },
+    {
+      "a": 1,
+      "p": 17,
+      "t": 7,
+      "D": 92,
+      "Q": 58,
+      "denominator_bits": 88,
+      "ordinary_steps_checked": 58
+    },
+    {
+      "a": 1,
+      "p": 127,
+      "t": 53,
+      "D": 688,
+      "Q": 434,
+      "denominator_bits": 685,
+      "ordinary_steps_checked": 434
+    },
+    {
+      "a": 1,
+      "p": 2047,
+      "t": 857,
+      "D": 11092,
+      "Q": 6998,
+      "denominator_bits": 11091,
+      "ordinary_steps_checked": 6998
+    },
+    {
+      "a": 2,
+      "p": 3,
+      "t": 1,
+      "D": 40,
+      "Q": 25,
+      "denominator_bits": 38,
+      "ordinary_steps_checked": 25
+    },
+    {
+      "a": 2,
+      "p": 4,
+      "t": 2,
+      "D": 54,
+      "Q": 34,
+      "denominator_bits": 48,
+      "ordinary_steps_checked": 34
+    },
+    {
+      "a": 2,
+      "p": 5,
+      "t": 2,
+      "D": 67,
+      "Q": 42,
+      "denominator_bits": 66,
+      "ordinary_steps_checked": 42
+    },
+    {
+      "a": 2,
+      "p": 17,
+      "t": 9,
+      "D": 230,
+      "Q": 145,
+      "denominator_bits": 227,
+      "ordinary_steps_checked": 145
+    },
+    {
+      "a": 2,
+      "p": 127,
+      "t": 69,
+      "D": 1720,
+      "Q": 1085,
+      "denominator_bits": 1718,
+      "ordinary_steps_checked": 1085
+    },
+    {
+      "a": 2,
+      "p": 2047,
+      "t": 1120,
+      "D": 27731,
+      "Q": 17496,
+      "denominator_bits": 27730,
+      "ordinary_steps_checked": 17496
+    }
+  ],
+  "replay_words": 18,
+  "replay_ordinary_steps": 33887,
+  "cyclic_minors": [
+    {
+      "p": 2,
+      "minor_counts": [
+        4
+      ],
+      "determinant_abs": 295
+    },
+    {
+      "p": 3,
+      "minor_counts": [
+        9,
+        9
+      ],
+      "determinant_abs": 3605639
+    },
+    {
+      "p": 4,
+      "minor_counts": [
+        16,
+        36,
+        16
+      ],
+      "determinant_abs": 149450423
+    }
+  ],
+  "counterexamples": {
+    "moduli_brute_checked": 360,
+    "smallest_unsolved": 361,
+    "solution_counts": {
+      "5": 5,
+      "19": 19,
+      "95": 95,
+      "361": 0
+    },
+    "repetition_denominator": 5
+  },
+  "rejected_mutations": [
+    "tmax",
+    "digest",
+    "Delta_bits",
+    "magnitude_exclusion",
+    "tail_margin"
+  ],
+  "generator_sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+  "generator_source_hash_verified": true,
+  "certificate_sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f",
+  "source_sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+  "limitations": "Analytic universal proofs are in the note; ordinary-step replay is only the 18 stated words; no integer starting-height enumeration."
+}

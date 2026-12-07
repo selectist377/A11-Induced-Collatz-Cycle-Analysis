@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "compiler_version": "Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "command": [
+    "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run.py",
+    "lean",
+    "-o",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/A11Cycle.olean",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/lean4/A11Cycle.lean"
+  ],
+  "source_hashes": {
+    "lean4/A11Cycle.lean": "4daf96362cab68f7f593811f5973b2c99424d5527daf9eb5a1aa31d52794186d"
+  },
+  "source_hashes_after": {
+    "lean4/A11Cycle.lean": "4daf96362cab68f7f593811f5973b2c99424d5527daf9eb5a1aa31d52794186d"
+  },
+  "compile_scope": "Direct Lean 4.19.0 elaboration and kernel checking; Std only. Not a Lake build or Mathlib rebuild.",
+  "elapsed_seconds": 104.02,
+  "output_sha256": "c6114601e1f79f05d4e39fdae655bbb3e120aafe317170563d3bd3af092adcf9",
+  "warnings": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/lean4/A11Cycle.lean:79:26: warning: unused variable `hu`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n",
+  "stderr": "",
+  "output_hashes": {
+    "verification/A11Cycle.olean": "c6114601e1f79f05d4e39fdae655bbb3e120aafe317170563d3bd3af092adcf9",
+    "verification/lean_build.log": "def38c72970d9d9c4905734ae93b71706630eb9bb6f107dd980296eb22fe38d5"
+  }
+}

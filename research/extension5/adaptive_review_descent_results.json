@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_hash_verified": true,
+  "source_sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+  "proof_sha256": "a0d66fd14d9a1f21fde8f754fb414ffe568177233c7d4b7521cba3c893f1481f",
+  "evidence_sha256": "b6f267e69a3e280f872280604a07359e0763da8d80b483d249afaad3c12c0d46",
+  "independent_source_sha256": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e",
+  "finite_counts_reproduced": {
+    "complete_returns": 249484,
+    "odd_part_at_least_3": 249469,
+    "power_of_2_ell_0_mod_8": 2,
+    "power_of_2_ell_2_mod_4": 4,
+    "power_of_2_ell_odd": 7,
+    "special": 2,
+    "special_successor_complete": 2,
+    "starts": 250000,
+    "undefined_returns": 516
+  },
+  "special_families_reproduced": 32,
+  "nonspecial_sharp_families_reproduced": 32,
+  "modular_survivors": [
+    1
+  ],
+  "rational_shift_comparisons": "PASS",
+  "formal_recurrence_weight_cases": 408,
+  "limits": "Finite arithmetic check only; universal symbolic proof was reviewed separately. No integer cycle or complete new height certificate is claimed."
+}

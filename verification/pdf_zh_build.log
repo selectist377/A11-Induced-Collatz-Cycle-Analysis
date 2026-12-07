@@ -1,0 +1,44 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: main_zh.tex:877: Underfull \hbox (badness 2478) in paragraph at lines 876--877
+warning: main_zh.tex:906: Underfull \hbox (badness 10000) in paragraph at lines 905--906
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:947: Underfull \hbox (badness 1072) in paragraph at lines 947--947
+note: Running BibTeX on main_zh.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: main_zh.tex:877: Underfull \hbox (badness 2478) in paragraph at lines 876--877
+warning: main_zh.tex:906: Underfull \hbox (badness 10000) in paragraph at lines 905--906
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:947: Underfull \hbox (badness 1072) in paragraph at lines 947--947
+warning: main_zh.bbl:26: Underfull \hbox (badness 1478) in paragraph at lines 19--26
+warning: main_zh.bbl:58: Underfull \hbox (badness 1478) in paragraph at lines 51--58
+note: Rerunning TeX because "main_zh.aux" changed ...
+warning: main_zh.tex:877: Underfull \hbox (badness 2478) in paragraph at lines 876--877
+warning: main_zh.tex:906: Underfull \hbox (badness 10000) in paragraph at lines 905--906
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:940: Underfull \hbox (badness 10000) in paragraph at lines 939--940
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:943: Underfull \hbox (badness 10000) in paragraph at lines 943--943
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:944: Underfull \hbox (badness 10000) in paragraph at lines 944--944
+warning: main_zh.tex:947: Underfull \hbox (badness 1072) in paragraph at lines 947--947
+warning: main_zh.bbl:26: Underfull \hbox (badness 1478) in paragraph at lines 19--26
+warning: main_zh.bbl:58: Underfull \hbox (badness 1478) in paragraph at lines 51--58
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf` (622.3662109375 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.aux` (13.46484375 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.blg` (194 B)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.log` (26.81640625 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.out` (3.849609375 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.bbl` (2.5751953125 KiB)

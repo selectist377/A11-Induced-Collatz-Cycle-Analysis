@@ -1,0 +1,283 @@
+{
+  "status": "PASS",
+  "scope": "Research working checks; no global Collatz claim",
+  "source_sha256": "ec28991fec13c0fa0c5b502af89b284b180fc8f13387aa1e73c0f01bb2364082",
+  "tail": {
+    "p0": 8192,
+    "span_fraction": "3/4",
+    "log_gap_slope": "5/8",
+    "h0": "337/25",
+    "endpoint_margin": "20068/625",
+    "derivative_upper": "2359/25600",
+    "family_mu_lower_bounds": [
+      "5/8",
+      "5/8",
+      "221/120"
+    ],
+    "log3_lower": "13/12",
+    "log2_upper": "1123/1620",
+    "conclusion": "All p>=8192 with s<=floor(3p/4) are excluded."
+  },
+  "finite_endpoints": [
+    {
+      "a": 0,
+      "checked_nonempty_endpoints": 8189,
+      "independently_certified_p": 8191,
+      "covered_positive_T_values": 14054252,
+      "first_p": 3,
+      "last_p": 8191,
+      "strict_size_failures": [],
+      "minimum_delta_over_upper": {
+        "value": "6487/224",
+        "p": 3,
+        "T": 1,
+        "s": 2
+      },
+      "endpoint_sha256": "67afcd3042d337e7f4db5a5827c4d80a217d4f014001fa08d3a33ada57866650"
+    },
+    {
+      "a": 1,
+      "checked_nonempty_endpoints": 8189,
+      "independently_certified_p": 8191,
+      "covered_positive_T_values": 14054252,
+      "first_p": 3,
+      "last_p": 8191,
+      "strict_size_failures": [],
+      "minimum_delta_over_upper": {
+        "value": "6487/32",
+        "p": 3,
+        "T": 1,
+        "s": 2
+      },
+      "endpoint_sha256": "4c554e1119a799c66250b03a6727408a70d91e8ef8641c550c31c874bfcd6c0a"
+    },
+    {
+      "a": 2,
+      "checked_nonempty_endpoints": 8190,
+      "independently_certified_p": 8191,
+      "covered_positive_T_values": 18366606,
+      "first_p": 2,
+      "last_p": 8191,
+      "strict_size_failures": [],
+      "minimum_delta_over_upper": {
+        "value": "267443361963083/469762048",
+        "p": 4,
+        "T": 2,
+        "s": 3
+      },
+      "endpoint_sha256": "1be6e10fa124452668d7d119ebf7de7b74b70c5e3027d823734654d3678f022f"
+    }
+  ],
+  "small_exhaustive": [
+    {
+      "a": 0,
+      "p_max": 10,
+      "counts": {
+        "words": 1482,
+        "ordinary_steps_reconstructed": 46437,
+        "rotations": 13870,
+        "excluded_by_signed_mod5": 735,
+        "all_base_words": 10,
+        "nonzero_defect_words": 1472,
+        "span_identity_checks": 3850,
+        "covered_by_span_theorem": 1444,
+        "at_most_two_defects": 642,
+        "integral_cycles": 0
+      },
+      "nonzero_defect_residual_divisibility_survivors": []
+    },
+    {
+      "a": 1,
+      "p_max": 10,
+      "counts": {
+        "words": 1482,
+        "ordinary_steps_reconstructed": 46437,
+        "rotations": 13870,
+        "excluded_by_signed_mod5": 735,
+        "all_base_words": 10,
+        "nonzero_defect_words": 1472,
+        "span_identity_checks": 3850,
+        "covered_by_span_theorem": 1444,
+        "at_most_two_defects": 642,
+        "integral_cycles": 0
+      },
+      "nonzero_defect_residual_divisibility_survivors": []
+    },
+    {
+      "a": 2,
+      "p_max": 10,
+      "counts": {
+        "words": 4461,
+        "ordinary_steps_reconstructed": 354203,
+        "rotations": 41953,
+        "all_base_words": 10,
+        "nonzero_defect_words": 4451,
+        "span_identity_checks": 13785,
+        "covered_by_span_theorem": 4172,
+        "at_most_two_defects": 1138,
+        "integral_cycles": 0
+      },
+      "nonzero_defect_residual_divisibility_survivors": []
+    }
+  ],
+  "spread_obstruction": {
+    "a": 0,
+    "p": 284,
+    "T": 119,
+    "word_rule": "t_i=floor((i+1)*119/284)-floor(i*119/284), 0<=i<284",
+    "primitive": true,
+    "number_of_defect_start_rotations": 119,
+    "minimum_span_residual": {
+      "start": 105,
+      "s": 282,
+      "zero_run": 2,
+      "F": "35745582729542030665928760758972617733317975787270006125140368459020645291857495900511882019510868518314662766039013431980898744079275476295626427286395102094961456876496887486688668831165242157895219440855460769086194696858851010321310113453263879112006848210170833843510137005038598882100644394041188289146545379295682296533785354850807898728577453212842403505920423515278865338732318016168110691312082738209566030818857855309051861194257953638297882679148803",
+      "Delta": "18860335375559831222197621156960304065031553573636274010244247144040143513702008031438237722177297891000774072516678730344531720976669563016939360877431887822139360103667792583904449025705008970599281965086302476363300902797351139584338390022683747541531929705961402358375474835141272987887469115341169475872312834669133207524404658054074853018181636813396874422939973804914318393714023756939392888143032920712432303906955649932420119431962156834895546111470341",
+      "ratio": "35745582729542030665928760758972617733317975787270006125140368459020645291857495900511882019510868518314662766039013431980898744079275476295626427286395102094961456876496887486688668831165242157895219440855460769086194696858851010321310113453263879112006848210170833843510137005038598882100644394041188289146545379295682296533785354850807898728577453212842403505920423515278865338732318016168110691312082738209566030818857855309051861194257953638297882679148803/18860335375559831222197621156960304065031553573636274010244247144040143513702008031438237722177297891000774072516678730344531720976669563016939360877431887822139360103667792583904449025705008970599281965086302476363300902797351139584338390022683747541531929705961402358375474835141272987887469115341169475872312834669133207524404658054074853018181636813396874422939973804914318393714023756939392888143032920712432303906955649932420119431962156834895546111470341",
+      "remainder": "16885247353982199443731139602012313668286422213633732114896121314980501778155487869073644297333570627313888693522334701636367023102605913278687066408963214272822096772829094902784219805460233187295937475769158292722893794061499870736971723430580131570474918504209431485134662169897325894213175278700018813274232544626549089009380696796733045710395816399445529082980449710364546945018294259228717803169049817497133726911902205376631741762295796803402336567678462"
+    },
+    "gcd_Delta_j": 1,
+    "common_denominator": "18860335375559831222197621156960304065031553573636274010244247144040143513702008031438237722177297891000774072516678730344531720976669563016939360877431887822139360103667792583904449025705008970599281965086302476363300902797351139584338390022683747541531929705961402358375474835141272987887469115341169475872312834669133207524404658054074853018181636813396874422939973804914318393714023756939392888143032920712432303906955649932420119431962156834895546111470341",
+    "conclusion": "Every fully unit-cancelled span residual exceeds Delta; all fail divisibility."
+  },
+  "ordinary_replays": [
+    {
+      "a": 0,
+      "p": 1,
+      "T": 0,
+      "ordinary_steps": 3,
+      "common_denominator_bits": 3,
+      "closed": true
+    },
+    {
+      "a": 0,
+      "p": 3,
+      "T": 1,
+      "ordinary_steps": 10,
+      "common_denominator_bits": 13,
+      "closed": true
+    },
+    {
+      "a": 0,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 17,
+      "common_denominator_bits": 23,
+      "closed": true
+    },
+    {
+      "a": 0,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 17,
+      "common_denominator_bits": 23,
+      "closed": true
+    },
+    {
+      "a": 0,
+      "p": 12,
+      "T": 5,
+      "ordinary_steps": 41,
+      "common_denominator_bits": 59,
+      "closed": true
+    },
+    {
+      "a": 1,
+      "p": 1,
+      "T": 0,
+      "ordinary_steps": 3,
+      "common_denominator_bits": 3,
+      "closed": true
+    },
+    {
+      "a": 1,
+      "p": 3,
+      "T": 1,
+      "ordinary_steps": 10,
+      "common_denominator_bits": 13,
+      "closed": true
+    },
+    {
+      "a": 1,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 17,
+      "common_denominator_bits": 23,
+      "closed": true
+    },
+    {
+      "a": 1,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 17,
+      "common_denominator_bits": 23,
+      "closed": true
+    },
+    {
+      "a": 1,
+      "p": 12,
+      "T": 5,
+      "ordinary_steps": 41,
+      "common_denominator_bits": 59,
+      "closed": true
+    },
+    {
+      "a": 2,
+      "p": 1,
+      "T": 0,
+      "ordinary_steps": 8,
+      "common_denominator_bits": 8,
+      "closed": true
+    },
+    {
+      "a": 2,
+      "p": 3,
+      "T": 1,
+      "ordinary_steps": 25,
+      "common_denominator_bits": 38,
+      "closed": true
+    },
+    {
+      "a": 2,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 42,
+      "common_denominator_bits": 66,
+      "closed": true
+    },
+    {
+      "a": 2,
+      "p": 5,
+      "T": 2,
+      "ordinary_steps": 42,
+      "common_denominator_bits": 66,
+      "closed": true
+    },
+    {
+      "a": 2,
+      "p": 12,
+      "T": 5,
+      "ordinary_steps": 101,
+      "common_denominator_bits": 160,
+      "closed": true
+    },
+    {
+      "a": 0,
+      "p": 284,
+      "T": 119,
+      "ordinary_steps": 971,
+      "common_denominator_bits": 1530,
+      "closed": true
+    }
+  ],
+  "negative_tests": {
+    "rejected": [
+      "wrong_endpoint_T",
+      "wrong_span_cap",
+      "wrong_Delta",
+      "wrong_size_bound",
+      "wrong_closure_numerator"
+    ]
+  },
+  "elapsed_seconds": 173.188
+}

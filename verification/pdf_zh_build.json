@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "compiler_version": "Tectonic 0.17.0",
+  "command": [
+    "/data/data/com.dsharnessmobile.shell/files/usr/bin/python",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/run.py",
+    "tectonic",
+    "--only-cached",
+    "--untrusted",
+    "--keep-logs",
+    "--keep-intermediates",
+    "--outdir",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/paper/main_zh.tex"
+  ],
+  "source_hashes": {
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/paper/main_zh.tex": "c18f029d33a4aaed031259766e85b502928a0285e950d80d9e66667969649122",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/paper/references.bib": "c93637b9987c7909b4e4d952f8ebbeb6053325eda24465301b5148e49c2faa03"
+  },
+  "source_hashes_after": {
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/paper/main_zh.tex": "c18f029d33a4aaed031259766e85b502928a0285e950d80d9e66667969649122",
+    "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/paper/references.bib": "c93637b9987c7909b4e4d952f8ebbeb6053325eda24465301b5148e49c2faa03"
+  },
+  "seconds": 100.15,
+  "output": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_zh.pdf",
+  "output_sha256": "12e850d07fc46807a78c2b207b19cb6c4280fcc4f16f19ca32ff47b2c7dd7bf3"
+}

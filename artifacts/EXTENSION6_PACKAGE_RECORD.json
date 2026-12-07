@@ -1,0 +1,168 @@
+{
+  "schema": "a11-extension6-package-record-v1",
+  "status": "PASS",
+  "archive": {
+    "path": "artifacts/A11_extension6_addendum.zip",
+    "bytes": 156040,
+    "sha256": "9a0d0f2ccd3305278e83723aaf8459cb267c46fa094596ce73a8f1422316e026",
+    "member_count": 14
+  },
+  "embedded_manifest": {
+    "path": "a11-cycle-study-20261205/extension6/EXTENSION6_MANIFEST.json",
+    "bytes": 2838,
+    "sha256": "6124dd5ec4ba50e4d8f6c09dface69b86e3443670fdfada7ff0492f8b26fd1cc"
+  },
+  "original_manifest": {
+    "schema": "a11-extension6-original-manifest-v1",
+    "status": "PASS",
+    "created_utc": "2026-12-07T04:47:01.748389+00:00",
+    "source_file_count": 13,
+    "manifest_not_self_listed": true,
+    "archive_not_embedded": true,
+    "files": [
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_check.json",
+        "bytes": 9173,
+        "sha256": "96b5046610e0ceb96488488f5af3ca590cc8076f3e67083a5b1b10153953f95a"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_check.py",
+        "bytes": 14840,
+        "sha256": "ec28991fec13c0fa0c5b502af89b284b180fc8f13387aa1e73c0f01bb2364082"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_independent_audit.json",
+        "bytes": 351027,
+        "sha256": "092a86708c63529d4f738a739a29de116acc55d4f54ba6deefc4c2824f299162"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_independent_check.py",
+        "bytes": 27511,
+        "sha256": "6257e9e144f0b500b37411982fd2860c68d2e4fcd14c81c7f7e49b418fd6c278"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_independent_comparison.json",
+        "bytes": 344914,
+        "sha256": "b414fb1804a8ee78636429ed5e1ce1b1fedbf494361a5675315af8fdde51991e"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_independent_results.json",
+        "bytes": 342623,
+        "sha256": "1365e8c49425093de0dec8099f2cf5bd64dfaea5fa4387d991a5fda1f31113d8"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_independent_review.md",
+        "bytes": 18102,
+        "sha256": "025853a4b3aba6119bf12895e3cd1d331a62457b020cbe3ce4a51b8cb173648b"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_manuscript_review.md",
+        "bytes": 8981,
+        "sha256": "37816249acde7ec58b54a4052372ae3f0b27eea72ecb53fa511056c821db6433"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/multi_defect_note.md",
+        "bytes": 18597,
+        "sha256": "00b4805efc04fdeeab44bc7af0e7ab19e69b4b830c3bfe74bb6efa96f985eb04"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/rho_manuscript_review.md",
+        "bytes": 10416,
+        "sha256": "246456903b9dc593ddbcd7820d1bbb1ad41e668a6e3b7e549c09b390662529d6"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/rho_scaling_check.json",
+        "bytes": 135252,
+        "sha256": "c5f480485d9e564230b8c82d6ed498b80fb38411aae5c91c6261a89768c4e769"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/rho_scaling_check.py",
+        "bytes": 16139,
+        "sha256": "c167f36aee6034a7594595d9a811bfae0aaee9f6664e15c059d37ff17671aab5"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension6/rho_scaling_note.md",
+        "bytes": 15304,
+        "sha256": "704d5d647453dd26c7180b2ad90112b1bd4ea44896664b4eba9bfff0e740f8df"
+      }
+    ]
+  },
+  "publication_adaptation": "All original bytes are archived. Multi-defect Python and JSON are unchanged. Publication Markdown links and introductions are adapted; historical command blocks are retained and the publication README provides the current reproduction command. The original author note is also supplied byte-identically as multi_defect_note_original.txt. Rho publication copies explicitly rebind the adapted proof note; their mathematical functions and result fields match the historical versions.",
+  "publication_files": [
+    {
+      "path": "research/extension6/README.md",
+      "bytes": 12220,
+      "sha256": "68f938b4ed67fde96bcc61cedb20517952e3835b6a35ef5443bff3451375fc24"
+    },
+    {
+      "path": "research/extension6/multi_defect_check.json",
+      "bytes": 9173,
+      "sha256": "96b5046610e0ceb96488488f5af3ca590cc8076f3e67083a5b1b10153953f95a"
+    },
+    {
+      "path": "research/extension6/multi_defect_check.py",
+      "bytes": 14840,
+      "sha256": "ec28991fec13c0fa0c5b502af89b284b180fc8f13387aa1e73c0f01bb2364082"
+    },
+    {
+      "path": "research/extension6/multi_defect_independent_audit.json",
+      "bytes": 351027,
+      "sha256": "092a86708c63529d4f738a739a29de116acc55d4f54ba6deefc4c2824f299162"
+    },
+    {
+      "path": "research/extension6/multi_defect_independent_check.py",
+      "bytes": 27511,
+      "sha256": "6257e9e144f0b500b37411982fd2860c68d2e4fcd14c81c7f7e49b418fd6c278"
+    },
+    {
+      "path": "research/extension6/multi_defect_independent_comparison.json",
+      "bytes": 344914,
+      "sha256": "b414fb1804a8ee78636429ed5e1ce1b1fedbf494361a5675315af8fdde51991e"
+    },
+    {
+      "path": "research/extension6/multi_defect_independent_results.json",
+      "bytes": 342623,
+      "sha256": "1365e8c49425093de0dec8099f2cf5bd64dfaea5fa4387d991a5fda1f31113d8"
+    },
+    {
+      "path": "research/extension6/multi_defect_independent_review.md",
+      "bytes": 18439,
+      "sha256": "4392c410018ce1dba95f85ba482ca17f667ea9a216d75efa1b250e34f13e5eff"
+    },
+    {
+      "path": "research/extension6/multi_defect_manuscript_review.md",
+      "bytes": 9339,
+      "sha256": "de53ca32e5b36acaa25fac28fbe17c3b57fe9b08d57db839cfff5da442924864"
+    },
+    {
+      "path": "research/extension6/multi_defect_note.md",
+      "bytes": 18952,
+      "sha256": "26ec8a6d8bfd4fe2142c9d2009df2a4a50985bc5927d5d05e59cd65ddd4d0772"
+    },
+    {
+      "path": "research/extension6/multi_defect_note_original.txt",
+      "bytes": 18597,
+      "sha256": "00b4805efc04fdeeab44bc7af0e7ab19e69b4b830c3bfe74bb6efa96f985eb04"
+    },
+    {
+      "path": "research/extension6/rho_manuscript_review.md",
+      "bytes": 10136,
+      "sha256": "0118a02f198403e8f2fa6b6381dbb6e2900e70842a8bef4049e105307d87647c"
+    },
+    {
+      "path": "research/extension6/rho_scaling_check.json",
+      "bytes": 135532,
+      "sha256": "e809c17be937e17d19710de6e978a1a0431c3e752b52ab0b11e4d624ac18cf1e"
+    },
+    {
+      "path": "research/extension6/rho_scaling_check.py",
+      "bytes": 16829,
+      "sha256": "2366c02fd41ce9ba7cc3ac58ab1f663e38a390bfd124284a46948c2f8d22cabe"
+    },
+    {
+      "path": "research/extension6/rho_scaling_note.md",
+      "bytes": 16933,
+      "sha256": "d3e609be97ba140aaf60399c5a99de03bee17096c1aee272df2ceab76cdc0f51"
+    }
+  ]
+}

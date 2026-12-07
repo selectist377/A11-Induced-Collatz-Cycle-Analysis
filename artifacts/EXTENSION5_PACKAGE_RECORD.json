@@ -1,0 +1,713 @@
+{
+  "schema": "a11-extension5-package-record-v1",
+  "status": "PASS",
+  "archive": {
+    "path": "artifacts/A11_extension5_addendum.zip",
+    "bytes": 708555,
+    "sha256": "f178a38fa8dc1f4f0d643b3236378808b7955e22789dcca88af2fe45c734a92d",
+    "member_count": 20
+  },
+  "embedded_manifest": {
+    "path": "a11-cycle-study-20261205/extension5/EXTENSION5_MANIFEST.json",
+    "bytes": 9065,
+    "sha256": "44867b0e3d75214a761e29ee7336ba689cf2767680c9fad3fd90109da095f1ce"
+  },
+  "original_manifest": {
+    "schema": "a11-extension5-original-manifest-v1",
+    "status": "PASS",
+    "created_utc": "2026-12-06T13:26:58.108901+00:00",
+    "python_version": "3.14.6 (main, Jul  5 2026, 10:35:55) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+    "member_prefix": "a11-cycle-study-20261205/extension5/",
+    "source_file_count": 19,
+    "files": [
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_audit.json",
+        "bytes": 4665,
+        "sha256": "e461227e402ed5254ff4b704f41bacbe3dbe763f80fc0dc26d10faee91624ccc"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_audit_v2.json",
+        "bytes": 4797,
+        "sha256": "b03fbbac8af2043128e924589a9d324f4846d0217585a87c0592f56b5998286a"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_independent_check.py",
+        "bytes": 11531,
+        "sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_one_defect.py",
+        "bytes": 5853,
+        "sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_proof_note.md",
+        "bytes": 17802,
+        "sha256": "0a53083c9aa5ca59a11405c8215e035007bccee26c44c254072c728dfcf518fd"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_results.json",
+        "bytes": 1511410,
+        "sha256": "51e8ed6ae2ddaf8e521e6dcea1a720ff4a9724e8920f1e35d6b38c46cf19a885"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_results_v2.json",
+        "bytes": 1511410,
+        "sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_review_descent.md",
+        "bytes": 7323,
+        "sha256": "0ab828fb297c3ac2d18baf63ac77a609865867bb23d1835332b810d039931f46"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_review_descent_check.py",
+        "bytes": 6021,
+        "sha256": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_review_descent_results.json",
+        "bytes": 1080,
+        "sha256": "35239f2593408907c653c0bb56926892442563f0fbbe49837f4d7ee399d2e578"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/adaptive_runtime_checks.json",
+        "bytes": 678,
+        "sha256": "80e6f8beb8fc7b2745209c5fcd20dc46cd091f0aa0318831acef7819dcb59a03"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_checks.py",
+        "bytes": 8054,
+        "sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_checks_results.json",
+        "bytes": 7848,
+        "sha256": "b6f267e69a3e280f872280604a07359e0763da8d80b483d249afaad3c12c0d46"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_potential.md",
+        "bytes": 14153,
+        "sha256": "a0d66fd14d9a1f21fde8f754fb414ffe568177233c7d4b7521cba3c893f1481f"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_review_adaptive.md",
+        "bytes": 5724,
+        "sha256": "4dbc9c7c91075d2b6e284c2439d01b52639e54b13e663223bff2b568cb003365"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_review_adaptive.py",
+        "bytes": 3820,
+        "sha256": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/descent_review_adaptive_results.json",
+        "bytes": 1040,
+        "sha256": "7682d75aec33c7ed5faf6c62b9fdb4574c8ed33e5308e9d2ab662953254f2e58"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/review_height_shift.py",
+        "bytes": 4233,
+        "sha256": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b"
+      },
+      {
+        "path": "a11-cycle-study-20261205/extension5/review_height_shift_results.json",
+        "bytes": 5870,
+        "sha256": "0a4e3dbaee7e6c3f47aba5029cdfcaa676e7cc80b0f60f104e93e0c11270bb7b"
+      }
+    ],
+    "manifest_not_self_listed": true,
+    "archive_not_embedded": true,
+    "normal_execution_evidence": [
+      {
+        "program": "descent_checks.py",
+        "status": "PASS",
+        "evidence": "descent_checks_results.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      },
+      {
+        "program": "adaptive_one_defect.py",
+        "status": "PASS",
+        "evidence": "adaptive_results_v2.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      },
+      {
+        "program": "adaptive_independent_check.py",
+        "status": "PASS",
+        "evidence": "adaptive_audit_v2.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      },
+      {
+        "program": "review_height_shift.py",
+        "status": "PASS",
+        "evidence": "review_height_shift_results.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      },
+      {
+        "program": "adaptive_review_descent_check.py",
+        "status": "PASS",
+        "evidence": "adaptive_review_descent_results.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      },
+      {
+        "program": "descent_review_adaptive.py",
+        "status": "PASS",
+        "evidence": "descent_review_adaptive_results.json",
+        "source_sha256_verified": true,
+        "python39_syntax": "PASS",
+        "normal_run_reexecuted_during_packaging": false
+      }
+    ],
+    "optimized_mode_checks": [
+      {
+        "program": "descent_checks.py",
+        "status": "EXPECTED_REJECTION",
+        "exit_code": 1,
+        "reason": "Assertions disabled; guard refused before output",
+        "executed_during_packaging": true
+      },
+      {
+        "program": "adaptive_one_defect.py",
+        "status": "EXPECTED_REJECTION",
+        "exit_code": 1,
+        "reason": "Assertions disabled; guard refused before output",
+        "executed_during_packaging": true
+      },
+      {
+        "program": "adaptive_independent_check.py",
+        "status": "EXPECTED_REJECTION",
+        "exit_code": 1,
+        "reason": "Assertions disabled; guard refused before output",
+        "executed_during_packaging": true
+      },
+      {
+        "program": "adaptive_review_descent_check.py",
+        "status": "EXPECTED_REJECTION",
+        "exit_code": 1,
+        "reason": "Assertions disabled; guard refused before output",
+        "executed_during_packaging": true
+      },
+      {
+        "program": "descent_review_adaptive.py",
+        "status": "EXPECTED_REJECTION",
+        "exit_code": 1,
+        "reason": "Assertions disabled; guard refused before output",
+        "executed_during_packaging": true
+      },
+      {
+        "program": "review_height_shift.py",
+        "status": "PASS",
+        "exit_code": 0,
+        "reason": "Explicit require checks remain active under optimization",
+        "evidence": "review_height_shift_optimized_results.json",
+        "identical_to_normal_result": true,
+        "executed_during_packaging": true
+      }
+    ],
+    "reproduction_commands": [
+      "python -B research/extension5/descent_checks.py --limit 1000000 --families 32 --output research/extension5/descent_reproduced.json",
+      "python -B research/extension5/adaptive_one_defect.py --output research/extension5/adaptive_results_reproduced.json",
+      "python -B research/extension5/adaptive_independent_check.py --certificate research/extension5/adaptive_results_reproduced.json --output research/extension5/adaptive_audit_reproduced.json",
+      "python -B research/extension5/descent_review_adaptive.py --certificate research/extension5/adaptive_results_v2.json --output research/extension5/descent_review_adaptive_reproduced.json",
+      "python tools/unpack_evidence.py --destination .work/extension5-height-repro",
+      "python -B research/extension5/review_height_shift.py --certificate .work/extension5-height-repro/a11-cycle-study-20261205/extension4/sharp_laurent_records32_results.json --output research/extension5/review_height_shift_reproduced.json",
+      "python -B .work/extension5-descent-review-repro/adaptive_review_descent_check.py  # prepare fresh inputs as in research/extension5/README.md"
+    ],
+    "command_working_directory": "delivery repository root",
+    "archived_working_directory_note": "Archive members preserve original extension5 paths. For original-tree commands substitute research/extension5 with extension5 from a11-cycle-study-20261205.",
+    "immutable_previous_archive": {
+      "path": "artifacts/A11_extension4_bundle_v2.zip",
+      "sha256": "bc4afcf7d4bdb35ac6db8f57f421c149b963c529526b5c4a178169283ddec8ec"
+    },
+    "scope": "Integer memory potential necessary conditions; three fixed one-defect word families excluded for all p,t. General return bounds remain p<=26/81. No all-cycle exclusion and no Lean-kernel verification."
+  },
+  "delivery_files": [
+    {
+      "path": "research/extension5/README.md",
+      "bytes": 7280,
+      "sha256": "185b6f7225c939cb25bbea00d39ccca7f78af9ed320640e1d255f69e203a8f13",
+      "change_scope": "Added delivery guide or optimized-mode evidence"
+    },
+    {
+      "path": "research/extension5/adaptive_audit.json",
+      "bytes": 4665,
+      "sha256": "e461227e402ed5254ff4b704f41bacbe3dbe763f80fc0dc26d10faee91624ccc",
+      "original_sha256": "e461227e402ed5254ff4b704f41bacbe3dbe763f80fc0dc26d10faee91624ccc",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_audit_v2.json",
+      "bytes": 4797,
+      "sha256": "b03fbbac8af2043128e924589a9d324f4846d0217585a87c0592f56b5998286a",
+      "original_sha256": "b03fbbac8af2043128e924589a9d324f4846d0217585a87c0592f56b5998286a",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_independent_check.py",
+      "bytes": 11531,
+      "sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+      "original_sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_one_defect.py",
+      "bytes": 5853,
+      "sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+      "original_sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_proof_note.md",
+      "bytes": 18330,
+      "sha256": "22477851228bdfed353933c5e42ab60e98d724dd77427a8ca8cf5565c44d1b43",
+      "original_sha256": "0a53083c9aa5ca59a11405c8215e035007bccee26c44c254072c728dfcf518fd",
+      "identical_to_original": false,
+      "change_scope": "Delivery notice and historical-source links only"
+    },
+    {
+      "path": "research/extension5/adaptive_results.json",
+      "bytes": 1511410,
+      "sha256": "51e8ed6ae2ddaf8e521e6dcea1a720ff4a9724e8920f1e35d6b38c46cf19a885",
+      "original_sha256": "51e8ed6ae2ddaf8e521e6dcea1a720ff4a9724e8920f1e35d6b38c46cf19a885",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_results_v2.json",
+      "bytes": 1511410,
+      "sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f",
+      "original_sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_review_descent.md",
+      "bytes": 7799,
+      "sha256": "9d2ffe64618c7957d632b49ec0ddb6bdd69522b3a1cd0fd454da3ad2016e4622",
+      "original_sha256": "0ab828fb297c3ac2d18baf63ac77a609865867bb23d1835332b810d039931f46",
+      "identical_to_original": false,
+      "change_scope": "Delivery notice and historical-source links only"
+    },
+    {
+      "path": "research/extension5/adaptive_review_descent_check.py",
+      "bytes": 6021,
+      "sha256": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e",
+      "original_sha256": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_review_descent_results.json",
+      "bytes": 1080,
+      "sha256": "35239f2593408907c653c0bb56926892442563f0fbbe49837f4d7ee399d2e578",
+      "original_sha256": "35239f2593408907c653c0bb56926892442563f0fbbe49837f4d7ee399d2e578",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/adaptive_runtime_checks.json",
+      "bytes": 678,
+      "sha256": "80e6f8beb8fc7b2745209c5fcd20dc46cd091f0aa0318831acef7819dcb59a03",
+      "original_sha256": "80e6f8beb8fc7b2745209c5fcd20dc46cd091f0aa0318831acef7819dcb59a03",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/descent_checks.py",
+      "bytes": 8054,
+      "sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+      "original_sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/descent_checks_results.json",
+      "bytes": 7848,
+      "sha256": "b6f267e69a3e280f872280604a07359e0763da8d80b483d249afaad3c12c0d46",
+      "original_sha256": "b6f267e69a3e280f872280604a07359e0763da8d80b483d249afaad3c12c0d46",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/descent_potential.md",
+      "bytes": 14644,
+      "sha256": "5c070d34f2fcefebcabe9b597f39904f099bc9eca6bff274c83957422f41499e",
+      "original_sha256": "a0d66fd14d9a1f21fde8f754fb414ffe568177233c7d4b7521cba3c893f1481f",
+      "identical_to_original": false,
+      "change_scope": "Delivery notice and historical-source links only"
+    },
+    {
+      "path": "research/extension5/descent_review_adaptive.md",
+      "bytes": 6202,
+      "sha256": "eeeb160605d53e45a7729d1c4387f54e36ad808fd821c8ca0348aed145f385de",
+      "original_sha256": "4dbc9c7c91075d2b6e284c2439d01b52639e54b13e663223bff2b568cb003365",
+      "identical_to_original": false,
+      "change_scope": "Delivery notice and historical-source links only"
+    },
+    {
+      "path": "research/extension5/descent_review_adaptive.py",
+      "bytes": 3820,
+      "sha256": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5",
+      "original_sha256": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/descent_review_adaptive_results.json",
+      "bytes": 1040,
+      "sha256": "7682d75aec33c7ed5faf6c62b9fdb4574c8ed33e5308e9d2ab662953254f2e58",
+      "original_sha256": "7682d75aec33c7ed5faf6c62b9fdb4574c8ed33e5308e9d2ab662953254f2e58",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/review_height_shift.py",
+      "bytes": 4233,
+      "sha256": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b",
+      "original_sha256": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b",
+      "identical_to_original": true,
+      "change_scope": "None"
+    },
+    {
+      "path": "research/extension5/review_height_shift_optimized_results.json",
+      "bytes": 5870,
+      "sha256": "0a4e3dbaee7e6c3f47aba5029cdfcaa676e7cc80b0f60f104e93e0c11270bb7b",
+      "change_scope": "Added delivery guide or optimized-mode evidence"
+    },
+    {
+      "path": "research/extension5/review_height_shift_results.json",
+      "bytes": 5870,
+      "sha256": "0a4e3dbaee7e6c3f47aba5029cdfcaa676e7cc80b0f60f104e93e0c11270bb7b",
+      "original_sha256": "0a4e3dbaee7e6c3f47aba5029cdfcaa676e7cc80b0f60f104e93e0c11270bb7b",
+      "identical_to_original": true,
+      "change_scope": "None"
+    }
+  ],
+  "historical_link_migrations": [
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension4/research_extension4.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/research_extension4.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension4/low_a_adjacency_modulus.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/low_a_adjacency_modulus.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension4/audit_adjacency_modulus.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/audit_adjacency_modulus.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension3/closure_route_analysis.md",
+      "archive_member": "a11-cycle-study-20261205/extension3/closure_route_analysis.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension3/literature_new_routes.md",
+      "archive_member": "a11-cycle-study-20261205/extension3/literature_new_routes.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../source/paper/main_en.tex",
+      "archive_member": "a11-cycle-study-20261205/source/paper/main_en.tex"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension4/literature_new_bounds.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/literature_new_bounds.md"
+    },
+    {
+      "file": "adaptive_proof_note.md",
+      "original_target": "../extension4/literature_new_bounds.md#L36",
+      "archive_member": "a11-cycle-study-20261205/extension4/literature_new_bounds.md"
+    },
+    {
+      "file": "descent_potential.md",
+      "original_target": "../extension4/research_extension4.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/research_extension4.md"
+    },
+    {
+      "file": "descent_potential.md",
+      "original_target": "../extension4/low_a_adjacency_modulus.md",
+      "archive_member": "a11-cycle-study-20261205/extension4/low_a_adjacency_modulus.md"
+    },
+    {
+      "file": "descent_potential.md",
+      "original_target": "../extension3/sharp_return_height_note.md",
+      "archive_member": "a11-cycle-study-20261205/extension3/sharp_return_height_note.md"
+    },
+    {
+      "file": "descent_review_adaptive.md",
+      "original_target": "../extension4/literature_new_bounds.md#L36",
+      "archive_member": "a11-cycle-study-20261205/extension4/literature_new_bounds.md"
+    }
+  ],
+  "local_link_validation": {
+    "status": "PASS",
+    "count": 60,
+    "links": [
+      {
+        "file": "README.md",
+        "target": "descent_potential.md"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_proof_note.md"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_review_descent.md"
+      },
+      {
+        "file": "README.md",
+        "target": "descent_review_adaptive.md"
+      },
+      {
+        "file": "README.md",
+        "target": "descent_checks_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_review_descent_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_results_v2.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_audit_v2.json"
+      },
+      {
+        "file": "README.md",
+        "target": "descent_review_adaptive_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_runtime_checks.json"
+      },
+      {
+        "file": "README.md",
+        "target": "review_height_shift_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_audit.json"
+      },
+      {
+        "file": "README.md",
+        "target": "review_height_shift.py"
+      },
+      {
+        "file": "README.md",
+        "target": "../../artifacts/EXTENSION5_PACKAGE_RECORD.json"
+      },
+      {
+        "file": "README.md",
+        "target": "review_height_shift_optimized_results.json"
+      },
+      {
+        "file": "README.md",
+        "target": "../../artifacts/A11_extension5_addendum.zip"
+      },
+      {
+        "file": "README.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "README.md",
+        "target": "adaptive_review_descent_check.py"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension5_addendum.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_results_v2.json"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_audit_v2.json"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_one_defect.py"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_independent_check.py"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_results_v2.json"
+      },
+      {
+        "file": "adaptive_proof_note.md",
+        "target": "adaptive_audit_v2.json"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "../../artifacts/A11_extension5_addendum.zip"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "descent_potential.md"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "descent_checks.py"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "descent_checks_results.json"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "adaptive_review_descent_check.py"
+      },
+      {
+        "file": "adaptive_review_descent.md",
+        "target": "adaptive_review_descent_results.json"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "../../artifacts/A11_extension5_addendum.zip"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "descent_checks.py"
+      },
+      {
+        "file": "descent_potential.md",
+        "target": "descent_checks_results.json"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "../../artifacts/A11_extension5_addendum.zip"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_proof_note.md"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_one_defect.py"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_independent_check.py"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_results_v2.json"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_audit_v2.json"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "adaptive_runtime_checks.json"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "../../artifacts/A11_extension4_bundle_v2.zip"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "descent_review_adaptive.py"
+      },
+      {
+        "file": "descent_review_adaptive.md",
+        "target": "descent_review_adaptive_results.json"
+      }
+    ]
+  },
+  "all_original_source_bytes_preserved": true,
+  "all_zip_payload_readbacks_equal": true,
+  "python_and_json_copies_identical": true,
+  "source_directory_modified": false,
+  "pushed": false
+}

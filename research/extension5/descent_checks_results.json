@@ -1,0 +1,367 @@
+{
+  "status": "PASS",
+  "scope": "Finite checks only; no claim of all-cycle exclusion",
+  "python": "3.14.6",
+  "python_3_9_syntax": "PASS",
+  "source_sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+  "limit_exclusive": 1000000,
+  "counts": {
+    "complete_returns": 249484,
+    "odd_part_at_least_3": 249469,
+    "power_of_2_ell_0_mod_8": 2,
+    "power_of_2_ell_2_mod_4": 4,
+    "power_of_2_ell_odd": 7,
+    "special": 2,
+    "special_successor_complete": 2,
+    "starts": 250000,
+    "undefined_returns": 516
+  },
+  "input_a_distribution_complete_returns": {
+    "0": 166312,
+    "1": 55444,
+    "2": 18483,
+    "3": 6164,
+    "4": 2054,
+    "5": 685,
+    "6": 228,
+    "7": 76,
+    "8": 26,
+    "9": 8,
+    "10": 3,
+    "11": 1
+  },
+  "finite_special_returns": [
+    {
+      "u": 31,
+      "next_u": 91,
+      "ell": 4,
+      "a": 0,
+      "h": 1,
+      "bridge": [
+        2,
+        2
+      ]
+    },
+    {
+      "u": 8191,
+      "next_u": 597871,
+      "ell": 12,
+      "a": 0,
+      "h": 1,
+      "bridge": [
+        2,
+        2
+      ]
+    }
+  ],
+  "small_odd_h_modular_survivors": [
+    1
+  ],
+  "h_1_exclusion": "Analytic factorization (2**(A/2)-3**((ell+2)/2))*(sum)=7",
+  "rational_shift_certificates": [
+    {
+      "N_at_least": 256,
+      "b": "25/8",
+      "integer_comparison": "PASS"
+    },
+    {
+      "N_at_least": 1024,
+      "b": "391/125",
+      "integer_comparison": "PASS"
+    }
+  ],
+  "special_family": [
+    {
+      "ell": 4,
+      "successor_h": 23,
+      "next_complete": true
+    },
+    {
+      "ell": 12,
+      "successor_h": 37367,
+      "next_complete": true
+    },
+    {
+      "ell": 20,
+      "successor_h": 980658113,
+      "next_complete": true
+    },
+    {
+      "ell": 28,
+      "successor_h": 3217048938979,
+      "next_complete": true
+    },
+    {
+      "ell": 36,
+      "successor_h": 42214116177281003,
+      "next_complete": true
+    },
+    {
+      "ell": 44,
+      "successor_h": 17310426014946291203,
+      "next_complete": true
+    },
+    {
+      "ell": 52,
+      "successor_h": 1817179281345001865324693,
+      "next_complete": true
+    },
+    {
+      "ell": 60,
+      "successor_h": 5961256632452278619197654669,
+      "next_complete": true
+    },
+    {
+      "ell": 68,
+      "successor_h": 78223609531038800041111624565183,
+      "next_complete": true
+    },
+    {
+      "ell": 76,
+      "successor_h": 128306275533286391767433342193041057,
+      "next_complete": true
+    },
+    {
+      "ell": 84,
+      "successor_h": 3367269895095568065544520632514169498473,
+      "next_complete": true
+    },
+    {
+      "ell": 92,
+      "successor_h": 11046328890861011039018799934962733039739959,
+      "next_complete": true
+    },
+    {
+      "ell": 100,
+      "successor_h": 144949927705878186854004692746580982947467740563,
+      "next_complete": true
+    },
+    {
+      "ell": 108,
+      "successor_h": 118877059459783347993640598638789728639791980729051,
+      "next_complete": true
+    },
+    {
+      "ell": 116,
+      "successor_h": 6239619096925108369490207741352795276845401484506427453,
+      "next_complete": true
+    },
+    {
+      "ell": 124,
+      "successor_h": 20469070447462818006112626495507844905691339569923335258849,
+      "next_complete": true
+    },
+    {
+      "ell": 132,
+      "successor_h": 268595142411607097876209884874053940852481757836534005266615143,
+      "next_complete": true
+    },
+    {
+      "ell": 140,
+      "successor_h": 440563182340638542291453263664666976483283203291374902138565487947,
+      "next_complete": true
+    },
+    {
+      "ell": 148,
+      "successor_h": 11562140157347717903896899451615520130827284387178842931724512665679633,
+      "next_complete": true
+    },
+    {
+      "ell": 156,
+      "successor_h": 37929600786179188583733778651024713789178906432140194237522263799762035339,
+      "next_complete": true
+    },
+    {
+      "ell": 164,
+      "successor_h": 497712221516243312595754643458746294341605610202543628784767145580477427716923,
+      "next_complete": true
+    },
+    {
+      "ell": 172,
+      "successor_h": 25511639729438065421412079810412769040431831316710068347319197204324315650396331,
+      "next_complete": true
+    },
+    {
+      "ell": 180,
+      "successor_h": 21424879137899922845425235921423126742306975394423649078625440365769194877728041943013,
+      "next_complete": true
+    },
+    {
+      "ell": 188,
+      "successor_h": 70284316011880696894417486440228567278138032781406780802430757119905843796386841594053429,
+      "next_complete": true
+    },
+    {
+      "ell": 196,
+      "successor_h": 922270794707898504648546257068679259823727266157619777689496394927404482296188135397169093903,
+      "next_complete": true
+    },
+    {
+      "ell": 204,
+      "successor_h": 1512754671019630522249777998156901155925868648315035840355196461779675202086322589085206606274037,
+      "next_complete": true
+    },
+    {
+      "ell": 212,
+      "successor_h": 39700733586239183425923173783629713936118496806379800594281775942945796003553450027952162175055825593,
+      "next_complete": true
+    },
+    {
+      "ell": 220,
+      "successor_h": 130238256529657641228740971597197276567436728773328935849541365980833683789657092816697068015270635857119,
+      "next_complete": true
+    },
+    {
+      "ell": 228,
+      "successor_h": 1708986402182167568203539029298422663117904754963622296217681804400499598687880371940698926496381283717114083,
+      "next_complete": true
+    },
+    {
+      "ell": 236,
+      "successor_h": 1401582473089650176872927446403368886589571637164540735685526289833959733373897890037865707092844700308498187141,
+      "next_complete": true
+    },
+    {
+      "ell": 244,
+      "successor_h": 73566260847529558483706215806820026119313436091492414134661903900804878485329152452307495233889232629792452846655373,
+      "next_complete": true
+    },
+    {
+      "ell": 252,
+      "successor_h": 241334118710320716605798240954273095684407727098140864568758375746590403871122284619794738114773627642034141563452950409,
+      "next_complete": true
+    }
+  ],
+  "nonspecial_sharp_family": [
+    {
+      "ell": 16,
+      "equality": true
+    },
+    {
+      "ell": 48,
+      "equality": true
+    },
+    {
+      "ell": 80,
+      "equality": true
+    },
+    {
+      "ell": 112,
+      "equality": true
+    },
+    {
+      "ell": 144,
+      "equality": true
+    },
+    {
+      "ell": 176,
+      "equality": true
+    },
+    {
+      "ell": 208,
+      "equality": true
+    },
+    {
+      "ell": 240,
+      "equality": true
+    },
+    {
+      "ell": 272,
+      "equality": true
+    },
+    {
+      "ell": 304,
+      "equality": true
+    },
+    {
+      "ell": 336,
+      "equality": true
+    },
+    {
+      "ell": 368,
+      "equality": true
+    },
+    {
+      "ell": 400,
+      "equality": true
+    },
+    {
+      "ell": 432,
+      "equality": true
+    },
+    {
+      "ell": 464,
+      "equality": true
+    },
+    {
+      "ell": 496,
+      "equality": true
+    },
+    {
+      "ell": 528,
+      "equality": true
+    },
+    {
+      "ell": 560,
+      "equality": true
+    },
+    {
+      "ell": 592,
+      "equality": true
+    },
+    {
+      "ell": 624,
+      "equality": true
+    },
+    {
+      "ell": 656,
+      "equality": true
+    },
+    {
+      "ell": 688,
+      "equality": true
+    },
+    {
+      "ell": 720,
+      "equality": true
+    },
+    {
+      "ell": 752,
+      "equality": true
+    },
+    {
+      "ell": 784,
+      "equality": true
+    },
+    {
+      "ell": 816,
+      "equality": true
+    },
+    {
+      "ell": 848,
+      "equality": true
+    },
+    {
+      "ell": 880,
+      "equality": true
+    },
+    {
+      "ell": 912,
+      "equality": true
+    },
+    {
+      "ell": 944,
+      "equality": true
+    },
+    {
+      "ell": 976,
+      "equality": true
+    },
+    {
+      "ell": 1008,
+      "equality": true
+    }
+  ],
+  "theorem_proof": "descent_potential.md",
+  "orbit_cutoff": null
+}

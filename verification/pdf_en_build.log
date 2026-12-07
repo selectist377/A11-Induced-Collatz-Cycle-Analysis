@@ -1,0 +1,60 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: main_en.tex:89: Overfull \hbox (3.89122pt too wide) detected at line 89
+warning: main_en.tex:741: Underfull \hbox (badness 1259) in paragraph at lines 739--741
+warning: main_en.tex:1009: Underfull \hbox (badness 5345) in paragraph at lines 1008--1009
+warning: main_en.tex:1009: Underfull \hbox (badness 5446) in paragraph at lines 1008--1009
+warning: main_en.tex:1054: Underfull \hbox (badness 7291) in paragraph at lines 1054--1054
+warning: main_en.tex:1055: Underfull \hbox (badness 10000) in paragraph at lines 1055--1055
+warning: main_en.tex:1056: Underfull \hbox (badness 6236) in paragraph at lines 1056--1056
+warning: main_en.tex:1056: Underfull \hbox (badness 1584) in paragraph at lines 1056--1056
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1059: Underfull \hbox (badness 2662) in paragraph at lines 1059--1059
+warning: main_en.tex:1059: Underfull \hbox (badness 10000) in paragraph at lines 1059--1059
+warning: main_en.tex:1061: Underfull \hbox (badness 1009) in paragraph at lines 1060--1061
+note: Running BibTeX on main_en.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: main_en.tex:89: Overfull \hbox (3.89122pt too wide) detected at line 89
+warning: main_en.tex:741: Underfull \hbox (badness 1259) in paragraph at lines 739--741
+warning: main_en.tex:1009: Underfull \hbox (badness 5345) in paragraph at lines 1008--1009
+warning: main_en.tex:1009: Underfull \hbox (badness 5446) in paragraph at lines 1008--1009
+warning: main_en.tex:1054: Underfull \hbox (badness 7291) in paragraph at lines 1054--1054
+warning: main_en.tex:1055: Underfull \hbox (badness 10000) in paragraph at lines 1055--1055
+warning: main_en.tex:1056: Underfull \hbox (badness 6236) in paragraph at lines 1056--1056
+warning: main_en.tex:1056: Underfull \hbox (badness 1584) in paragraph at lines 1056--1056
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1059: Underfull \hbox (badness 2662) in paragraph at lines 1059--1059
+warning: main_en.tex:1059: Underfull \hbox (badness 10000) in paragraph at lines 1059--1059
+warning: main_en.tex:1061: Underfull \hbox (badness 1009) in paragraph at lines 1060--1061
+warning: main_en.bbl:58: Underfull \hbox (badness 1097) in paragraph at lines 51--58
+note: Rerunning TeX because "main_en.aux" changed ...
+warning: main_en.tex:89: Overfull \hbox (3.89122pt too wide) detected at line 89
+warning: main_en.tex:741: Underfull \hbox (badness 1259) in paragraph at lines 739--741
+warning: main_en.tex:1009: Underfull \hbox (badness 5345) in paragraph at lines 1008--1009
+warning: main_en.tex:1009: Underfull \hbox (badness 5446) in paragraph at lines 1008--1009
+warning: main_en.tex:1054: Underfull \hbox (badness 7291) in paragraph at lines 1054--1054
+warning: main_en.tex:1055: Underfull \hbox (badness 10000) in paragraph at lines 1055--1055
+warning: main_en.tex:1056: Underfull \hbox (badness 6236) in paragraph at lines 1056--1056
+warning: main_en.tex:1056: Underfull \hbox (badness 1584) in paragraph at lines 1056--1056
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1057: Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1058: Underfull \hbox (badness 10000) in paragraph at lines 1058--1058
+warning: main_en.tex:1059: Underfull \hbox (badness 2662) in paragraph at lines 1059--1059
+warning: main_en.tex:1059: Underfull \hbox (badness 10000) in paragraph at lines 1059--1059
+warning: main_en.tex:1061: Underfull \hbox (badness 1009) in paragraph at lines 1060--1061
+warning: main_en.bbl:58: Underfull \hbox (badness 1097) in paragraph at lines 51--58
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.aux` (15.240234375 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.log` (23.4658203125 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.bbl` (2.5751953125 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.pdf` (203.548828125 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.out` (7.583984375 KiB)
+note: Writing `/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/.a11-publication-tools/toolchain/out/main_en.blg` (194 B)

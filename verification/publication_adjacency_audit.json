@@ -1,0 +1,401 @@
+{
+  "status": "PASS",
+  "scope": "Independent small finite checks; infinite quantifiers are proved in the audit note.",
+  "integer_checks": {
+    "scope": "u=3 mod4 with 3<=u<4096, plus u=98147",
+    "counts": {
+      "candidates": 1025,
+      "undefined": 29,
+      "defined": 996,
+      "growing": 337,
+      "saturated": 3
+    },
+    "saturated_witnesses": [
+      {
+        "u": 2019,
+        "next_u": 71,
+        "ell": 1,
+        "bridge": [
+          7
+        ],
+        "a": 0,
+        "next_a": 2,
+        "Q": 2,
+        "v3H": 2,
+        "next_z": 72,
+        "bound": 1008
+      },
+      {
+        "u": 3043,
+        "next_u": 107,
+        "ell": 1,
+        "bridge": [
+          7
+        ],
+        "a": 0,
+        "next_a": 3,
+        "Q": 2,
+        "v3H": 2,
+        "next_z": 108,
+        "bound": 1520
+      },
+      {
+        "u": 98147,
+        "next_u": 647,
+        "ell": 1,
+        "bridge": [
+          6,
+          5
+        ],
+        "a": 1,
+        "next_a": 4,
+        "Q": 3,
+        "v3H": 4,
+        "next_z": 648,
+        "bound": 16356
+      }
+    ]
+  },
+  "small_rational_models": [
+    {
+      "N": 5,
+      "M": 4,
+      "pattern": [
+        0
+      ],
+      "n": 3,
+      "p": 12,
+      "record_gap_candidates": [
+        {
+          "n": 1,
+          "p": 4,
+          "Q": 13,
+          "D": 21,
+          "delta_upper_display": 0.2741310390734255
+        },
+        {
+          "n": 3,
+          "p": 12,
+          "Q": 41,
+          "D": 65,
+          "delta_upper_display": 0.011462901003947765
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 41,
+      "D": 65,
+      "Delta_mod_N": 4,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 59,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 766,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 41,
+      "boundary_v3_counts": {
+        "0": 12
+      },
+      "height_envelopes_passed": 12,
+      "all_height_envelopes_passed": true,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "pattern": [
+        1
+      ],
+      "n": 3,
+      "p": 12,
+      "record_gap_candidates": [
+        {
+          "n": 1,
+          "p": 4,
+          "Q": 13,
+          "D": 21,
+          "delta_upper_display": 0.2741310390734255
+        },
+        {
+          "n": 3,
+          "p": 12,
+          "Q": 41,
+          "D": 65,
+          "delta_upper_display": 0.011462901003947765
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 41,
+      "D": 65,
+      "Delta_mod_N": 4,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 59,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 656,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 41,
+      "boundary_v3_counts": {
+        "1": 12
+      },
+      "height_envelopes_passed": 12,
+      "all_height_envelopes_passed": true,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "pattern": [
+        2
+      ],
+      "n": 37,
+      "p": 148,
+      "record_gap_candidates": [
+        {
+          "n": 6,
+          "p": 24,
+          "Q": 205,
+          "D": 325,
+          "delta_upper_display": 0.05731450501973882
+        },
+        {
+          "n": 37,
+          "p": 148,
+          "Q": 1265,
+          "D": 2005,
+          "delta_upper_display": 0.015551857531585767
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 1265,
+      "D": 2005,
+      "Delta_mod_N": 4,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 1999,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 7691,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 1265,
+      "boundary_v3_counts": {
+        "2": 148
+      },
+      "height_envelopes_passed": 148,
+      "all_height_envelopes_passed": true,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "pattern": [
+        0,
+        1,
+        2
+      ],
+      "n": 6,
+      "p": 72,
+      "record_gap_candidates": [
+        {
+          "n": 1,
+          "p": 12,
+          "Q": 61,
+          "D": 97,
+          "delta_upper_display": 0.21992690556000383
+        },
+        {
+          "n": 6,
+          "p": 72,
+          "Q": 369,
+          "D": 585,
+          "delta_upper_display": 0.10316610903552989
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 369,
+      "D": 585,
+      "Delta_mod_N": 4,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 582,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 484,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 369,
+      "boundary_v3_counts": {
+        "0": 24,
+        "1": 24,
+        "2": 24
+      },
+      "height_envelopes_passed": 58,
+      "all_height_envelopes_passed": false,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 7,
+      "M": 6,
+      "pattern": [
+        0,
+        1,
+        2
+      ],
+      "n": 11,
+      "p": 198,
+      "record_gap_candidates": [
+        {
+          "n": 6,
+          "p": 108,
+          "Q": 553,
+          "D": 877,
+          "delta_upper_display": 0.357481717607377
+        },
+        {
+          "n": 11,
+          "p": 198,
+          "Q": 1015,
+          "D": 1609,
+          "delta_upper_display": 0.1823405228206661
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 1015,
+      "D": 1609,
+      "Delta_mod_N": 6,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 1607,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 718,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 1015,
+      "boundary_v3_counts": {
+        "0": 66,
+        "1": 66,
+        "2": 66
+      },
+      "height_envelopes_passed": 195,
+      "all_height_envelopes_passed": false,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 35,
+      "M": 12,
+      "pattern": [
+        0
+      ],
+      "n": 5,
+      "p": 60,
+      "record_gap_candidates": [
+        {
+          "n": 5,
+          "p": 60,
+          "Q": 205,
+          "D": 325,
+          "delta_upper_display": 0.05731450501973882
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 205,
+      "D": 325,
+      "Delta_mod_N": 34,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 321,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 755,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 205,
+      "boundary_v3_counts": {
+        "0": 60
+      },
+      "height_envelopes_passed": 60,
+      "all_height_envelopes_passed": true,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "pattern": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "n": 11,
+      "p": 176,
+      "record_gap_candidates": [
+        {
+          "n": 8,
+          "p": 128,
+          "Q": 765,
+          "D": 1213,
+          "delta_upper_display": 0.3491291881097464
+        },
+        {
+          "n": 9,
+          "p": 144,
+          "Q": 861,
+          "D": 1365,
+          "delta_upper_display": 0.24072092108290305
+        },
+        {
+          "n": 10,
+          "p": 160,
+          "Q": 957,
+          "D": 1517,
+          "delta_upper_display": 0.13231265405605971
+        },
+        {
+          "n": 11,
+          "p": 176,
+          "Q": 1053,
+          "D": 1669,
+          "delta_upper_display": 0.02390438702921638
+        }
+      ],
+      "selection_p_cap": 240,
+      "Q": 1053,
+      "D": 1669,
+      "Delta_mod_N": 4,
+      "gcd_reduced_denominator_6N": 1,
+      "reduced_denominator_bits": 1664,
+      "noninteger_finite_example": true,
+      "minimum_z_floor": 5425,
+      "minimum_z_gt_p": true,
+      "ordinary_steps_checked": 1053,
+      "boundary_v3_counts": {
+        "0": 44,
+        "1": 44,
+        "2": 88
+      },
+      "height_envelopes_passed": 176,
+      "all_height_envelopes_passed": true,
+      "exact_prefix_and_cyclic_segment_bounds": true
+    }
+  ],
+  "saved_results_consistency": {
+    "source_sha256_matches": true,
+    "source_sha256": "8e38f7755c46282819c5be85a4ce66e8624d04de357d064c3343ddf104687a58",
+    "integer_result_sums_consistent": true,
+    "models_metadata_checked": [
+      {
+        "N": 35,
+        "p": 2496,
+        "Delta_hash_verified": true
+      },
+      {
+        "N": 175,
+        "p": 2580,
+        "Delta_hash_verified": true
+      },
+      {
+        "N": 455,
+        "p": 2436,
+        "Delta_hash_verified": true
+      },
+      {
+        "N": 455,
+        "p": 2628,
+        "Delta_hash_verified": true
+      }
+    ],
+    "large_trajectories_not_rerun": true,
+    "W_and_denominator_hashes_not_independently_recomputed": true
+  },
+  "runtime_seconds": 0.18148573100188514,
+  "selection_window_note": "An initial fixture pattern=(2,0,2,1), N=35 had no candidate with p<=240; it was replaced by two smaller fixtures. This finite search miss has no bearing on the density theorem.",
+  "gap_float_values_are_display_only": true,
+  "self_sha256": "4eb0562ad186ed30cfe34e97b4452b2e12c4d238280863062489536a2718e30c"
+}

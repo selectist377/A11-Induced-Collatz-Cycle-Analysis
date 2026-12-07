@@ -1,0 +1,1070 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{microtype,enumitem}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Aeleven}{\mathcal A_{11}}
+\newcommand{\Azeroone}{\mathcal A_{01}}
+\newcommand{\vthree}{v_3}
+\newcommand{\vtwo}{v_2}
+\newcommand{\lambdabar}{\overline\lambda}
+\newcommand{\Cbar}{\overline C}
+\newcommand{\file}[1]{\texttt{\path{#1}}}
+\title{A11-Induced Collatz Dynamics: Structural Constraints and Partial Exclusion of Nontrivial Cycles}
+\author{Steven Selectist Albert}
+\date{2026-12-06}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the odd Collatz map by compressing an entire run of exponent-one steps and the entire subsequent nonempty A01 bridge into one complete A11 return. We derive exact affine and valuation identities, a common-denominator criterion for cyclic words, and the sharp integer return bound
+\(z'\le 3z^{\log_2 3}/8+7/8\), where \(z=u+1\). Combining a shifted cycle-height inequality with Laurent's explicit two-logarithm bound and independently checked Farey interval certificates excludes every nontrivial positive integer cycle with at most \(26\) complete returns using two completed local verifications below \(2^{32}\). Using Ba\v rina's published verification below \(2^{71}\), the exclusion extends to \(81\) complete returns. Both statements allow every boundary 3-adic valuation and every positive logarithmic gap. A sharp joint bridge offset/resource inequality transfers an existing exhaustive A3 computation to the larger region \(a_*\ge3\), \(\rho\ge39\kappa/40\). We also prove that saturated valuation jumps force integer descent and construct positive rational cyclic words of arbitrarily large height and arbitrarily small gap avoiding every preselected finite set of closure primes. These constructions delimit fixed-modulus arguments; they do not establish integer cycles. A one-bit successor compensation strengthens the cycle-height envelope. Separately, exact residual elimination and Laurent's bound exclude three specified fixed-bridge families whenever all longer ascents fit a cyclic span of at most three quarters of the word; in particular every arrangement with at most two longer ascents is excluded. These results allow unbounded return count and arbitrarily small positive gap without any verified-height input. Explicit rational relaxations also give all-count exclusions as functions of the normalized gap in each low-valuation layer. Global integer closure for unrestricted words remains unresolved. We distinguish proved identities, finite computational inputs, published external verification, and unresolved upstream assumptions throughout.
+\end{abstract}
+\noindent\textbf{Keywords.} Collatz cycles; induced dynamics; valuations; linear forms in logarithms; Farey certificates; exact computation.
+
+\section{Scope, main results, and conventions}\label{sec:scope}
+The Collatz conjecture asserts that iteration of \(n\mapsto3n+1\) at odd positive integers and \(n\mapsto n/2\) at even ones eventually reaches \(1\). Its cycle problem asks whether the familiar cycle containing \(1\) is the only positive integer cycle. We address restrictions on hypothetical nontrivial cycles, not the full convergence conjecture. The distinctions between an odd step, a complete induced return, and a local minimum of a shortcut orbit are essential.
+
+Our starting organization is the A11 run-return system in the upstream repository at commit
+\begin{center}\small\texttt{8171a4c8460ecf70727de6875ec72a224e09d029}.\end{center}
+The present paper gives a self-contained account of the cycle arguments, the reviewed extension-four evidence, and the separately reviewed extension-five successor and integer-closure results \cite{Upstream,ResearchArchive,ExtensionFive}. We do not import the upstream A31 conclusion as an unconditional theorem: its two structural inputs remain assumptions in the supplied proof-status record. Section~\ref{sec:limits} states the precise separation.
+
+\begin{theorem}[Finite complete-return exclusion]\label{thm:mainfinite}
+A nontrivial positive integer Collatz cycle cannot have \(1\le p\le26\) complete A11 returns, using the completed local convergence verification for all positive integers below \(2^{32}\). If Ba\v rina's published verification for all positive integers below \(2^{71}\) is used as an external computational input, then it cannot have \(1\le p\le81\). Neither conclusion requires a lower bound on the minimum boundary 3-adic valuation or an imposed positive lower bound on the logarithmic gap.
+\end{theorem}
+
+Here and below, an exclusion that uses a completed exhaustive computation includes that computation among its proof inputs. The local bound is supported by two completed runs and a separate saved-run comparison; the analytic certificate is checked separately. The external \(2^{71}\) computation is not rerun here \cite{Barina2025}. The theorem is proved in Sections~\ref{sec:height}--\ref{sec:finite}; Section~\ref{sec:evidence} describes exactly what was checked.
+
+Other principal results are the sharp one-return estimate (Theorem~\ref{thm:sharpheight}), its successor-compensated refinement (Theorem~\ref{thm:memory}), the optimal bridge envelopes (Theorem~\ref{thm:joint}), the unbounded three-family exclusions including concentrated multiple ascents (Theorems~\ref{thm:defect} and \ref{thm:multidefect}), and the rational fixed-modulus construction (Theorem~\ref{thm:rational}). The A3 consequence is
+\begin{equation}\label{eq:maina3}
+ a_*\ge3,\qquad
+ \rho\ge\frac{39\kappa}{40},\qquad
+ \kappa=\frac{449}{40224374652500000000000000},
+\end{equation}
+which is excluded by inclusion in an already completed finite domain, not by a new execution of its large enumeration.
+
+Classical cycle-length restrictions include Eliahou's work, the theoretical and computational analysis of Simons and de Weger, and Hercher's exclusion of shortcut \(m\)-cycles for \(m\le91\), read with its corrigendum \cite{Eliahou1993,SimonsWeger2005,Hercher2023,HercherCorrigendum2026}. If the \(i\)-th complete return contains \(r_i\) A01 bridge steps, the relevant shortcut local-minimum count is
+\begin{equation}\label{eq:counts}
+ m_{\rm lit}=\sum_{i=0}^{p-1}r_i\ge p.
+\end{equation}
+Each A01 odd state is followed by an even descent segment in the shortcut dynamics. Its end supplies a shortcut local minimum; only some of those minima begin a nonempty exponent-one run in the odd map. Thus a bound on \(m_{\rm lit}\) cannot be replaced by the same bound on \(p\). We claim no numerical improvement on Hercher's theorem under an identification of these parameters.
+
+All logarithms without a subscript are natural. The notation used throughout is summarized in Table~\ref{tab:notation}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning\\\midrule
+\(\ell_i\ge1\) & length of the entire exponent-one run\\
+\(r_i\ge1\), \((k_{i1},\ldots,k_{ir_i})\) & bridge length and exact exponents, all \(k_{ij}\ge2\)\\
+\(s_i=\sum_jk_{ij}\), \(t_i=s_i-r_i\) & bridge exponent sum and resource\\
+\(Q_i=\ell_i+r_i\), \(D_i=\ell_i+s_i\) & ordinary odd steps and total binary exponent\\
+\(p,Q,D\) & complete-return count, \(\sum_iQ_i\), \(\sum_iD_i\)\\
+\(z_i=u_i+1\), \(y_i=z_i/4\), \(Z=\min_i z_i\) & boundary coordinates and minimum height\\
+\(a_i=\vthree(z_i)\), \(a_*=\min_i a_i\) & boundary valuations\\
+\(\Delta=2^D-3^Q\) & integer closure difference\\
+\(\delta=D\log2-Q\log3\), \(\rho=\delta/(D-Q)\) & logarithmic gap and resource-normalized gap\\
+\(\lambda=\log_2 3\) & fixed exponent in the height inequalities\\\bottomrule
+\end{tabular}
+\caption{The bridge length \(r_i\) and return count \(p\) are never interchanged.}\label{tab:notation}
+\end{table}
+
+\section{Complete returns and exact cycle algebra}\label{sec:algebra}
+For odd positive \(n\), put
+\[
+ S(n)=\frac{3n+1}{2^{\vtwo(3n+1)}},\qquad
+ \Aeleven=\{n\ge3:n\equiv3\pmod4\},\qquad
+ \Azeroone=\{n\ge1:n\equiv1\pmod4\}.
+\]
+An A11 state has exponent \(1\); an A01 state has exponent at least \(2\). Every A01 state \(n>1\) satisfies \(S(n)\le(3n+1)/4<n\).
+
+\begin{definition}[Complete A11 return]
+Starting at \(u\in\Aeleven\), follow the entire consecutive run of exponent-one steps, then every subsequent A01 step until the next A11 state. Denote that state by \(F(u)\). If the orbit first reaches \(1\), leave \(F(u)\) undefined. This induced map skips intermediate A11 states inside the initial run.
+\end{definition}
+
+The bridge is finite whenever it does not reach \(1\), since a strictly decreasing sequence of positive A01 integers cannot continue indefinitely. Write
+\begin{equation}\label{eq:zparam}
+ z=u+1=2^{\ell+1}q,\qquad q\text{ positive odd}.
+\end{equation}
+Then \(\ell=\vtwo(u+1)-1\) is exactly the initial run length. At its end the shifted state is \(2\cdot3^\ell q\), which has binary valuation \(1\), so the unshifted state is A01. This also verifies that the run has stopped at the right place.
+
+For a nonempty bridge \(w=(k_1,\ldots,k_r)\), define its integer numerator recursively, beginning with \(H=s=0\):
+\begin{equation}\label{eq:Hrec}
+ H\longleftarrow3H+(2^{k-1}-1)2^s,\qquad
+ s\longleftarrow s+k.
+\end{equation}
+The value of \(s\) in the first update is the old one. Put \(t=s-r\), \(Q=\ell+r\), \(D=\ell+s\).
+
+\begin{lemma}[Affine return identity]\label{lem:affine}
+Every defined complete return satisfies
+\begin{equation}\label{eq:affine}
+ z'=\frac{3^Q}{2^D}z+B,\qquad
+ B=\frac{H}{2^{s-1}},\qquad 0<B<2.
+\end{equation}
+The numerator \(H\) is odd. Equivalently, with \(J=2^{\ell-1}H\),
+\begin{equation}\label{eq:yrec}
+ 2^Dy'=3^Qy+J.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A step of exponent \(k\) sends \(z\) to
+\[
+ f_k(z)=\frac3{2^k}z+1-2^{1-k}.
+\]
+Exponent-one steps have zero offset. Appending a bridge exponent replaces its accumulated offset by
+\(B'=1-2^{1-k}+3B/2^k\), which gives \eqref{eq:Hrec}. If \(0\le B<2\), then
+\(B'<1+2^{2-k}\le2\), and \(B'>0\) after the first bridge step. The first numerator is odd, and every subsequent update preserves oddness because the new added term contains \(2^s\) with \(s\ge2\). Dividing \eqref{eq:affine} by \(4\) gives \eqref{eq:yrec}.
+\end{proof}
+
+A nontrivial positive integer cycle contains an A11 state: an all-A01 cycle above \(1\) would strictly decrease. Its least odd member begins an A11 run, since it cannot be A01 and an interior member of a run exceeds its predecessor. Consequently \(Z\) is one more than the least odd member of the entire cycle.
+
+\begin{lemma}[Gap identities]\label{lem:gaps}
+For a complete-return cycle,
+\begin{align}
+ \Delta&>0,\qquad \delta>0,\qquad D-Q=\sum_i t_i\ge p,\label{eq:gappos}\\
+ \delta&=\sum_i-\log\left(1-\frac{B_i}{z_{i+1}}\right)
+ <p\log2,\qquad
+ \delta<\frac{2p}{Z-2}.\label{eq:gapbounds}
+\end{align}
+Moreover, \(Q\ge2p\) and \(D<3Q\).
+\end{lemma}
+\begin{proof}
+Divide \eqref{eq:affine} by \(z_{i+1}\) and multiply around the cycle. This gives
+\(3^Q/2^D=\prod_i(1-B_i/z_{i+1})<1\), proving the identity and positivity. Since \(z_i\ge4\), each logarithmic summand is less than \(\log2\). The inequality \(-\log(1-x)<x/(1-x)\) gives the last bound. Also \(Q_i\ge2\), \(t_i\ge1\). Finally \(D=\lambda Q+\delta/\log2<\lambda Q+p<3Q\).
+\end{proof}
+
+\subsection{One denominator for all rotations}
+Put \(A_i=3^{Q_i}\) and \(b_i=2^{D_i}\). Composition of \eqref{eq:yrec} gives
+\begin{equation}\label{eq:closure}
+ \Delta y_0=W_0,\qquad
+ W_0=\sum_{i=0}^{p-1}J_i
+       \left(\prod_{j<i}b_j\right)
+       \left(\prod_{j>i}A_j\right).
+\end{equation}
+Let \(W_i\) denote the corresponding numerator after cyclic rotation. Since \(\Delta\) is odd and coprime to \(3\), all the \(A_i,b_i\) are units modulo \(\Delta\), and
+\begin{equation}\label{eq:rotation}
+ b_iW_{i+1}=A_iW_i+J_i\Delta.
+\end{equation}
+
+\begin{proposition}[Closure and minimum valuation]\label{prop:closure}
+Every abstract cyclic word with \(\ell_i\ge1\), nonempty bridges \(k_{ij}\ge2\), and \(\Delta>0\) has a unique positive rational closed orbit. All its boundary coordinates \(y_i\), and also \(u_i=4y_i-1\), have the same reduced denominator
+\begin{equation}\label{eq:denominator}
+ d=\frac{\Delta}{\gcd(\Delta,W_i)},\qquad \gcd(d,6)=1.
+\end{equation}
+The ordinary exponents of the word are exact. Its boundaries satisfy
+\begin{equation}\label{eq:minval}
+ \min_i\vthree(z_i)=\min_i\vthree(H_i),\qquad
+ \vtwo(z_i)=\ell_i+1.
+\end{equation}
+It is an integer Collatz cycle exactly when \(\Delta\mid W_0\).
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:closure} gives the unique rational fixed point. Equation~\eqref{eq:rotation} proves the gcd, and hence denominator, is independent of rotation. To check positivity of the unshifted orbit and exact exponents, expand the word into \(Q\) ordinary odd exponents \(e_0,\ldots,e_{Q-1}\). At any rotation, its ordinary starting coordinate is
+\begin{equation}\label{eq:ordinaryclosure}
+ n_0=\frac{C}{\Delta},\qquad
+ C=\sum_{j=0}^{Q-1}3^{Q-1-j}2^{e_0+\cdots+e_{j-1}}.
+\end{equation}
+Here \(C\) is positive and odd: its first summand is odd and all others are even. All rotated states are therefore positive odd-numerator/odd-denominator rationals. The identities
+\(3n_j+1=2^{e_j}n_{j+1}\) imply \(\vtwo(3n_j+1)=e_j\). Residues modulo \(4\) are defined by inversion of the odd denominator. An exponent \(1\) corresponds exactly to A11, and an exponent at least \(2\) exactly to A01. Thus the specified runs and bridges really are complete. Such an orbit cannot hit \(1\), whose future has only exponent \(2\).
+
+Let \(a=\min_i\vthree(J_i)=\min_i\vthree(H_i)\). Every term of every rotated \(W_i\) is divisible by \(3^a\), while \(3\nmid\Delta\); hence \(\vthree(y_i)\ge a\). At an edge with \(\vthree(J_i)=a\), the two terms on the right of \eqref{eq:yrec} have valuations at least \(a+Q_i\) and exactly \(a\). They cannot cancel, so the output valuation is \(a\). For the binary valuation, the first term in each rotated \(W_i\) has valuation \(\ell_i-1\); all later terms contain the additional factor \(b_i\), with \(D_i\ge\ell_i+2\). Thus \(\vtwo(y_i)=\ell_i-1\). Finally \(d=1\) is equivalent to integrality of one, hence every, ordinary state. Positivity and the exact exponents have already been proved.
+\end{proof}
+
+This proposition isolates the global question. Local binary admissibility and the minimum ternary divisibility condition do not independently disprove abstract positive-gap words. Integer closure still requires \(\Delta\mid W_0\). Rational cycle formulae have a substantial prior literature, including Halbeisen and Hungerb\"uhler \cite{HalbeisenHungerbuhler1997}; our use of them is to identify the missing integer condition, not to claim that rational closure settles it.
+
+\section{Sharp integer height and a shifted cycle estimate}\label{sec:height}
+\begin{theorem}[Sharp complete-return height]\label{thm:sharpheight}
+Every positive integer complete A11 return satisfies
+\begin{equation}\label{eq:sharpheight}
+ z'\le\frac38z^\lambda+\frac78,\qquad \lambda=\log_2 3.
+\end{equation}
+There are infinitely many equality cases: \(q=1\), \(\ell\equiv4\pmod8\), and bridge \((2,2)\). The leading constant cannot be decreased even with a fixed finite additive constant; with leading constant \(3/8\), the additive constant \(7/8\) cannot be decreased.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:zparam} and let \(w=2\cdot3^\ell q\) be the shifted state at the start of the bridge. For \(w\ge2\) and \(k\ge2\),
+\[
+ f_k(w)=1+\frac{3w-2}{2^k}\le f_2(w)=\frac34w+\frac12.
+\]
+Actual A01 integer states above \(1\) strictly decrease, so later bridge steps cannot increase this bound.
+
+If \(q\ge3\), the first step gives
+\[
+ z'\le\frac12q^{1-\lambda}z^\lambda+\frac12
+ <\frac38z^\lambda+\frac78.
+\]
+For instance \(\lambda>3/2\) implies \(q^{\lambda-1}\ge\sqrt3>4/3\), proving the strict coefficient comparison.
+
+Let \(q=1\). If \(\ell\) is odd, the first bridge exponent is
+\[
+ k_1=1+\vtwo(3^{\ell+1}-1)=3+\vtwo(\ell+1)\ge4,
+\]
+by the elementary lifting formula for the even exponent \(\ell+1\). Hence
+\(z'\le f_4(w)=z^\lambda/8+7/8\).
+If \(\ell\) is even, the first bridge exponent is \(2\), and its output is still A01: its shifted coordinate \((3^{\ell+1}+1)/2\) is \(2\pmod4\). There are at least two bridge steps, so
+\[
+ z'\le f_2(f_2(w))=\frac{3^{\ell+2}+7}{8}
+ =\frac38z^\lambda+\frac78.
+\]
+When \(\ell\equiv4\pmod8\), the second exponent is exactly \(2\), and \(3^{\ell+2}+7\equiv0\pmod{32}\). Its output is A11; the bridge therefore ends after exactly these two steps and equality holds. Letting such \(\ell\) tend to infinity proves sharpness of the leading constant, and any equality case proves sharpness of the additive constant when the leading one is fixed.
+\end{proof}
+
+For example, the ordinary odd orbit
+\[
+ 31\longmapsto47\longmapsto71\longmapsto107\longmapsto161
+ \longmapsto121\longmapsto91
+\]
+has \(\ell=4\), bridge \((2,2)\), and \(z:32\mapsto92\). The entire four-step initial run and the two-step bridge belong to one return.
+
+\begin{lemma}[Coarse exponential cycle height]\label{lem:coarse}
+Let \(C_p(\lambda)=\sum_{j=0}^{p-1}\lambda^j\). Every integer cycle satisfies
+\begin{equation}\label{eq:coarse}
+ \log Z>\frac{\log(4/3)}{C_p(\lambda)}Q.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(x_i=\log_2 z_i\). The bridge strictly decreases from the run endpoint, so
+\[
+ x_{i+1}<x_i+(\lambda-1)\ell_i\le\lambda x_i-(\lambda-1)<\lambda x_i.
+\]
+Number the boundaries starting at a minimum. Then \(\sum_i x_i\le C_p(\lambda)\log_2Z\), with equality allowed in this last bound when \(p=1\). Set \(E=\sum_{i,j}(k_{ij}-2)\ge0\). Counting exponents gives
+\begin{equation}\label{eq:ellidentity}
+ \sum_i\ell_i=2Q-D+E=(2-\lambda)Q-\delta/\log2+E.
+\end{equation}
+By \eqref{eq:gapbounds}, this exceeds \((2-\lambda)Q-p\), whereas \(\ell_i\le x_i-1\). Thus \((2-\lambda)Q<C_p(\lambda)\log_2Z\), which is \eqref{eq:coarse}.
+\end{proof}
+
+The coarse inequality controls the infinite tail. A stronger shifted estimate is decisive for the finite certificate.
+\begin{proposition}[Uniform shifted envelope]\label{prop:shifted}
+Assume every boundary satisfies \(z_i\ge N\ge2^{30}\), and \(1\le p\le P\). Define
+\begin{gather}
+ b=\frac{12}{5},\qquad
+ \lambdabar=\frac{125573666586150569315490533899}{2^{96}}>\lambda,
+ \qquad \Cbar_P=\sum_{j=0}^{P-1}\lambdabar^j,\label{eq:constants}\\
+ H_{P,N}(Q)=b+
+ \frac{(2-\lambdabar)Q-(b-1)P-2P/((N-2)l_2)}{\Cbar_P},\label{eq:HPN}
+\end{gather}
+where \(0<l_2<\log2\) is a certified rational lower bound. Then
+\begin{equation}\label{eq:shifted}
+ \log_2 Z>H_{P,N}(Q).
+\end{equation}
+The function on the right is strictly increasing in \(Q\).
+\end{proposition}
+\begin{proof}
+Taking binary logarithms in \eqref{eq:sharpheight} gives
+\[
+ x_{i+1}\le\lambda x_i+\lambda-3+\epsilon_N,
+ \quad \epsilon_N=\log_2\left(1+\frac7{3N^\lambda}\right).
+\]
+Since \(\lambda>1\), \(\log2>2/3\), we have \(0<\epsilon_N<7/(2N)<1/1000\). Rational arithmetic verifies
+\[
+ 3-\lambdabar-1/1000>(\lambdabar-1)b.
+\]
+It follows that \(x_{i+1}-b\le\lambda(x_i-b)\), and \(x_i-b>0\). Starting at the minimum and summing,
+\[
+ \sum_i x_i\le C_p(\lambda)(\log_2Z-b)+bp.
+\]
+Combine this with \eqref{eq:ellidentity} and \(\sum_i\ell_i\le\sum_i x_i-p\). The resulting left side
+\[
+ C_p(\lambda)(\log_2Z-b)+(b-1)p
+\]
+can be enlarged to \(\Cbar_P(\log_2Z-b)+(b-1)P\), because both factors whose coefficients increase are positive. Dropping \(E\), using \(\delta<2P/(N-2)\), and replacing \(\lambda,\log2\) in the conservative directions proves \eqref{eq:HPN}. The substitution does not require positivity of the final numerator in \eqref{eq:HPN}; it uses positivity before rearrangement. Finally \(2-\lambdabar>0\).
+\end{proof}
+
+\subsection{Successor compensation with one memory bit}\label{sec:memory}
+The equality cases in Theorem~\ref{thm:sharpheight} cannot occur on consecutive edges. The reviewed extension-five argument makes their successor loss quantitative \cite{ExtensionFive}. Here \(q_i\) denotes the odd part in \eqref{eq:zparam}; it is not the bridge length. Define \(h_i=q_i/3^{a_i}\), so \(z_i=2^{\ell_i+1}3^{a_i}h_i\) and \(h_i\) is a positive odd integer prime to \(3\).
+
+\begin{lemma}[Exceptional edges and their successors]\label{lem:successor}
+Set
+\[
+ F_0(z)=\frac9{32}z^\lambda+\frac{37}{32},\qquad
+ \sigma_i=1\ \Longleftrightarrow\ q_i=1,\ \ell_i\equiv4\pmod8.
+\]
+An edge with \(\sigma_i=1\) has bridge \((2,2)\) and satisfies \(z_{i+1}\le(4/3)F_0(z_i)\). Every other integer edge satisfies \(z_{i+1}\le F_0(z_i)\). After an exceptional edge, the output has \(a_{i+1}=0\) and odd part \(h_{i+1}=q_{i+1}\ge23\). Consequently \(\sigma_i\sigma_{i+1}=0\), and its successor, if defined, satisfies
+\begin{equation}\label{eq:halfsuccessor}
+ z_{i+2}\le\frac12 F_0(z_{i+1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(q\ge3\), the first-bridge bound in Theorem~\ref{thm:sharpheight} has coefficient \(q^{1-\lambda}/2<9/32\). The comparisons \(3^7>2^{11}\), \(3^{18}>2^{28}\) imply \(\lambda>11/7\) and \(3^{4/7}>16/9\), giving this without decimal approximation. For \(q=1\) and odd \(\ell\), the coefficient is at most \(1/8\). For even \(\ell\), the second bridge exponent is \(1+\vtwo(\ell+2)\). If \(\ell\equiv2\pmod4\), two steps give \(3z^\lambda/16+15/16\). If \(\ell\equiv0\pmod8\), the first two exponents are \(2,2\) but their output is still A01; a third bridge step gives \(F_0(z)\). The remaining case is precisely \(\sigma=1\), already evaluated in Theorem~\ref{thm:sharpheight}. These cases are exhaustive.
+
+For an exceptional edge, \(8z'=3^{\ell+2}+7=2^Th'\), with \(\ell=4+8j\) and positive odd \(h'\). The numerator is prime to \(3\). If \(h'=1\), reduction modulo \(3\) makes \(T\) even, and
+\[
+ (2^{T/2}-3^{(\ell+2)/2})(2^{T/2}+3^{(\ell+2)/2})=7
+\]
+forces the factors \(1,7\), hence \(\ell=0\), a contradiction. Also \(3^{\ell+2}+7\equiv1\pmod{15}\), so \(h'\pmod{15}\in\{1,2,4,8\}\). Among positive odd integers below \(23\) prime to \(3\), this leaves only \(1,17,19\). Modulo \(7\), \(h'\) must be a nonzero square, excluding \(17,19\). Thus \(h'\ge23\); equality occurs at \(32\mapsto92\). The next edge is not exceptional. Its first-bridge bound has coefficient at most \(23^{1-\lambda}/2<9/64\), since \(\lambda>3/2\) and \(\sqrt{23}>32/9\); its additive constant \(1/2<37/64\). This proves \eqref{eq:halfsuccessor}.
+\end{proof}
+
+\begin{theorem}[Memory-compensated cycle height]\label{thm:memory}
+For an integer cycle with \(z_i\ge N\ge8\), put
+\[
+ d_0=2-\lambda,\quad e_i=\sigma_{i-1},\quad
+ X_i=\log_2z_i-d_0e_i,\quad
+ \epsilon_N=\log_2\left(1+\frac{37}{9N^\lambda}\right),\quad
+ b_N=\frac{5-2\lambda-\epsilon_N}{\lambda-1}.
+\]
+Then
+\begin{equation}\label{eq:memoryrec}
+ X_{i+1}-b_N\le\lambda(X_i-b_N)-(\lambda-1)^2e_i.
+\end{equation}
+Number the boundaries from \(z_0=Z\). With
+\[
+ n_S=\sum_i e_i,\quad A_*=\sum_i a_i,\quad
+ R_*=\sum_i\log_2h_i,\quad
+ G=\sum_{j=0}^{p-2}C_{p-1-j}(\lambda)e_j,
+\]
+one has the full aggregate inequality
+\begin{align}\label{eq:memorysum}
+ C_p(\lambda)(\log_2Z-b_N)+(b_N-1)p
+ \ge{}&(2-\lambda)Q-\frac\delta{\log2}+E+\lambda A_*\notag\\
+ &+R_*-d_0n_S+(\lambda-1)^2G.
+\end{align}
+All terms after \(-\delta/\log2\) have nonnegative total. In particular the height envelope \eqref{eq:HPN} remains valid with \(b=391/125\) whenever \(N\ge1024\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:successor} combines the three possible types of edge into
+\[
+ x_{i+1}\le\lambda x_i+2\lambda-5+\epsilon_N+d_0\sigma_i-e_i.
+\]
+Subtract \(d_0e_{i+1}=d_0\sigma_i\). The remaining coefficient of \(e_i\) is \(\lambda d_0-1=-(\lambda-1)^2\), proving \eqref{eq:memoryrec}. Exceptional edges strictly grow, since their output/input ratio exceeds \((9/16)(3/2)^\ell>1\). Thus a minimum cannot immediately follow one: \(e_0=0\), \(X_0=\log_2Z\). Iterating \eqref{eq:memoryrec} and summing gives
+\[
+ \sum_iX_i\le C_p(\lambda)(\log_2Z-b_N)+b_Np-(\lambda-1)^2G.
+\]
+On the other hand the integer factorization of \(z_i\) and \eqref{eq:ellidentity} give
+\[
+ \sum_iX_i=(2-\lambda)Q-\delta/\log2+E+p+\lambda A_*+R_*-d_0n_S.
+\]
+Their comparison is \eqref{eq:memorysum}. By the successor bound, \(R_*\ge n_S\log_2 23\ge d_0n_S\), with the latter comparison strict when \(n_S>0\).
+
+For the needed signs, \(1<b_N<\log_2N\) for \(N\ge8\). The first comparison reduces to \(9/32+37/(32N^\lambda)<2/3\), true already at \(N=8\), where the left side is \(35/108\). The second is \(F_0(N)>N\): \(F_0(8)=35/4>8\), and \(F_0'(t)\ge243\lambda/256>1\) for \(t\ge8\). Therefore replacing \(p\) by \(P\) is valid on the whole positive shifted expression, as in Proposition~\ref{prop:shifted}. Every \(1<b\le b_N\) may replace \(b_N\). The exact integer comparison
+\begin{equation}\label{eq:391check}
+ 2^{1016}531441^{125}>3^{641}531478^{125}
+\end{equation}
+proves \(b_N>391/125\) at \(N=1024\), and monotonicity covers larger \(N\). Dropping nonnegative terms and using \eqref{eq:gapbounds} proves the asserted rational envelope.
+\end{proof}
+
+This is a stronger growth envelope, not a monotone descent potential. For example \(u:31\mapsto91\mapsto103\) has corrected integer heights \((3/4)^{e_i}z_i:32\mapsto69\mapsto104\). The new shift improves the failed \(P=27\) witness only to about \(13.53603698353<33\), and the failed \(P=82\) witness to about \(47.81718738913<73\). It therefore leaves the certified global cutoffs \(26,81\) unchanged. The independent integer checks cover all \(250,000\) A11 starts below \(10^6\), their \(249,484\) defined returns, and \(64\) specified equality-family checks; the infinite claims follow from the proof above.
+
+\section{Laurent's bound and complete Farey coverage}\label{sec:finite}
+\subsection{A certified infinite tail}
+We use Laurent's Corollary~2 and Table~1 \cite{Laurent2008}. In the notation of that result, take
+\[
+ \alpha_1=3,\quad\alpha_2=2,\quad b_1=Q,\quad b_2=D,
+ \quad d_0=1,\quad A_1=3,\quad A_2=e.
+\]
+The numbers \(2,3\) are multiplicatively independent. Their logarithmic heights are \(\log2,\log3\), and
+\(\log A_i\ge\max\{h(\alpha_i),|\log\alpha_i|/d_0,1/d_0\}\).
+The auxiliary quantity is \(b'=Q+D/\log3<4Q\), using \(D<3Q\) and \(\log3>1\). Laurent's table entry \((10,25.2)\) gives
+\[
+ \log|b_2\log\alpha_2-b_1\log\alpha_1|
+ \ge-25.2\log3\,\max\{\log b'+0.38,10\}^2.
+\]
+Since \(25.2\log3<28\), the precise consequence needed here is
+\begin{equation}\label{eq:laurent}
+ \log\delta>-28\max\{\log(4Q)+0.38,10\}^2.
+\end{equation}
+Neither coprimality of \(D,Q\) nor a preassigned gap threshold is an assumption.
+
+Put
+\begin{equation}\label{eq:cP}
+ c_P=\frac{287/1000}{\Cbar_P}.
+\end{equation}
+The certified comparisons \(\log(4/3)>287/1000\), \(\lambda<\lambdabar\), and Lemma~\ref{lem:coarse} imply \(Z>e^{c_PQ}\). If \(c_PQ\ge\log4\), \eqref{eq:gapbounds} yields \(\delta<4Pe^{-c_PQ}\). Consequently every surviving cycle must satisfy
+\begin{equation}\label{eq:tailnecessary}
+ c_PQ<\log(4P)+28\max\{\log(4Q)+0.38,10\}^2.
+\end{equation}
+A rational tail certificate chooses \(q_0=2^k\) and sets
+\[
+ J_0=\frac7{10}\operatorname{bitlength}(4P),\qquad
+ h=\max\left\{\frac7{10}(k+2)+\frac{19}{50},10\right\}.
+\]
+It verifies
+\begin{equation}\label{eq:tailcheck}
+ c_Pq_0>J_0+28h^2,\qquad c_Pq_0>56h,\qquad c_Pq_0>2.
+\end{equation}
+These are exact rational inequalities. The first contradicts \eqref{eq:tailnecessary} at \(q_0\), since \(\log2<7/10\). On the nonconstant logarithmic branch, the derivative of the squared term is
+\(56(\log(4Q)+0.38)/Q\), a decreasing function throughout the relevant tail. On the constant branch it is zero. The other two inequalities ensure that the linear term dominates this derivative and that the exponential estimate is valid. Thus every real \(Q\ge q_0\) is excluded, not just a sampled endpoint.
+
+\subsection{The finite part includes unreduced exponent pairs}
+\begin{lemma}[Farey lower bound]\label{lem:farey}
+Suppose
+\[
+ \frac ab<\lambda<\frac cd,\qquad bc-ad=1,\qquad
+ 1\le b,d\le R,\qquad b+d>R.
+\]
+For every integer pair \((D,Q)\) with \(1\le Q\le R\) and \(D-Q\lambda>0\),
+\begin{equation}\label{eq:farey}
+ D-Q\lambda\ge c-d\lambda.
+\end{equation}
+There is no assumption \(\gcd(D,Q)=1\).
+\end{lemma}
+\begin{proof}
+Set \(U=cQ-dD\), \(V=bD-aQ\). The determinant condition gives
+\((D,Q)=U(a,b)+V(c,d)\). If \(a/b<D/Q<c/d\), both integers \(U,V\) are at least \(1\), forcing \(Q\ge b+d>R\). Thus \(D/Q\ge c/d\), so \(U\le0\), while \(V\ge1\). As \(a-b\lambda<0<c-d\lambda\),
+\[
+ D-Q\lambda=U(a-b\lambda)+V(c-d\lambda)\ge c-d\lambda.
+\]
+\end{proof}
+
+Each saved interval \([L,R]\) carries such a neighboring pair for its right endpoint and a positive rational \(g<c\log2-d\log3\). It follows that \(\delta>g\) for all candidate exponent pairs in that interval. The checker verifies that the intervals begin at \(1\), meet without gaps or overlaps, and end at \(q_0-1\). It checks the determinant, denominator bounds, signs, and rational gap. There is no need to trust the generator's search for all continued-fraction records.
+
+Two witnesses discharge an interval. A verified-height witness is
+\begin{equation}\label{eq:heightwitness}
+ \frac{2P}{N-2}<g.
+\end{equation}
+Otherwise choose an integer \(j\ge2\) with \(2P/(2^j-2)<g\). A sharp-height witness is
+\begin{equation}\label{eq:sharpwitness}
+ H_{P,N}(L)\ge j.
+\end{equation}
+By monotonicity, it forces \(Z>2^j\) on the entire interval, again contradicting \(\delta>g\). This proves the logical completeness of the finite-certificate method.
+
+\subsection{The completed certificates}
+The final saved inputs and independently checked outputs give Table~\ref{tab:finite}. The four certificates, including the next tested values, contain \(283\) intervals in total.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrrrl@{}}\toprule
+Height \(N\)&\(P\)&Intervals&Height&Sharp&Outcome\\\midrule
+\(2^{32}\)&26&43&38&5&all excluded\\
+\(2^{32}\)&27&43&37&5&one witness fails\\
+\(2^{71}\)&81&98&93&5&all excluded\\
+\(2^{71}\)&82&99&93&5&one witness fails\\\bottomrule
+\end{tabular}
+\caption{``Height'' and ``Sharp'' count successful witnesses of \eqref{eq:heightwitness} and \eqref{eq:sharpwitness}; a failed witness is not a cycle.}\label{tab:finite}
+\end{table}
+
+At \(P=81\), the decisive record is
+\[
+ (D,Q)=(7354673373747273033,\ 4640282259296926456).
+\]
+The required exponent is \(j=73\), and the certified envelope exceeds \(73.23068619948\). At \(P=82\), it gives only about \(47.0892\) at that record. At local \(P=27\), the first failed record is
+\((D,Q)=(17087915,10781274)\): it requires \(33\) bits, while the envelope is about \(12.8081\). Displayed decimals illustrate exact rational comparisons; they are not the acceptance criteria. These failures delimit the saved method, not the truth of cycle nonexistence at those values.
+
+The local height input and external input, together with the two successful rows, prove Theorem~\ref{thm:mainfinite}. The certificate checker also rejects six deliberate corruption classes: a coverage endpoint, Farey determinant, gap lower bound, shift constant, tail cutoff, and height lower bound. Such tests support implementation robustness; the proof of coverage is the mathematical argument above.
+
+\section{Optimal joint bridge offset and resource bounds}\label{sec:joint}
+For a bridge with \(3^a\mid H\), useful offset bounds are
+\begin{equation}\label{eq:Ca}
+ B<C_a,\qquad (C_0,C_1,C_2,C_3)=
+ \left(2,\frac32,\frac98,\frac{135}{128}\right).
+\end{equation}
+We first justify their unrestricted bridge-length scope. The recursion gives \(3\nmid H+2^s\), including the empty prefix: for an odd final exponent, \(H\equiv0\pmod3\); for an even final exponent, \(H\) and \(2^s\) have the same nonzero residue modulo \(3\). If \(3\mid H\), the last exponent is odd, hence at least \(3\); applying \(B'=1+(3B-2)/2^k\) with \(B<2\) gives \(B<3/2\). If \(9\mid H\), a final exponent \(3\) would give \(H'=3(H+2^s)\), which has valuation exactly \(1\). Thus the last exponent is at least \(5\), giving \(B<9/8\).
+
+For \(27\mid H\), a final exponent at least \(7\) gives \(B<33/32<135/128\). If the last exponent is \(5\), the preceding exponent must be even. A suffix \((2,5)\) has numerator \(9(H_0+7\cdot2^{s_0})\), which has valuation exactly \(2\) by the preceding residue observation. Therefore the penultimate exponent is at least \(4\); its offset is less than \(5/4\), and appending \(5\) gives \(B<15/16+(3/32)(5/4)=135/128\). Empty prefixes satisfy the same exclusions directly.
+
+\begin{theorem}[Sharp joint bridge envelopes]\label{thm:joint}
+For every nonempty bridge with \(3^a\mid H\), every real \(z\ge4\), and \(a\in\{0,1,2,3\}\),
+\begin{equation}\label{eq:joint}
+ \frac{-\log(1-B/z)}{t}\le
+ \frac{-\log(1-b_a/z)}{t_a},
+\end{equation}
+with the constants and attaining words in Table~\ref{tab:joint}. In particular \(B/t\le b_a/t_a\). Optimality is over abstract bridge words satisfying the stated divisibility, not a claim that an attaining bridge repeats in an integer cycle.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccrr@{}}\toprule
+\(a\)&\(C_a\)&\(b_a\)&\(t_a\)&Attaining bridge&\(T_a\)&small/eligible\\\midrule
+0&2&\(1/2\)&1&\((2)\)&7&63/63\\
+1&\(3/2\)&\(3/4\)&2&\((3)\)&6&31/10\\
+2&\(9/8\)&\(63/64\)&5&\((2,5)\)&6&31/1\\
+3&\(135/128\)&\(1053/1024\)&8&\((2,4,5)\)&9&255/2\\\bottomrule
+\end{tabular}
+\caption{The tail begins at resource \(T_a\); all smaller resources are exhaustively checked by compositions.}\label{tab:joint}
+\end{table}
+\begin{proof}
+Set \(x=1/z\in[0,1/4]\). The two functions in \eqref{eq:joint} vanish at \(x=0\), and their derivatives are
+\[
+ \frac{B}{t(1-Bx)},\qquad\frac{b_a}{t_a(1-b_ax)}.
+\]
+All denominators are positive. The cross-multiplied difference is affine in \(x\); its nonnegativity follows from its values at \(0\) and \(1/4\). Therefore the derivative comparison, integrated from zero, proves the assertion.
+
+For the infinite part, let
+\begin{equation}\label{eq:jointtail}
+ T_a=\left\lceil\frac{t_aC_a(4-b_a)}{b_a(4-C_a)}\right\rceil.
+\end{equation}
+For \(t\ge T_a\), replace \(B/t\) in the derivative by the larger expression using \(C_a/T_a\). Direct rational comparisons at the two endpoints show
+\[
+ \frac{B}{t(1-Bx)}<\frac{C_a}{T_a(1-C_ax)}
+ \le\frac{b_a}{t_a(1-b_ax)}.
+\]
+For \(1\le t<T_a\), all bridges are precisely the positive compositions
+\((k_1-1,\ldots,k_r-1)\) of \(t\). There are \(2^{t-1}\), hence \(2^{T_a-1}-1\) in total. Compute \(H,s\) by \eqref{eq:Hrec}, retain \(3^a\mid H\), and check the same two rational inequalities. The exact counts are in Table~\ref{tab:joint}. For \(a=2\), the sole eligible small word is \((2,5)\). For \(a=3\), they are \((2,4,5)\) and \((3,7)\), with respective \((H,s)=(1053,11),(513,10)\). The complete enumeration rule is given in Appendix~\ref{app:enumeration}. This finite part and the analytic tail cover arbitrary word length. Substitution of each displayed attaining bridge proves equality and optimality.
+\end{proof}
+
+\begin{corollary}[Valuation-layer cycle height]\label{cor:jointheight}
+If \(a_*\ge a\in\{0,1,2,3\}\), then
+\begin{equation}\label{eq:jointheight}
+ Z\le\frac{b_a}{1-e^{-t_a\rho}}
+ <b_a+\frac{b_a}{t_a\rho}.
+\end{equation}
+If additionally \(Z\ge N\ge4\), then
+\begin{equation}\label{eq:rhofilter}
+ \rho\le\frac{-\log(1-b_a/N)}{t_a}
+ <\frac{b_a}{t_a(N-b_a)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:closure} makes every \(H_i\) divisible by \(3^a\). Sum \eqref{eq:joint} using \eqref{eq:gapbounds} and \(z_{i+1}\ge Z\), obtaining
+\[
+ \delta\le\frac{D-Q}{t_a}[-\log(1-b_a/Z)].
+\]
+Solve for \(Z\). The strict rational upper bound follows from \(e^x>1+x\), and the last display from \(-\log(1-x)<x/(1-x)\).
+\end{proof}
+
+\subsection{Explicit normalized-gap exclusions and their relaxations}
+For \(a\in\{0,1,2\}\) and a verified lower height \(Z\ge N\ge4\), put
+\[
+ R_a(N)=\frac{-\log(1-b_a/N)}{t_a},\qquad
+ U_a(N)=\frac{b_a(2N-b_a)}{2t_aN(N-b_a)},\qquad
+ V_a(N)=\frac{b_a}{t_a(N-b_a)}.
+\]
+Every cycle in the layer \(a_*\ge a\) necessarily satisfies
+\begin{equation}\label{eq:rhoexplicit}
+ \rho\le R_a(N)<U_a(N)<V_a(N).
+\end{equation}
+In particular, either \(\rho\ge U_a(N)\) or the simpler \(\rho\ge V_a(N)\) excludes all return counts, including equality at these rational thresholds. The strict comparisons follow, for \(0<x<1\), from
+\begin{equation}\label{eq:logrelax}
+ x+\frac{x^2}{2}<-\log(1-x)
+ <x+\frac{x^2}{2(1-x)}<\frac{x}{1-x}.
+\end{equation}
+Indeed, expand \(-\log(1-x)=\sum_{k\ge1}x^k/k\); for the upper bound replace every coefficient \(1/k\), \(k\ge2\), by \(1/2\), with strictness supplied by \(k=3\). Substituting \(x=b_a/N\) gives the following completely rational functions:
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}ccc@{}}\toprule
+Layer & Sharper sufficient threshold \(U_a(N)\) & Simpler threshold \(V_a(N)\)\\\midrule
+\(a_*\ge0\)&\(\dfrac{4N-1}{4N(2N-1)}\)&\(\dfrac{1}{2N-1}\)\\
+\(a_*\ge1\)&\(\dfrac{3(8N-3)}{16N(4N-3)}\)&\(\dfrac{3}{8N-6}\)\\
+\(a_*\ge2\)&\(\dfrac{63(128N-63)}{640N(64N-63)}\)&\(\dfrac{63}{320N-315}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the rows apply in particular to \(a_*=0,1,2\), respectively. At \(N=2^{32}\), the simpler thresholds are
+\[
+ \frac1{8589934591},\quad \frac3{34359738362},\quad
+ \frac{63}{1374389534405};
+\]
+using the external \(2^{71}\) verification instead gives
+\[
+ \frac1{4722366482869645213695},\quad
+ \frac3{18889465931478580854778},\quad
+ \frac{63}{755578637259143234191045}.
+\]
+The sharper thresholds multiply these by \(1-b_a/(2N)\). They are sufficient exclusion thresholds, not necessary and sufficient conditions for cycle existence. The elementary logarithmic filter alone gives exclusion for \(\rho>R_a(N)\), since \eqref{eq:rhofilter} has a non-strict first comparison.
+
+For clarity about arbitrarily small gaps, define the upper envelope
+\(H_a(\rho)=b_a/(1-e^{-t_a\rho})\). Then
+\[
+ Z\le H_a(\rho)<b_a+\frac{b_a}{t_a\rho},\qquad
+ \lim_{\rho\downarrow0}\rho H_a(\rho)
+ =\lim_{N\to\infty}NR_a(N)=\frac{b_a}{t_a}
+ \in\left\{\frac12,\frac38,\frac{63}{320}\right\}.
+\]
+These limits concern bounds; they do not assert the existence of cycles attaining that scale. For fixed verified height, this argument leaves a positive interval near \(\rho=0\) unresolved.
+
+\subsection{Finite domains and the inherited A3 exclusion}
+At a least boundary of a nontrivial cycle with \(p>1\), the next complete return is strictly larger; equality would give a fixed point. Theorem~\ref{thm:mainfinite} already excludes the fixed-point case. Integer growth requires \(3^{\ell+r}>2^{\ell+s}\), as proved in Section~\ref{sec:jumps}. For bridges divisible by \(3^a\), the necessary run lengths for \(a=0,1,2,3\) are
+\begin{equation}\label{eq:gvalues}
+ \ell\ge g(a),\qquad (g(0),g(1),g(2),g(3))=(1,3,7,11).
+\end{equation}
+A short exact verification is available without the large A3 computation. If \(\ell\le g-1\), \(r\le t\) gives
+\[
+ \frac{3^{\ell+r}}{2^{\ell+s}}
+ \le(3/2)^{g-1}(3/4)^t.
+\]
+For \((a,g)=(1,3),(2,7),(3,11)\), this is at most one for \(t\ge3,9,15\), respectively. Enumerating the smaller positive compositions checks \(3,255,16383\) words, of which \(1,12,128\) have the required divisibility; none grows at \(\ell=g-1\). All comparisons are integer power comparisons. This proves \eqref{eq:gvalues} with an explicit infinite tail.
+
+At \(\rho\ge\kappa\), put
+\[
+ U_a=\left\lceil b_a+\frac{b_a}{t_a\kappa}\right\rceil-1.
+\]
+The minimum has the form \(Z=2^{\ell+1}3^ah\), \(\ell\ge g(a)\), with positive odd \(h\), allowing \(3\mid h\). Unique binary factorization makes the complete candidate count
+\begin{equation}\label{eq:candidatecount}
+ \left\lfloor\frac{U_a}{2^{g(a)+1}3^a}\right\rfloor.
+\end{equation}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}crr@{}}\toprule
+Layer&Integer height cap \(U_a\)&Number of candidate minima\\\midrule
+\(a_*\ge0\)&44,793,290,258,908,685,968,820&11,198,322,564,727,171,492,205\\
+\(a_*\ge1\)&33,594,967,694,181,514,476,615&699,895,160,295,448,218,262\\
+\(a_*\ge2\)&17,637,358,039,445,295,100,223&7,655,103,315,731,464,887\\
+\(a_*\ge3\)&11,515,462,559,236,046,466,106&104,125,638,013,925,478\\\bottomrule
+\end{tabular}
+\caption{Joint-bound candidate domains at \(\rho\ge\kappa\). The first three domains have not been exhaustively enumerated. The layers are nested, so the counts must not be added.}\label{tab:domains}
+\end{table}
+
+The archived A3 computation covers the entire older domain
+\begin{equation}\label{eq:oldA3}
+ a_*\ge3,\qquad Z<C_3+\frac{C_3}{8\kappa}.
+\end{equation}
+Its mathematical certificate concerns candidate minima and their later descent or valuation loss; the enumeration itself does not assume a value of the actual cycle gap. Its evidence is described in Section~\ref{sec:evidence}.
+
+\begin{corollary}[Extension of the completed A3 region]\label{cor:A3}
+Using the completed A3 finite-domain certificate, no nontrivial positive integer cycle satisfies \eqref{eq:maina3}.
+\end{corollary}
+\begin{proof}
+Since \(b_3/C_3=39/40\), \eqref{eq:jointheight} and \(\rho\ge39\kappa/40\) give
+\[
+ Z<b_3+\frac{b_3}{8(39\kappa/40)}
+ =C_3+\frac{C_3}{8\kappa}-\frac{27}{1024}.
+\]
+This lies strictly inside \eqref{eq:oldA3}. The threshold is exactly
+\(17511/1608974986100000000000000000\).
+\end{proof}
+
+\section{Valuation jumps and the role of integrality}\label{sec:jumps}
+Write an integer boundary uniquely as
+\[
+ z=2^{\ell+1}3^ah,\qquad h>0\text{ odd},\quad 3\nmid h.
+\]
+For its return, put \(a'=\vthree(z')\) and \(v=\vthree(H)\). Clearing binary denominators in \eqref{eq:affine} gives
+\begin{equation}\label{eq:jumpnumerator}
+ z'=\frac{3^{a+Q}h+H}{2^{s-1}}.
+\end{equation}
+The valuation comparison itself remains valid for suitable rational states, but the descent consequences below require positive integers.
+
+\begin{proposition}[Saturation and growth]\label{prop:jumps}
+For an integer complete return,
+\begin{equation}\label{eq:saturation}
+ a'\ge a+Q\ \Longleftrightarrow\ v\ge a+Q.
+\end{equation}
+If these equivalent conditions fail, then \(a'=v<a+Q\). A saturated edge satisfies
+\begin{equation}\label{eq:saturateddescent}
+ z'\le2h-2<z.
+\end{equation}
+On a cycle whose minimum is \(Z\), its input must satisfy
+\begin{equation}\label{eq:saturatedheight}
+ z\ge2^\ell3^a(Z+2).
+\end{equation}
+Conversely, any strictly growing integer return satisfies
+\begin{equation}\label{eq:growthval}
+ 3^Q>2^D,\qquad a'=\vthree(H)<Q.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first summand of the numerator in \eqref{eq:jumpnumerator} has valuation exactly \(a+Q\). If \(v<a+Q\), the sum has valuation \(v\). If \(v\ge a+Q\), the sum is divisible by \(3^{a+Q}\). Equality of the two summand valuations may cause additional cancellation, so no equality assertion is made in that case.
+
+In the saturated case, \(3^{a+Q}\le H<2^s\), the last inequality following from \(B<2\). Thus \(z'<2h+2\). Both \(z'\) and \(2h+2\) are divisible by \(4\), so \(z'\le2h-2\), proving descent. On a cycle, \(z'\ge Z\), hence \(h\ge(Z+2)/2\); multiply by \(2^{\ell+1}3^a\).
+
+If \(z'>z\) but \(3^Q\le2^D\), \eqref{eq:affine} gives \(0<z'-z<2\). This is impossible because \(z'-z\in4\mathbb Z\). Therefore \(3^Q>2^D\), and
+\(H<2^s\le2^D<3^Q\), so \(\vthree(H)<Q\le a+Q\). The nonsaturated case gives \eqref{eq:growthval}.
+\end{proof}
+
+The implication from growth to multiplier growth cannot be transferred to positive rational states. For example,
+\[
+ \frac1{1483}\longmapsto\frac{743}{1483}\longmapsto\frac{29}{1483}
+\]
+is a complete rational return with exponents \((1,7)\). Its multiplier is \(9/256<1\), yet the output exceeds the input. The shifted valuations are \(a=0\), \(a'=3\), whereas \(Q=2\) and \(\vthree(H)=2\). The strict integer step size, absent here, is the reason Proposition~\ref{prop:jumps} has its stated domain.
+
+\section{Three fixed-bridge families with exceptional ascents}\label{sec:defect}
+We now exclude three structured families without a return-count bound, a positive gap cutoff, or a verified Collatz height. The reviewed extension-five certificate uses the original Laurent input and a finite exact endpoint calculation \cite{ExtensionFive}.
+
+\begin{lemma}[Elimination of a repeated block]\label{lem:defect}
+Let \(X(y)=(Ay+J)/b\), \(Y(y)=(Cy+K)/e\) be complete-return affine blocks, and consider \(X^rY\), \(r\ge1\). Put
+\[
+ h=b-A,\quad S_r=\frac{b^r-A^r}{b-A},\quad
+ \Delta=eb^r-CA^r,\quad W=CJS_r+Kb^r,\quad
+ R=J(C-e)+hK.
+\]
+If \(\Delta>0\), then
+\begin{equation}\label{eq:defectidentity}
+ hW=J\Delta+b^rR.
+\end{equation}
+Integer closure implies \(\Delta\mid R\). More precisely, the reduced denominator \(d=\Delta/\gcd(\Delta,W)\) satisfies
+\begin{equation}\label{eq:defectden}
+ \frac d{\gcd(d,h)}=\frac\Delta{\gcd(\Delta,R)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The \(r\) base blocks give \(b^ry_r=A^ry_0+JS_r\), and the last block gives \(\Delta y_0=W\). Multiplication by \(h\) gives \eqref{eq:defectidentity} directly. Because \(b\) is a power of \(2\), \(\gcd(b,\Delta)=1\), so \(\Delta\mid W\) implies \(\Delta\mid R\). Also \(\gcd(\Delta,hW)=\gcd(\Delta,R)\). On writing \(\Delta=gd\), \(W=gw\), \(\gcd(d,w)=1\), this becomes \(g\gcd(d,h)=\gcd(\Delta,R)\), proving \eqref{eq:defectden}.
+\end{proof}
+
+For genuine blocks \(b\ne A\). If \(R=0\), the condition \(\Delta\mid R\) is vacuous: the common positive fixed point, if present, is \(J/h\), whose integer status requires \(h\mid J\). Thus a size contradiction from \(\Delta>|R|\) is valid only when \(R\ne0\). If \(\Delta\le0\), the positive numerator \(W\) rules out positive closure.
+
+\begin{theorem}[Three complete unbounded-family exclusions]\label{thm:defect}
+Choose any row of Table~\ref{tab:defect}. Let \(X=(\ell;w)\), and let \(Y_t=(\ell+t;w)\). For all integers \(p\ge2\), \(t\ge1\) with
+\begin{equation}\label{eq:defectgap}
+ \Delta=2^tb^p-3^tA^p>0,
+\end{equation}
+the cyclic word \(X^{p-1}Y_t\), including every global rotation, is not a positive integer complete-return cycle. Its positive rational realization is exact and primitive, and all its boundary valuations are the displayed \(a\). Each family contains an unbounded sequence with \(\delta\to0^+\), \(\rho\to0^+\), and minimum rational height tending to infinity.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccrrrrrr@{}}\toprule
+\(a\)&\(\ell\)&\(w\)&\(H\)&\(q\)&\(d_0\)&\(A\)&\(b\)&\(J\)\\\midrule
+0&1&\((2,2)\)&7&3&5&27&32&7\\
+1&2&\((3)\)&3&3&5&27&32&6\\
+2&6&\((2,5)\)&63&8&13&6561&8192&2016\\\bottomrule
+\end{tabular}
+\caption{Here \(q=\ell+r\), \(d_0=\ell+s\) concern one base block; the whole word has \(Q=qp+t\), \(D=d_0p+t\).}\label{tab:defect}
+\end{table}
+\begin{proof}
+For the exceptional block, \(C=3^tA\), \(e=2^tb\), \(K=2^tJ\). Lemma~\ref{lem:defect} gives
+\[
+ R=JA(3^t-2^t)>0.
+\]
+If the word closed integrally, \(\Delta\le R\), hence
+\[
+ e^\delta-1\le JA^{1-p}(1-(2/3)^t)<JA^{1-p},
+ \qquad \delta<JA^{1-p}.
+\]
+Each row has \(A<b<3A/2\). Therefore positivity of \(\delta=p\log(b/A)-t\log(3/2)\) forces \(1\le t<p\), \(Q<9p\). The table also gives \(d_0<3q\), whence \(D=d_0p+t<3(qp+t)=3Q\) directly for \(t\ge1\). Thus \eqref{eq:laurent} applies independently of any convergence verification or integer-cycle gap lemma. Using \(J\le2016<2^{11}\), \(A\ge27\), \(\log2<7/10\), \(\log3>1\), a necessary condition is
+\begin{equation}\label{eq:defecttail}
+ 3p-\frac{107}{10}<28\max\{\log(36p)+19/50,10\}^2.
+\end{equation}
+At \(p_0=2048\), \(36p_0<2^{17}\), so the maximum is less than \(h_0=307/25\). Exact arithmetic gives
+\[
+ 3p_0-107/10-28h_0^2=2388681/1250>0,
+ \qquad56h_0/p_0=2149/6400<3.
+\]
+The derivative \(56(\log(36p)+19/50)/p\) decreases on this range; the constant branch has derivative zero. Thus \eqref{eq:defecttail} fails for all real \(p\ge2048\).
+
+For \(2\le p\le2047\), let \(t_{\max}\) be the largest nonnegative integer for which \eqref{eq:defectgap} holds. It is certified solely by
+\[
+ b^p2^{t_{\max}}>A^p3^{t_{\max}},\qquad
+ b^p2^{t_{\max}+1}<A^p3^{t_{\max}+1}.
+\]
+With \(x=(3/2)^t\),
+\[
+ \frac\Delta R=\frac{b^p-A^px}{JA(x-1)},\qquad
+ \frac{d}{dx}\frac\Delta R=\frac{A^p-b^p}{JA(x-1)^2}<0.
+\]
+It suffices to test \(\Delta>R\) at this maximal endpoint. The exact finite calculation checks \(2045,2045,2046\) nonempty endpoints for the three rows, covering respectively \(877300,877300,1146724\) pairs by monotonicity. Every endpoint satisfies the size test except the third row at \((p,t)=(2,1)\), where
+\[
+ \Delta=5077565,\quad R=13226976,\quad R\bmod\Delta=3071846\ne0.
+\]
+Its maximal \(t\) is \(1\), so no smaller positive parameter is omitted. This exception also fails the necessary divisibility. A reproducible finite algorithm is simply to loop over these three rows and \(p=2,\ldots,2047\), find \(t_{\max}\) by the two integer inequalities, and check the displayed test. The independent checker reconstructs \(J\) from ordinary steps and finds endpoints by binary search, rather than importing the generator's recurrence. This completes the exclusion of all parameters.
+
+Exact positive rational realizations follow from Proposition~\ref{prop:closure}. Every bridge has \(\vthree(H)=a\), so all input valuations are at least \(a\), and every output has valuation exactly \(a\) by \eqref{eq:yrec}. The unique exceptional run length prevents the ordinary exponent word, and therefore its complete-return decomposition, from being a proper repetition.
+
+Finally \(\eta=\log(b/A)/\log(3/2)\in(0,1)\) is irrational by unique factorization. Choose increasing \(p_j\) with \(\{p_j\eta\}\to0^+\), and put \(t_j=\lfloor p_j\eta\rfloor\ge1\). Then \(\delta_j=\log(3/2)\{p_j\eta\}\to0^+\), while \(D-Q=(d_0-q)p_j\to\infty\). Put \(\alpha=A/b<1\), \(\beta=J/b\). The boundary just before the exceptional block is the minimum, with
+\[
+ y_{\min}=\frac{\beta(1-\alpha^p)}{(1-\alpha)(1-e^{-\delta})}.
+\]
+It exceeds the fixed point \(\beta/(1-\alpha)\), so base blocks descend and the exceptional block grows. The formula tends to infinity on the chosen sequence.
+\end{proof}
+
+The theorem covers one fixed bridge, one specified base ascent, and exactly one longer ascent. Mixed bridges, multiple exceptional blocks, and other base lengths remain outside its scope. In the small-gap rational sequence, the exceptional ascent itself grows, so large real height is not a claim that every integer lattice-height condition has been satisfied. These restrictions distinguish the theorem from a global low-valuation cycle exclusion.
+
+\subsection{Several exceptional ascents confined to a cyclic span}\label{sec:multidefect}
+The same three templates admit a stronger exclusion with more than one exceptional block. Here \(n_i\ge0\) denotes the added ascent length, distinct from the bridge resource \(t_i\) used elsewhere. Thus block \(i\) has parameters
+\[
+ (A_i,b_i,J_i)=(A3^{n_i},b2^{n_i},J2^{n_i}),\quad
+ T=\sum_i n_i,\quad \Delta=b^p2^T-A^p3^T.
+\]
+A cyclic span of length \(s\) means \(s\) consecutive block positions containing every positive \(n_i\); positions inside the span may have zero defect. The remaining \(p-s\) positions form a consecutive base run.
+
+\begin{theorem}[Concentrated multiple-ascent exclusion]\label{thm:multidefect}
+For each row of Table~\ref{tab:defect}, no positive integer complete-return cycle with \(p\ge2\) is realized by such a word if all positive defects fit a cyclic span
+\(s\le\lfloor3p/4\rfloor\). Equivalently, the word contains at least \(\lceil p/4\rceil\) consecutive base blocks. All-zero defect words are excluded separately. There is no upper bound on the number or magnitude of defects within the span, and no positive cutoff on \(\delta\) or \(\rho\).
+\end{theorem}
+\begin{proof}
+Only \(T>0\) and \(\Delta>0\) require consideration. Put \(h=b-A\), \(v_i=hy_i-J\). Direct substitution gives
+\[
+ b2^{n_i}v_{i+1}=A3^{n_i}v_i+JA(3^{n_i}-2^{n_i}).
+\]
+Rotate the word so the \(p-s\) base blocks precede the span, index the span by \(i=0,\ldots,s-1\), and put \(P_i=\sum_{k<i}n_k\). Composition yields
+\begin{align}
+ \Delta v_0&=b^{p-s}JA F,\label{eq:spanclosure}\\
+ F&=\sum_{i=0}^{s-1}(3^{n_i}-2^{n_i})b^i A^{s-1-i}
+      2^{P_i}3^{T-P_i-n_i}>0.\label{eq:spanF}
+\end{align}
+Since \(\gcd(\Delta,6)=1\), cancel every factor of two and three in \(JA b^{p-s}\). With
+\(j=J/(2^{v_2(J)}3^{v_3(J)})\), the three values of \(j\) are \(7,1,7\), and integer closure requires \(\Delta\mid jF\). More exactly, \(hW=J\Delta+b^{p-s}JA F\) gives
+\[
+ \frac d{\gcd(d,h)}=\frac\Delta{\gcd(\Delta,jF)},
+ \qquad d=\frac\Delta{\gcd(\Delta,W)}.
+\]
+The crucial relaxation retains the total defect rather than bounding its individual terms. For \(x=2/3\), telescoping gives
+\[
+ \frac{F}{3^T}
+ =\sum_{i=0}^{s-1}b^iA^{s-1-i}x^{P_i}(1-x^{n_i})
+ \le b^{s-1}\sum_{i=0}^{s-1}x^{P_i}(1-x^{n_i})
+ =b^{s-1}(1-x^T).
+\]
+Therefore \(0<jF\le j b^{s-1}(3^T-2^T)\), so integer closure implies
+\begin{equation}\label{eq:spandelta}
+ \delta<e^\delta-1=\frac\Delta{A^p3^T}
+ \le jA^{-p}b^{s-1}(1-(2/3)^T)<jA^{-p}b^{s-1}.
+\end{equation}
+This is a necessary upper bound, with no assumption that the indicated positive real boundary is integral.
+
+We first exclude the entire infinite tail \(p\ge8192\). As before, \(T<p\), \(Q=qp+T<9p\), and \(D=d_0p+T<3Q\), so Laurent's bound applies. The elementary strict estimates \(\log3>13/12\) and \(\log2<7/10\) follow from
+\(\log u=2\sum_{k\ge0}((u-1)/(u+1))^{2k+1}/(2k+1)\); the first two terms give the lower bound for three, while a geometric remainder bounds the series for two. For the three rows,
+\[
+ \log A-\tfrac34\log b>
+ \frac58,\ \frac58,\ \frac{221}{120},
+ \qquad j/b<1.
+\]
+Using \(s\le3p/4\) in \eqref{eq:spandelta} gives \(\log\delta<-5p/8\). Together with Laurent this requires
+\begin{equation}\label{eq:spantail}
+ \frac{5p}{8}<28\max\{\log(36p)+19/50,10\}^2.
+\end{equation}
+At \(p_0=8192=2^{13}\), use \(\log36<4\) to bound the maximum by \(h_0=337/25\). The exact endpoint and derivative comparisons are
+\[
+ \frac{5p_0}{8}-28h_0^2=\frac{20068}{625}>0,
+ \qquad \frac{56h_0}{p_0}=\frac{2359}{25600}<\frac58.
+\]
+The logarithmic branch's derivative decreases thereafter, and the constant branch has zero derivative. Hence \eqref{eq:spantail} fails for all real \(p\ge p_0\). The bound \(\log36<4\) itself follows from \(e^2>1+2+2+4/3>6\).
+
+For \(2\le p\le8191\), set \(s_0=\lfloor3p/4\rfloor\) and let \(T_{\max}\) be the greatest nonnegative integer with \(b^p2^T>A^p3^T\). Certify it by the exact inequalities at \(T_{\max}\) and \(T_{\max}+1\). If it is zero there is no positive defect to check. Otherwise, for \(x=(3/2)^T>1\),
+\[
+ \frac\Delta{j b^{s_0-1}(3^T-2^T)}
+ =\frac{b^p-A^px}{j b^{s_0-1}(x-1)}=:G_p(x),\qquad
+ G_p'(x)=\frac{A^p-b^p}{j b^{s_0-1}(x-1)^2}<0.
+\]
+Thus checking this ratio exceeds one at \(T_{\max}\) covers every smaller positive \(T\) and every \(s\le s_0\). The exact, independently reproduced endpoint counts are
+\[
+ 8189+8189+8190=24568;
+\]
+by monotonicity they cover \(14054252+14054252+18366606=46475110\) pairs \((p,T)\). There are no exceptions. The minimum ratios in the three rows are respectively
+\[
+ \frac{6487}{224},\qquad\frac{6487}{32},\qquad
+ \frac{267443361963083}{469762048},
+\]
+at \((p,T,s_0)=(3,1,2),(3,1,2),(4,2,3)\). A finite reproduction needs only the three integer rows, the indicated loop, and the two endpoint inequalities; it never enumerates every placement. Separate implementations agree on every \((p,T_{\max},s_0,\Delta,\text{upper bound})\) record. The programs and reports are in \file{research/extension6/} of the accompanying repository. These exact calculations and the analytic tail complete the proof. If \(T=0\), every boundary equals \(J/(b-A)\); none of the three ratios is an integer, so this case is also excluded.
+\end{proof}
+
+\begin{corollary}[At most two exceptional ascents]\label{cor:twodefect}
+For the same three templates, every word with at most two positive defects is excluded, for all return counts and all positive gaps.
+\end{corollary}
+\begin{proof}
+If \(p=1\), positivity of the gap forces \(T<p\), hence \(T=0\). For \(p\ge2\), zero or one defect has already been treated. Two positive defects require \(T\ge2\), hence \(p\ge3\). Their two intervening zero runs have total length \(p-2\), so the larger has length at least \(\lceil(p-2)/2\rceil\ge\lceil p/4\rceil\) for every integer \(p\ge3\). Apply Theorem~\ref{thm:multidefect}.
+\end{proof}
+
+The cyclic-span hypothesis is a restriction on placement, not just on defect count. This theorem leaves dispersed words without the required base run, other base lengths, and mixed bridges unresolved. In particular it does not exclude all cycles with \(a_*=0,1,2\).
+
+\subsection{All linear congruences reduce to the same closure obstruction}
+There is a useful general description of adaptive modular tests. For the cyclic matrix
+\[
+ (My)_i=b_iy_{i+1}-A_iy_i,
+\]
+the Smith normal form is \(\operatorname{diag}(1,\ldots,1,|\Delta|)\). For \(p\ge2\), each minor size \(k<p\) has both a pure power-of-\(2\) minor (columns shifted by one) and a pure power-of-\(3\) minor (unshifted columns), hence determinantal gcd \(1\); the determinant has absolute value \(|\Delta|\). The case \(p=1\) is immediate. More explicitly, the map from the right side to \(W\pmod\Delta\) is onto, annihilates \(M\mathbb Z^p\), and both kernels have index \(|\Delta|\). Thus for every modulus \(m\), including those divisible by \(2\) or \(3\),
+\begin{equation}\label{eq:allmoduli}
+ \exists y\in(\mathbb Z/m\mathbb Z)^p:\ My\equiv J\pmod m
+ \quad\Longleftrightarrow\quad\gcd(m,\Delta)\mid W.
+\end{equation}
+If solvable, there are exactly \(\gcd(m,\Delta)\) solution vectors modulo \(m\). Rotation or matrix enlargement alone does not supply a second independent linear closure condition; word structure, as in Lemma~\ref{lem:defect}, can still simplify the existing one substantially.
+
+Prime powers matter. The primitive block \(\ell=2\), \(w=(2,4,3)\) has
+\[
+ H=285,\quad W=J=570,\quad \Delta=1805=5\cdot19^2,
+ \quad d=19.
+\]
+Every prime modulus admits a solution, since \(\operatorname{rad}(\Delta)=95\mid570\), but modulus \(19^2=361\) does not. Its rational starting state is \(5/19\). More generally the least detecting modulus, when \(d>1\), is
+\[
+ \min_{\substack{q\text{ prime}\\v_q(\Delta)>v_q(W)}}q^{v_q(W)+1}.
+\]
+Repeating a word multiplies both \(\Delta\) and \(W\) by \((b^r-A^r)/(b-A)\), leaving its reduced denominator unchanged. New prime factors introduced only by this repetition are automatically absorbed by the numerator. Neither observation invalidates adaptive high-precision tests on primitive words; both delimit weaker substitutes for such tests.
+
+\section{Limits of finite prefixes and fixed closure moduli}\label{sec:rational}
+\subsection{Arbitrarily long growing integer prefixes}
+\begin{proposition}[Finite-prefix obstruction]\label{prop:prefix}
+For every \(a\ge0\) and finite \(n\ge1\), infinitely many positive integer starts have \(n\) defined, strictly growing complete returns, with all \(n+1\) boundary valuations exactly \(a\).
+\end{proposition}
+\begin{proof}
+Choose
+\[
+ k=\begin{cases}2,&a=0,\\2\cdot3^{a-1}+1,&a\ge1,\end{cases}
+ \quad\ell=2k,\quad A=3^{\ell+1},\quad b_0=2^{\ell+k},
+ \quad J=2^{\ell-1}(2^{k-1}-1).
+\]
+The elementary lifting identity gives \(\vthree(2^{k-1}-1)=a\), and \(A/b_0=3(9/8)^k>1\). The negative rational fixed point
+\(y_*=-J/(A-b_0)\) has \(\vtwo(y_*)=\ell-1\), \(\vthree(y_*)=a\). It is used solely to specify congruences. Let \(M=n(\ell+k)+\ell\). By the Chinese remainder theorem choose arbitrarily large positive integer \(y_0\) with
+\[
+ y_0\equiv J(b_0-A)^{-1}\pmod{2^M},\qquad
+ y_0\equiv3^a\pmod{3^{a+1}}.
+\]
+The affine iterates are \(y_i=y_*+(A/b_0)^i(y_0-y_*)\). For \(0\le i\le n\),
+\(\vtwo(y_i-y_*)\ge M-i(\ell+k)\ge\ell>\vtwo(y_*)\).
+They have only powers of \(2\) as possible denominators and nonnegative binary valuation, hence are integers with \(\vtwo(y_i)=\ell-1\). The states \(u_i=4y_i-1\) have exact run length \(\ell\); the one-step bridge exponent is exactly \(k\), because its output is odd and already A11. Induction in \(b_0y_{i+1}=Ay_i+J\) gives \(\vthree(y_i)=a\), while \(A>b_0\), \(J>0\) give strict growth.
+\end{proof}
+
+The starting congruence depends on \(n\). This proposition constructs neither an infinite growing integer orbit nor a positive integer cycle. It rules out a uniform, height-independent bound on the number of returns needed for descent or valuation loss. For example the \(a=0\) construction can also impose \(u_i\equiv1\pmod3\), and yields
+\[
+ 44707999\longmapsto169750687\longmapsto644522143\longmapsto2447170015.
+\]
+Every block has exponents \((1,1,1,1,2)\).
+
+\subsection{An infinite rational construction avoiding fixed moduli}
+The next result uses labels for bridge output valuations. A requested pattern of boundary valuations is obtained by the corresponding cyclic shift of the bridge labels.
+\begin{theorem}[Fixed-modulus obstruction]\label{thm:rational}
+Let \(N>1\), \(\gcd(N,6)=1\), and let \(\mathcal P\) be any nonempty finite pattern over \(\{0,1,2\}\). There exist positive rational exact complete-return cyclic words realizing repetitions of this valuation pattern such that
+\begin{equation}\label{eq:rationalgoals}
+ \Delta\equiv-1\pmod N,\qquad p\longrightarrow\infty,
+ \qquad Z>p\longrightarrow\infty,
+ \qquad\delta\longrightarrow0^+,\qquad\rho\longrightarrow0^+.
+\end{equation}
+Every ordinary binary exponent and every boundary ternary valuation is exact. After discarding finitely many members, all boundaries also obey the numerical inequalities \(z_i\ge2^{\ell_i+1}3^{a_i}\) that hold for integer boundaries. No assertion that all members are noninteger is part of the theorem.
+\end{theorem}
+\begin{proof}
+Use the three bridges
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}\toprule
+Label&Bridge&\(r\)&\(s\)&\(H\)&\(B\)\\\midrule
+0&\((2,2)\)&2&4&7&\(7/8\)\\
+1&\((3)\)&1&3&3&\(3/4\)\\
+2&\((2,5)\)&2&7&63&\(63/64\)\\\bottomrule
+\end{tabular}
+\end{center}
+Put \(c=\log(3/2)\), \(\beta=\log2/c\). Unique factorization shows that \(\beta\) is irrational, and \(5/3<\beta<7/4\). Define the critical ascent for label \(a\) by
+\[
+ \theta_a=(s_a-r_a)\beta-r_a.
+\]
+For labels \(0,1,2\), respectively, it lies in \((1,2),(2,3),(6,7)\). Along the repeated pattern let
+\[
+ T_j=\sum_{i=1}^j\theta_{a_i},\quad L_j=\lfloor T_j\rfloor,
+ \quad\ell_j=L_j-L_{j-1},\quad L_0=0.
+\]
+Then the ascents are positive integers in \(\{1,2,3,6,7\}\). If \(\alpha_j\) is the multiplier of block \(j\),
+\begin{equation}\label{eq:balancedprefix}
+ P_j=\prod_{i=1}^j\alpha_i
+ =e^{c(L_j-T_j)}=e^{-c\{T_j\}},\qquad 2/3<P_j<1\quad(j\ge1).
+\end{equation}
+Each \(T_j\) is irrational because its coefficient of \(\beta\) is a positive integer. Thus total multiplier \(P_p<1\), and Proposition~\ref{prop:closure} supplies a unique positive rational closed orbit with exact ordinary exponents. Each bridge satisfies \(\vthree(H_j)=a_j<Q_j\); all closed boundary valuations are nonnegative. In \eqref{eq:yrec}, the product term has valuation at least \(Q_j>a_j\), so the output valuation is exactly \(a_j\).
+
+To impose the modulus, let
+\[
+ M=\operatorname{lcm}(\operatorname{ord}_N2,\operatorname{ord}_N3).
+\]
+Here \(M\ge2\). If the pattern length is \(q\), write the critical sum for one copy as
+\(R=G_0\beta-r_0\), where \(G_0=\sum(s_a-r_a)>0\), \(r_0=\sum r_a\). This is irrational. By density of irrational rotations choose strictly increasing integers \(n_j\) such that
+\[
+ \frac1M<\{n_jR\}<\frac1M+\frac1{2Mj}.
+\]
+Repeat the pattern \(Mn_j\) times, so \(p=qMn_j\), and set
+\(\eta_j=M\{n_jR\}-1\to0^+\). Then
+\[
+ L_p=\lfloor Mn_jR\rfloor\equiv1\pmod M,
+ \quad Q\equiv D\equiv1\pmod M,
+ \quad\Delta\equiv2-3=-1\pmod N.
+\]
+Moreover \(\delta=c\eta_j\to0^+\) and \(D-Q=Mn_jG_0\to\infty\), proving the gap assertions.
+
+It remains to control every rotated real height. A multiplier product over a nonwrapping segment is \(P_v/P_u>2/3\); one crossing the chosen origin is \(P_pP_v/P_u>4/9\). The empty product is \(1\). The composed offset around a full circle from any boundary is a sum of \(p\) terms, each greater than \((3/4)(4/9)=1/3\). Since \(0<1-P_p<1/3\), its fixed point satisfies \(z_i>(p/3)/(1/3)=p\). Finally \(\ell_i\le7\) and \(a_i\le2\), so \(2^{\ell_i+1}3^{a_i}\le2304\). For \(p\ge2304\) all the asserted numerical height inequalities hold.
+\end{proof}
+
+The count \(p\) in this construction is the written cyclic-word length; it need not equal the primitive return period of every member. The unbounded minimum height already guarantees infinitely many distinct rational orbits. In fact primitive lengths cannot remain bounded: a finite block alphabet has only finitely many primitive words of bounded length, with finitely many positive gaps, and integer multiples of those gaps cannot tend to zero.
+
+Because the reduced denominator divides \(\Delta\), Theorem~\ref{thm:rational} makes it coprime to every preselected finite collection of primes other than \(2,3\); the latter never divide \(\Delta\). This prevents a contradiction that requires one of those preselected primes to divide the closure difference. It does not show that a single word avoids all moduli, that primes chosen from its actual \(\Delta\) are ineffective, or that all finite-state methods combining size and further information fail. Nor does it show that every constructed denominator exceeds \(1\). The unresolved divisibility \(\Delta\mid W\) remains exactly where it was.
+
+\section{Computational evidence and reproducibility}\label{sec:evidence}
+All decisions in the certificate chains use integers or exact rational numbers. The frozen research archive \cite{ResearchArchive} contains the source-bound computations and reports; paths in this section are relative to its extracted root, \file{a11-cycle-study-20261205}. The repository supplies a hash-verifying extractor. The papers' companion README gives commands and the distinction between quick checks and full reruns.
+
+\subsection{The completed local height \(2^{32}\)}
+The two completed local runs cover exactly \(2^{30}=1,073,741,824\) A11 starts below \(2^{32}\). Each processes \(73,364,736\) residual starts individually and executes \(1,859,755,320\) ordinary odd steps. Their seven counters, total coverage, partition SHA-256, ordered-record SHA-256, and four source/dependency bindings agree. The comparison is saved in \file{extension4/height32_completion_audit.json}. It compares existing completed runs; it is not a third large execution. The separate small audit directly compares the implementations only at \((\text{bits},\text{depth})=(12,8),(12,12),(16,8),(16,12)\).
+
+The residue argument behind the symbolic part deserves an explicit proof. For the shortcut map
+\[
+ T(n)=\begin{cases}(3n+1)/2,&n\text{ odd},\\n/2,&n\text{ even},\end{cases}
+\]
+fix \(n=r+2^kt\), \(0\le r<2^k\), \(t\ge0\). If \(c_j\) is the number of odd steps among the first \(j\) shortcut steps of \(r\), induction gives
+\begin{equation}\label{eq:residue}
+ T^j(r+2^kt)-T^j(r)=3^{c_j}2^{k-j}t\qquad(0\le j\le k).
+\end{equation}
+At \(j<k\) the difference is even, so the two current states have the same parity; the next step either halves the difference or multiplies it by \(3/2\). This simultaneously proves the parity itinerary and the identity, without assuming either in advance. At \(j=k\), write \(A=3^{c_k}\), \(B=T^k(r)\). Over the finite parameter interval \(0\le t\le h\), the descent difference is the affine function
+\[
+ (A-2^k)t+(B-r).
+\]
+Strict negativity at both endpoints proves strict descent of every represented integer. The independent driver replays the residue and far endpoint to check the affine value and odd-step count; the invariant \eqref{eq:residue}, not endpoint sampling alone, certifies interior points.
+
+The root class \(4t+3\) contains all A11 starts in the range. Binary splitting partitions each class into two disjoint exhaustive children; masses are conserved and \(\text{nodes}=2\text{leaves}-1\). Residual pointwise leaves run until they fall below their start. Repeated states cause rejection and there is no orbit-step cutoff. Sieve depth only decides where pointwise checking begins. Even starts and A01 starts above \(1\) immediately descend; strong induction therefore extends the verified A11 descent to convergence of every positive integer below \(2^{32}\).
+
+The saved-run audit explicitly does not validate the generator's embedded older analytic bound or the newer sharp-Laurent certificate. Those are separate tasks. The latter is established by \file{extension4/sharp_laurent_records32_results.json} and \file{extension4/sharp_laurent_records32_audit.json}, as used in Table~\ref{tab:finite}.
+
+\subsection{The analytic arithmetic checker}
+The independent logarithm implementation uses
+\begin{equation}\label{eq:atanh}
+ \log\frac{1+t}{1-t}
+ =2\sum_{j=0}^{m-1}\frac{t^{2j+1}}{2j+1}+R_m,
+ \qquad 0<R_m<\frac{2t^{2m+1}}{(2m+1)(1-t^2)}.
+\end{equation}
+For \(\log2,\log3\), take \(t=1/3,1/2\), \(m=260\), and outward rounding to a \(2^{-384}\) grid. If the resulting intervals are \([L_2,U_2]\), \([L_3,U_3]\), then
+\[
+ DL_2-QU_3<\delta<DU_2-QL_3.
+\]
+The checker does not import the record generator. It checks saved Farey endpoint data directly, and the saved lower bounds are conservatively rounded rational numbers. These distinctions matter: reproducing a search result is different from verifying an interval certificate whose completeness is independently justified.
+
+\subsection{The inherited A3 finite domain}
+The original domain \eqref{eq:oldA3} contains \(106,795,526,168,128,695\) candidate minima. First-return classification excludes \(106,672,933,742,537,475\) of them and leaves \(846,410\) arithmetic cylinders containing \(122,592,425,591,220\) integers. The completed continuation covers those survivors with \(13,324\) persistent shards, \(208,225,798\) affine states, and \(298,401,203\) whole-leaf algebraic certificates. The remaining candidates are discharged during return computations numbered two, three, and four in the respective counts
+\[
+ 122,591,491,707,061;\qquad 933,872,890;\qquad 11,269.
+\]
+A return computation may encounter descent within its bridge; the count does not assert that every numbered return was completed.
+
+The full saved-certificate audit reconstructs \(27\) suffix states and all \(1053\) Bellman inequalities, checks all initial cylinders, shard continuity, counts, and source/input bindings, and replays \(1,296,333\) distinct initial endpoints. It does not independently rerun the entire initial prefix tree or replay all terminal leaves. The reviewed generator and its whole-interval algebraic assertions certify those terminal leaves. We preserve this difference between independent audit coverage and complete generation coverage. Corollary~\ref{cor:A3} reuses this evidence and adds only the exact domain containment.
+
+\subsection{The separately packaged extension-five evidence}
+The publication repository keeps the reviewed successor-compensation and one-exception results under \file{research/extension5}, separate from the immutable extension-four bundle. The current one-exception certificate and audit are \file{adaptive_results_v2.json} and \file{adaptive_audit_v2.json}; their older unversioned counterparts are retained as provenance, not mixed with the newer source digests. The independent checker reconstructs all \(6136\) nonempty endpoints, verifies the unique remainder exception, and replays \(18\) rational words through \(33887\) ordinary odd steps. Five deliberate corruption classes are rejected. The successor checks cover \(250000\) starts below \(10^6\), of which \(249484\) have defined returns and \(516\) reach \(1\), together with \(64\) specified equality-family checks. These finite checks support the implementations; the proofs in Sections~\ref{sec:memory} and \ref{sec:defect} establish the infinite parameter ranges.
+
+The original extension-five notes and programs are preserved in \file{artifacts/A11_extension5_addendum.zip}, with source and delivered-file hashes recorded in \file{artifacts/EXTENSION5_PACKAGE_RECORD.json}. Repository Markdown copies have adjusted source links; Python and JSON copies retain the archived bytes. The companion README specifies fresh output names and the v2 certificate, and distinguishes these small reproductions from any rerun of the earlier large computations.
+
+\subsection{New normalized-gap and concentrated-span checks}
+The separately reviewed sixth extension is delivered as \file{research/extension6/}. Its exact rational checker records the logarithmic-threshold sandwich, all three explicit rational cutoffs, and directed evaluations at \(2^{32}\) and \(2^{71}\). These are checks of the displayed inequalities, not renewed convergence verifications. The concentrated-span author and independent checkers agree on all \(24568\) endpoint records and \(46475110\) covered parameter pairs. Separate ordinary-step reconstruction covers \(7425\) positive-gap defect vectors through \(p=10\), \(69693\) rotations, and \(21485\) span identities; \(16\) full rational replays contain \(1365\) ordinary odd steps. The algebraic proof and analytic tail in Section~\ref{sec:multidefect}, rather than these small examples alone, establish the infinite range. The publication reproduction instructions preserve fresh output files and source-hash bindings.
+
+\section{What remains open and what is not imported}\label{sec:limits}
+The surviving problem includes unbounded \(p\), especially \(a_*=0,1,2\) and arbitrarily small positive \(\rho\). Even at a fixed positive threshold, Table~\ref{tab:domains} supplies candidate domains, not completed low-layer exclusions. As \(\rho\to0^+\), the joint upper bounds diverge; a finite-domain computation at one threshold cannot remove that limit.
+
+The common denominator in Proposition~\ref{prop:closure} is a useful reduction, but not a proof that it is greater than one. The rational construction shows why local binary exactness, prescribed small ternary valuations, large real height, and avoidance of a fixed collection of closure primes can coexist. Integer growth constraints add real information, but they do not yet yield a contradiction around every possible cycle.
+
+Two distinctions in the upstream record are particularly important. The proposed A31 arithmetic contradiction assumes both
+\[
+ a_*\ge31\Longrightarrow\ell_{\min}\ge23,\qquad
+ u_{\min}+1<\frac{3D_0}{136\epsilon_0},
+\]
+where \(D_0=217976794617\), \(Q_0=137528045312\), and \(\epsilon_0=1-3^{Q_0}/2^{D_0}\). The numerical comparison
+\[
+ 2^{24}3^{31}=10362839986909376151552>5.355\cdot10^{21}
+\]
+does not prove those structural inputs. They are not used in any theorem of this paper. Separately, an upper bound of \(30\) on every terminal A01 binary exponent is an additional local hypothesis; it does not follow from \(a_*\le30\), which is a ternary statement about boundaries. Conditional local-minimum counts derived from that hypothesis are not promoted here to unconditional results.
+
+The accompanying standalone module \file{lean4/A11Cycle.lean} was actually compiled with Lean 4.19.0, using only its standard library, by direct Lean invocation. The source-bound record \file{verification/lean_build.json} reports exit code zero and includes the generated kernel object. It formalizes finite affine composition, positivity of the cyclic gap, closure divisibility, selected bridge and template arithmetic, and the one-exception residual identity with a divisibility consequence under an explicit B\'ezout hypothesis. It contains no \texttt{sorry}, \texttt{admit}, or additional axioms. This local invocation is distinct from the configured CI \texttt{lake build}. The joint analytic envelope, Laurent's theorem, concentrated-span exclusion, full itinerary legality, and large computational inputs are not thereby formalized. The upstream Lean record separately proves arithmetic consequences under explicit structural hypotheses. Neither record is a formal proof of the Collatz conjecture.
+
+\appendix
+\section{Exact finite bridge checks}\label{app:enumeration}
+The small checks in Theorem~\ref{thm:joint} and \eqref{eq:gvalues} are reproducible using the following finite recursion. For \(t=0\), output the empty composition; for \(t>0\), choose its first part \(d=1,\ldots,t\) and append every composition of \(t-d\). Thus every ordered positive composition occurs exactly once. Replace each part \(d\) by the exponent \(k=d+1\), and use \eqref{eq:Hrec} to compute \(H,s\); set \(r\) to the composition length and \(B=H/2^{s-1}\). All quantities are exact.
+
+For the joint envelope, retain \(3^a\mid H\) and require
+\begin{equation}\label{eq:finitejointchecks}
+ t_ab_a^{-1}B\le t,
+ \qquad t_aB(4-b_a)\le t b_a(4-B).
+\end{equation}
+The first is \(t_aB\le tb_a\); both can be checked after multiplication by positive integer denominators. They are exactly the derivative comparisons at \(x=0,1/4\). Check all \(1\le t<T_a\), with \(T_a\) from Table~\ref{tab:joint}. For the growth constraint, check the same eligible words below the stated tail cost and verify
+\[
+ 3^{g-1+r}\le2^{g-1+s}.
+\]
+Increasing \(\ell\) increases the multiplier, so failure of growth at \(\ell=g-1\) excludes every smaller positive ascent. The infinite-tail estimate in Section~\ref{sec:joint} completes the argument.
+
+These finite recipes prove a bounded arithmetic proposition without an unspecified depth cutoff. Their role differs from the large A3 enumeration: they establish uniform local inequalities for arbitrary bridge length, while the latter excludes all candidate minima within an independently derived finite height domain.
+
+\section{Evidence manifest and dependency summary}\label{app:manifest}
+\small
+\begin{longtable}{@{}p{0.29\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Claim & Exact archived entry points and scope\\\midrule
+\endhead
+Local \(2^{32}\) height & \file{extension4/residue_descent32_results.json}; \file{extension4/residue_descent32_independent.json}; \file{extension4/height32_completion_audit.json}. Two completed runs and a saved-output comparison.\\[4pt]
+Small height replay & \file{extension4/audit_height_completion.py}; \file{extension4/height_small_audit.json}. Four specified small ranges; not the full height rerun.\\[4pt]
+Finite \(p\) certificates & \file{extension4/sharp_laurent_records.py}; \file{extension4/audit_sharp_laurent.py}; corresponding \file{sharp_laurent_records32_results.json} and \file{sharp_laurent_records32_audit.json} in that directory. Independent arithmetic checking of all intervals and the tail.\\[4pt]
+Joint bridge inequalities & \file{extension4/joint_bridge_bound.py}; \file{extension4/joint_bridge_bound_results.json}; \file{extension4/audit_joint_literature.md}. Exact small compositions plus an analytic infinite tail.\\[4pt]
+A3 domain & \file{extension3/pruned3_results.json}; \file{extension3/affine3_follow_results.json}; \file{extension3/a3_certificate_audit.json}, with their shard files. Complete generation and the specifically described audit, not a new full rerun.\\[4pt]
+Rational and valuation results & \file{extension4/low_a_adjacency_modulus.md}; \file{extension4/audit_adjacency_modulus.md}; \file{extension4/low_a_adjacency_modulus.py}. Infinite results follow from their proofs; finite examples are checks only.\\[4pt]
+Source literature & \file{extension4/literature_new_bounds.md} and its \file{literature_sources/} directory. Laurent's original result is the analytic input; unpublished summaries are not substituted for it.\\
+\bottomrule
+\end{longtable}
+\normalsize
+The archive is preserved byte-for-byte under \file{artifacts/A11_extension4_bundle_v2.zip} in the publication repository. Its SHA-256 is
+\begin{center}\footnotesize\texttt{bc4afcf7d4bdb35ac6db8f57f421c149b963c529526b5c4a178169283ddec8ec}.\end{center}
+The quick reproduction verifies saved certificates and performs specified small checks. It does not rerun either full \(2^{32}\) enumeration, the full A3 computation, or the external \(2^{71}\) verification. Historical certificates with smaller return bounds remain provenance records and are not relabeled as the newer results.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

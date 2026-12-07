@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the revision and evidence archive used."
+type: software
+title: "A11-Induced Collatz Dynamics: Structural Constraints and Partial Exclusion of Nontrivial Cycles"
+authors:
+  - family-names: "Albert"
+    given-names: "Steven Selectist"
+repository-code: "https://github.com/selectist377/A11-Induced-Collatz-Cycle-Analysis"
+url: "https://github.com/selectist377/A11-Induced-Collatz-Cycle-Analysis"
+date-released: "2026-12-06"
+license: "CC-BY-4.0"
+keywords:
+  - "Collatz conjecture"
+  - "induced dynamics"
+  - "integer cycles"
+  - "certified computation"
+  - "Lean"
+abstract: >-
+  Structural identities and partial exclusions for nontrivial positive integer
+  cycles of the complete A11 return map, with exact finite certificates and
+  partial algebraic formalization. No unrestricted cycle-exclusion theorem is
+  claimed. External analytic and computational dependencies are identified.

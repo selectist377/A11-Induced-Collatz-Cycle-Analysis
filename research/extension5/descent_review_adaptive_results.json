@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Finite endpoints and prime-power witness; analytic tail is reviewed in descent_review_adaptive.md",
+  "certificate_sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f",
+  "source_sha256": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5",
+  "families": [
+    {
+      "A": 27,
+      "b": 32,
+      "J": 7,
+      "endpoints": 2045,
+      "pairs": 877300,
+      "exceptions": []
+    },
+    {
+      "A": 27,
+      "b": 32,
+      "J": 6,
+      "endpoints": 2045,
+      "pairs": 877300,
+      "exceptions": []
+    },
+    {
+      "A": 6561,
+      "b": 8192,
+      "J": 2016,
+      "endpoints": 2046,
+      "pairs": 1146724,
+      "exceptions": [
+        [
+          2,
+          1,
+          5077565,
+          13226976,
+          3071846
+        ]
+      ]
+    }
+  ],
+  "endpoint_total": 6136,
+  "pairs_covered": 2901324,
+  "tail_endpoint_margin": "2388681/1250",
+  "tail_derivative_upper": "2149/6400",
+  "primepower_moduli_checked": 360,
+  "only_unsolved_modulus": 361
+}

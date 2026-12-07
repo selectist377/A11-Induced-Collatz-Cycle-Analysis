@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "python": "3.14.6",
+  "scope": "Six short finite-certificate checks; no historical large-run reexecution",
+  "inputs": {
+    "adaptive_one_defect.py": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced",
+    "adaptive_independent_check.py": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384",
+    "descent_checks.py": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9",
+    "descent_review_adaptive.py": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5",
+    "adaptive_review_descent_check.py": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e",
+    "review_height_shift.py": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b",
+    "descent_potential.md": "5c070d34f2fcefebcabe9b597f39904f099bc9eca6bff274c83957422f41499e"
+  },
+  "historical_height_certificate_sha256": "479ca82956ca4832da5d5394475e17041e19c337a9719c784d31ce41085c8b9f",
+  "runs": [
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "adaptive_one_defect.py",
+        "--output",
+        "adaptive_new.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 1.8657158450005227,
+      "output": "adaptive_new.json",
+      "output_sha256": "1316606d371e7f386341fd21cfe254bb5e7ceb15da809e22bcdcd5dd5be7d30f",
+      "source_sha256": "64903a1fe6c214821cb046ffb1c650f4271e15a3706b20c4a8b9b30a3d96cced"
+    },
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "adaptive_independent_check.py",
+        "--certificate",
+        "adaptive_new.json",
+        "--output",
+        "adaptive_audit_new.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 6.82389960999717,
+      "output": "adaptive_audit_new.json",
+      "output_sha256": "b03fbbac8af2043128e924589a9d324f4846d0217585a87c0592f56b5998286a",
+      "source_sha256": "e121dd0ab3ddbd2552c15df38df742e95541d37325f01a3df22fda1bfdcbd384"
+    },
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "descent_checks.py",
+        "--limit",
+        "1000000",
+        "--families",
+        "32",
+        "--output",
+        "descent_checks_results.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 3.869480843997735,
+      "output": "descent_checks_results.json",
+      "output_sha256": "b6f267e69a3e280f872280604a07359e0763da8d80b483d249afaad3c12c0d46",
+      "source_sha256": "da896d1aef1e76e074f27ec650e792189db63cf466f0bb40839ae463594c42e9"
+    },
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "descent_review_adaptive.py",
+        "--certificate",
+        "adaptive_new.json",
+        "--output",
+        "descent_third_new.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 5.500859995998326,
+      "output": "descent_third_new.json",
+      "output_sha256": "7682d75aec33c7ed5faf6c62b9fdb4574c8ed33e5308e9d2ab662953254f2e58",
+      "source_sha256": "eb2060ba01e945f4c24283c8afabc81a1832275bc61b1dc1aadf5bf3320948a5"
+    },
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "adaptive_review_descent_check.py"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 3.322210227997857,
+      "output": "adaptive_review_descent_results.json",
+      "output_sha256": "e9473a4168a6c5a50ddc6aae41fe8643bd58c8ef71bb19faf120be3cd56a0627",
+      "source_sha256": "482775e475f8a1ff22c3087fe11714c72f704ed98fac198b8540de9d0633596e"
+    },
+    {
+      "command": [
+        "/data/data/com.dsharnessmobile.shell/files/usr/bin/python3",
+        "-B",
+        "review_height_shift.py",
+        "--certificate",
+        "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/evidence/a11-cycle-study-20261205/extension4/sharp_laurent_records32_results.json",
+        "--output",
+        "height_new.json"
+      ],
+      "working_directory": "/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/.work/extension5-final-reproduction",
+      "returncode": 0,
+      "elapsed_seconds": 0.4249103850015672,
+      "output": "height_new.json",
+      "output_sha256": "0a4e3dbaee7e6c3f47aba5029cdfcaa676e7cc80b0f60f104e93e0c11270bb7b",
+      "source_sha256": "ea666cb27fc9178cba50f1a8a54488b878d3c9ea54d3d7bfd6b8fa1d2866369b"
+    }
+  ],
+  "saved_results_comparison": "PASS",
+  "finite_endpoint_count": 6136,
+  "admissible_pairs_covered": 2901324,
+  "ordinary_replay_steps": 33887,
+  "descent_counts": {
+    "complete_returns": 249484,
+    "odd_part_at_least_3": 249469,
+    "power_of_2_ell_0_mod_8": 2,
+    "power_of_2_ell_2_mod_4": 4,
+    "power_of_2_ell_odd": 7,
+    "special": 2,
+    "special_successor_complete": 2,
+    "starts": 250000,
+    "undefined_returns": 516
+  },
+  "source_sha256": "bb9a1b4da258babb017d0918dab08f5c92e9d7b13389097482ffbb3a50ed8ec3",
+  "proof_note_hash_scope": "The copied publication note, including its source-link header",
+  "limitations": [
+    "Analytic proofs remain human mathematics",
+    "No new Farey search",
+    "No Lean compilation in this script"
+  ]
+}

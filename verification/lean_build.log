@@ -1,0 +1,2 @@
+/data/data/com.dsharnessmobile.shell/files/home/.dsh/workspaces/incoming/A11-Induced-Collatz-Cycle-Analysis/lean4/A11Cycle.lean:79:26: warning: unused variable `hu`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
