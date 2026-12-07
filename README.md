@@ -1,6 +1,11 @@
 # A11-Induced Collatz Cycle Analysis
 
-**A11-Induced Collatz Dynamics: Structural Constraints and Partial Exclusion of Nontrivial Cycles**  
+**English** | [简体中文（完整中文版）](README_zh-CN.md)
+
+[English paper · 26 pages](paper/main_en.pdf) · [中文论文 · 23 页](paper/main_zh.pdf) · [Verification scope](docs/VERIFICATION_SCOPE.md)
+
+**A11-Induced Collatz Dynamics: Structural Constraints and Partial Exclusion of Nontrivial Cycles**
+
 **A11诱导的考拉兹动力学：非平凡周期的结构约束与部分排除**
 
 Steven Selectist Albert · Research and publication preparation, 6 December 2026
@@ -20,7 +25,7 @@ Let `p` be the number of complete A11 returns in the considered cycle word, `Q` 
 | No nontrivial cycle with `p ≤ 26` | All boundary valuations and every positive logarithmic gap. Uses two completed, independent local descent computations below `2^32`, exact Farey certificates, and Laurent's published two-logarithm bound. |
 | No nontrivial cycle with `p ≤ 81` | The same all-gap/all-valuation conclusion, **assuming** Bařina's published verification below `2^71`. That computation was not rerun here. |
 | No cycle with `a* ≥ 3` and `ρ ≥ 39κ/40` | Uses the joint bridge envelope and the explicitly inherited A3 finite-domain computation, audited by replaying its certificate coverage. Here `κ = 449/40224374652500000000000000`. |
-| Exact cyclic closure | With `y_i = (u_i+1)/4`, each block obeys `2^{D_i} y_{i+1} = 3^{Q_i} y_i + J_i`. Closure requires `(2^D−3^Q) y_0 = W_0`, hence the integer divisibility condition `2^D−3^Q | W_0`. |
+| Exact cyclic closure | With `y_i = (u_i+1)/4`, each block obeys `2^{D_i} y_{i+1} = 3^{Q_i} y_i + J_i`. Closure requires `(2^D−3^Q) y_0 = W_0`, hence the integer divisibility condition `2^D−3^Q \| W_0`. |
 | Integer-only transition restrictions | A saturated 3-adic rise forces descent; an increasing integer return forces its multiplier above 1 and constrains the next valuation. |
 | Fixed-modulus limitation | Exact rational model words can evade any fixed preset finite collection of primes at arbitrarily small positive gaps. This limits that particular approach; it does not invalidate all modular methods or prove those rational models are integer cycles. |
 
@@ -107,7 +112,7 @@ The audit checks 283 Farey intervals, the entire analytic tail, successful and f
 
 ## Formalization and manuscripts
 
-The standalone [Lean module](lean4/A11Cycle.lean) **was compiled successfully with Lean 4.19.0**, using only its standard library; the [actual build record](verification/lean_build.json) binds the source hash and generated kernel object. It covers affine composition over a finite word, positive cyclic gap, exact closure and divisibility, bridge and template identities, the one-anomaly elimination identity, and its residual-divisibility consequence under an explicit Bézout assumption. The local run directly invoked Lean; standard `lake build` is separately configured in CI. Analytic estimates, large computations, and all Collatz branch conditions are outside this formalization.
+The standalone [Lean module](lean4/A11Cycle.lean) **was compiled successfully with Lean 4.19.0**, using only its standard library; the [actual build record](verification/lean_build.json) binds the source hash and generated kernel object. It covers affine composition over a finite word, positive cyclic gap, exact closure and divisibility, bridge and template identities, the one-anomaly elimination identity, and its residual-divisibility consequence under an explicit Bézout assumption. The local run directly invoked Lean. The [GitHub Actions verification of the published research commit](https://github.com/selectist377/A11-Induced-Collatz-Cycle-Analysis/actions/runs/47759324205) also passed an actual `lake build` with Lean 4.19.0, together with the configured evidence audits and fifth- and sixth-extension reproductions. Analytic estimates, large computations, and all Collatz branch conditions are outside this formalization.
 
 ```sh
 cd lean4
@@ -126,6 +131,8 @@ python3 -B tools/reproduce_extension6.py --report .work/extension6-check.json
 These commands audit the stated certificates and small examples. They do not rerun the historical full-height computations. Only reviewed results and their exact verification scope are incorporated into the papers.
 
 ## 中文说明
+
+完整的结果表、显式 ρ 放缩、复现命令、形式化范围和论文入口，见[简体中文首页](README_zh-CN.md)。
 
 本项目研究完整 A11 返回诱导的周期结构，已有排除结果都是带有明确覆盖范围和依赖条件的部分结果。两套本地 `2^32` 下降计算均已完成；使用它们可排除完整返回数 `p≤26` 的非平凡正整数周期。引用已发表的 `2^71` 验证结果后，可排除 `p≤81`；两项结论均不限制边界三进赋值，也不要求对数间隙有正的统一下界。
 

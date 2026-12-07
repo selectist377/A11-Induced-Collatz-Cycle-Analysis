@@ -1,0 +1,1 @@
+A11诱导的考拉兹动力学：非平凡周期的结构约束与部分排除；含中英文论文、可复现证据和Lean形式化。 | A11-induced Collatz dynamics: structural constraints and partial cycle exclusions, with bilingual papers, reproducible evidence, and Lean formalization.
